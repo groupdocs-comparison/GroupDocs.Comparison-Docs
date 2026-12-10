@@ -114,8 +114,8 @@ Ask your agent *"what is the license status of the comparison server?"*. The [`g
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Comparison.Mcp", "version": "26.9.1" },
-  "engine": { "name": "GroupDocs.Comparison", "version": "26.8" }
+  "server": { "name": "GroupDocs.Comparison.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Comparison", "version": "26.10" }
 }
 ```
 

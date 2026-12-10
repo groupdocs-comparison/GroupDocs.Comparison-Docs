@@ -15,7 +15,7 @@ Everything needed to **install and run** the GroupDocs.Comparison MCP server on 
 
 | The .NET build at a glance | |
 |---|---|
-| Package | [`GroupDocs.Comparison.Mcp`](https://www.nuget.org/packages/GroupDocs.Comparison.Mcp) (current **26.9.1**) |
+| Package | [`GroupDocs.Comparison.Mcp`](https://www.nuget.org/packages/GroupDocs.Comparison.Mcp) (current **26.12.1**) |
 | One-command run | `dnx GroupDocs.Comparison.Mcp --yes` |
 | Container images | `ghcr.io/groupdocs-comparison/comparison-net-mcp` · `groupdocs/comparison-net-mcp` |
 | Prerequisites | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the NuGet channel, or Docker |

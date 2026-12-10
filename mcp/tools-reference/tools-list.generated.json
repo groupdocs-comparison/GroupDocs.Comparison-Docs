@@ -1,6 +1,6 @@
 {
-  "serverVersion": "26.9.1",
-  "capturedFrom": "local build (docker-first product, no NuGet package)",
+  "serverVersion": "26.12.1",
+  "capturedFrom": "GroupDocs.Comparison.Mcp@26.12.1",
   "tools": [
     {
       "name": "compare",

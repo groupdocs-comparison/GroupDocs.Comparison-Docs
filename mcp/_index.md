@@ -102,5 +102,6 @@ The server uses MCP's **local stdio transport**: your AI client starts the serve
 
 * [Quick start]({{< ref "comparison/mcp/getting-started/_index.md" >}}) · [Use cases]({{< ref "comparison/mcp/use-cases/_index.md" >}}) · [Troubleshooting & FAQ]({{< ref "comparison/mcp/troubleshooting-faq.md" >}})
 * GitHub: [server source](https://github.com/groupdocs-comparison/GroupDocs.Comparison.Mcp) · [installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer) · [integration tests](https://github.com/groupdocs-comparison/GroupDocs.Comparison.Mcp.Tests)
-* [NuGet package](https://www.nuget.org/packages/GroupDocs.Comparison.Mcp) · [Docker image](https://github.com/orgs/groupdocs-comparison/packages/container/package/comparison-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-comparison/groupdocs-comparison-mcp)
+* [Product page](https://products.groupdocs.com/comparison/mcp/) · [NuGet package](https://www.nuget.org/packages/GroupDocs.Comparison.Mcp) · [Docker image](https://github.com/orgs/groupdocs-comparison/packages/container/package/comparison-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-comparison/groupdocs-comparison-mcp)
+* [Other GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/) — every server with its version, install command and links
 * Questions: [Comparison forum](https://forum.groupdocs.com/c/comparison/12)

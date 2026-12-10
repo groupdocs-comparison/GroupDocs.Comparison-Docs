@@ -7,7 +7,7 @@ description: "The get_document_info MCP tool returns file type, page count, file
 keywords: get_document_info MCP, MCP document info tool, check page count before comparing, ai agent inspect document
 productName: GroupDocs.Comparison MCP Server
 generated: true
-serverVersion: 26.9.1
+serverVersion: 26.12.1
 toc: True
 ---
 

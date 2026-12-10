@@ -7,7 +7,7 @@ description: "The compare MCP tool compares two documents, saves a marked-up res
 keywords: compare MCP tool, MCP compare documents tool parameters, ai agent redline documents, document diff tool MCP
 productName: GroupDocs.Comparison MCP Server
 generated: true
-serverVersion: 26.9.1
+serverVersion: 26.12.1
 toc: True
 ---
 

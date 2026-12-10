@@ -7,7 +7,7 @@ description: "The analyze_changes MCP tool returns the differences between two d
 keywords: analyze_changes MCP tool, summarize document differences AI, structured document diff JSON, MCP compare without rendering
 productName: GroupDocs.Comparison MCP Server
 generated: true
-serverVersion: 26.9.1
+serverVersion: 26.12.1
 toc: True
 ---
 

@@ -57,10 +57,10 @@ docker run --rm -i --user "$(id -u):$(id -g)" \
   -v /srv/licenses:/license:ro \
   -e GROUPDOCS_MCP_STORAGE_PATH=/data \
   -e GROUPDOCS_LICENSE_PATH=/license/GroupDocs.Comparison.lic \
-  ghcr.io/groupdocs-comparison/comparison-net-mcp:26.9.1
+  ghcr.io/groupdocs-comparison/comparison-net-mcp:26.12.1
 ```
 
-* Pin the tag (`:26.9.1`, not `:latest`) so a rebuild cannot change behaviour underneath you.
+* Pin the tag (`:26.12.1`, not `:latest`) so a rebuild cannot change behaviour underneath you.
 * `--user "$(id -u):$(id -g)"` (Linux) lets the container, which runs as a non-root user, write into a folder you own. A JSON client config runs no shell to expand it — write the numbers: `"--user", "1000:1000"`.
 * Mount the licence read-only; mount only the folders the agent should be able to reach.
 * Images are multi-arch (linux/amd64 + linux/arm64) and carry every native dependency, which also removes the `libgdiplus` class of problem.

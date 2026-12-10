@@ -7,11 +7,11 @@ description: "Complete reference of every tool the GroupDocs.Comparison MCP serv
 keywords: MCP tools list document comparison, compare MCP tool parameters, analyze_changes MCP tool, MCP tools reference
 productName: GroupDocs.Comparison MCP Server
 generated: true
-serverVersion: 26.9.1
+serverVersion: 26.12.1
 toc: True
 ---
 
-Complete reference of every tool the GroupDocs.Comparison MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.9.1** (raw capture: `tools-list.generated.json` in this section's source).
+Complete reference of every tool the GroupDocs.Comparison MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.1** (raw capture: `tools-list.generated.json` in this section's source).
 
 | Tool | What it does |
 |---|---|
