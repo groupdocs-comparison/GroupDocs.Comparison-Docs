@@ -40,22 +40,35 @@ To compare password-protected documents, follow these steps:
 
 The following code snippet shows how to compare password protected documents:
 
-{{< tabs "example1">}}
+{{< tabs "load-password-protected-documents">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
 
-LoadOptions sourceLoadOptions = new LoadOptions(){ Password = "1234" };
-
-using (Comparer comparer = new Comparer("source.docx", sourceLoadOptions))
+using (Comparer comparer = new Comparer("source.docx", new LoadOptions { Password = "1234" }))
 {
-    LoadOptions targetLoadOptions =	new LoadOptions() { Password = "5678" };
-    comparer.Add("target.docx", targetLoadOptions);
+    comparer.Add("target.docx", new LoadOptions { Password = "5678" });
     comparer.Compare("result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file, protected with the password `1234` used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-password-protected-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file, protected with the password `5678` used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-password-protected-documents/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-password-protected-documents/LoadPasswordProtectedDocuments/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

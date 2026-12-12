@@ -32,86 +32,94 @@ structuredData:
 
 To get result document object, follow these steps:
 
-1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
-2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
-3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare) method and assign its return value to a [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object.
+1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
+2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
+3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare) method and assign its return value to a [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object.
 
-You can retrieve the name, password, changes, stream and other document information using [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object. Also, our object model is fully compatible with the object models of Aspose libraries.
+You can retrieve the name, password, changes, stream and other document information using [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object. Its `Stream` holds the result file, which the Aspose library for its format can open.
 
 The following code snippets show how to get changes and create new Aspose Word document using result document object model:
 
 ## Obtain the result document object and get changes
 
-{{< tabs "example1">}}
+{{< tabs "get-result-document-object">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
 using GroupDocs.Comparison;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
-      comparer.Add("target.docx");
-      GroupDocs.Comparison.Document resultDocument = comparer.Compare("result.docx");
-      foreach (var change in resultDocument.Changes)
-      {
-          Console.ForegroundColor = ConsoleColor.Green;
-          Console.Write("Source test: ");
-          Console.ForegroundColor = ConsoleColor.White;
-          Console.WriteLine(change.SourceText);
-
-          Console.ForegroundColor = ConsoleColor.Blue;
-          Console.Write("Target test: ");
-          Console.ForegroundColor = ConsoleColor.White;
-          Console.WriteLine(change.TargetText + "\n");
-      }
+    comparer.Add("target.docx");
+    Document resultDocument = comparer.Compare("result.docx");
+    foreach (ChangeInfo change in resultDocument.Changes)
+    {
+        Console.WriteLine($"Source text: {change.SourceText}");
+        Console.WriteLine($"Target text: {change.TargetText}");
+        Console.WriteLine();
+    }
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/how-to-get-result-document-object/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/how-to-get-result-document-object/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/how-to-get-result-document-object/GetResultDocumentObject/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/how-to-get-result-document-object.png)
 
 ## Create a new Word document based on the result document and modify its contents
 
-You can use the Comparison [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object to generate Aspose documents and perform modifications seamlessly. The resultDocument.Stream will contain an Aspose document object corresponding to the format being compared.
+You can use the Comparison [Document](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/document/) object to generate Aspose documents and perform modifications seamlessly. `resultDocument.Stream` holds the result file in the format of the documents compared; the example opens a Word result with Aspose.Words, a package of its own.
 
-{{< tabs "example2">}}
+{{< tabs "modify-result-with-aspose-words">}}
 {{< tab "C#" >}}
 ```csharp
-using System;
 using GroupDocs.Comparison;
-using Aspose.Words;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
-      // Add target document and save comparison result to Comparison.Document object
-      comparer.Add("target.docx");
-      GroupDocs.Comparison.Document resultDocument = comparer.Compare("result.docx");
+    // Add the target and keep the result as a GroupDocs.Comparison.Document object
+    comparer.Add("target.docx");
+    GroupDocs.Comparison.Document resultDocument = comparer.Compare("result.docx");
 
-      // Create a new Aspose Document object of corresponding format.
-      Aspose.Words.Document asposeDocument = new Aspose.Words.Document(resultDocument.Stream);
+    // Open the result with Aspose.Words, the library for the result's format
+    Aspose.Words.Document asposeDocument = new Aspose.Words.Document(resultDocument.Stream);
 
-      // Access the Document's builder to add content.
-      DocumentBuilder builder = new DocumentBuilder(asposeDocument);
+    // Add some text to the document
+    Aspose.Words.DocumentBuilder builder = new Aspose.Words.DocumentBuilder(asposeDocument);
+    builder.Writeln("Hello, World!");
+    builder.Write("This is an example of using Aspose.Words.");
 
-      // Add some text to the document.
-      builder.Writeln("Hello, World!");
-      builder.Write("This is an example of using Aspose.Words.");
-
-      // Save the document to a file.
-      asposeDocument.Save("output.docx");
+    asposeDocument.Save("output.docx");
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/how-to-get-result-document-object/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/how-to-get-result-document-object/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/modify-result-document-using-aspose.png)
 
 ## See also
 

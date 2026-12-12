@@ -32,13 +32,13 @@ structuredData:
 
 To save output document in different format, follow these steps:
 
-1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
-2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
-3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare/index) method. Specify the result document path with the required format.
+1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
+2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
+3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare/index) method. Specify the result document path with the required format.
 
-The following code snippet shows how to save comparison result in different format:
+For some formats, the result file's extension chooses the result's format. The example compares the coffee price lists exported in December and in January, two text files, and writes the result as a PDF:
 
-{{< tabs "example1">}}
+{{< tabs "save-comparison-result-in-different-format">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -46,15 +46,34 @@ using GroupDocs.Comparison;
 
 using (Comparer comparer = new Comparer("source.txt"))
 {
-    // Add target document
     comparer.Add("target.txt");
-
-    // Compare and save comparison result
+    // The .pdf extension makes the result a PDF
     comparer.Compare("result.pdf");
 }
 ```
 {{< /tab >}}
+{{< tab "source.txt" >}}
+{{< tab-text >}}
+`source.txt` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/save-comparison-result-in-different-format/source.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.txt" >}}
+{{< tab-text >}}
+`target.txt` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/save-comparison-result-in-different-format/target.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "save-comparison-result-in-different-format.zip" >}}  
+```text
+result.html (1 KB)
+result.pdf (34 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip)
+{{< /tab >}}
 {{< /tabs >}}
+
+Comparing text files also writes `result.html` beside the result, with the changes marked in HTML, whatever the result's extension.
+
+Which formats a result can take depends on the documents compared. A comparison of Word documents is saved as a Word document whatever the extension: a `result.pdf` path receives a DOCX file. A comparison of text files writes PDF, HTML or plain text: a `result.docx` path receives plain text. Check the result's format when you choose an extension for another input format.
 
 ## See also
 

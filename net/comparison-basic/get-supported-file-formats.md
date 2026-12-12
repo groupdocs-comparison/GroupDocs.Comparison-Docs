@@ -33,29 +33,34 @@ structuredData:
 
 The following code snippet shows how to get list of supported file formats:
 
-{{< tabs "example1">}}
+{{< tabs "get-supported-file-formats">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using GroupDocs.Comparison.Result;
 // ...
 
-IEnumerable<FileType> supportedFileTypes = FileType
-	.GetSupportedFileTypes()
-	.OrderBy(f => f.Extension);
-
-foreach (FileType fileType in supportedFileTypes)
-	Console.WriteLine(fileType);
+foreach (FileType fileType in FileType.GetSupportedFileTypes().OrderBy(f => f.Extension))
+    Console.WriteLine(fileType);
 ```
 {{< /tab >}}
+{{< tab "get-supported-file-formats.txt" >}}  
+```text
+ActionScript Programming Language format (.as)
+ActionScript Programming Language format (.as3)
+Assembler Programming Language format (.asm)
+Type of interpreter that processes shell commands (.bash)
+File determines the behavior of interactive shells (.bashrc)
+Script file in DOS, OS/2 and Microsoft Windows (.bat)
+Configuration file for package control on the server-side (.bowerrc)
+C-Based Programming Language format (.c)
+CAD file format (.cad)
+[TRUNCATED]
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/get-supported-file-formats/GetSupportedFileFormats/get-supported-file-formats.txt)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/get-supported-formats.png)
 
 ## See also
 

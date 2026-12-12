@@ -43,7 +43,7 @@ The [DisplayMode](https://reference.groupdocs.com/comparison/net/groupdocs.compa
 
 ### Revisions mode
 
-{{< tabs "example-revisions">}}
+{{< tabs "word-compare-options-revisions">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -53,27 +53,37 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     WordCompareOptions options = new WordCompareOptions
     {
         DisplayMode = WordCompareOptions.ComparisonDisplayMode.Revisions
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsRevisions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 The result:
 
-|                       Revisions mode                           |
-| :------------------------------------------------------------: |
-| ![](/comparison/net/images/word-track-changes-option-true.png) |
-
 ### Highlight mode
 
-{{< tabs "example-highlight">}}
+{{< tabs "word-compare-options-highlight">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -83,23 +93,33 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     WordCompareOptions options = new WordCompareOptions
     {
         DisplayMode = WordCompareOptions.ComparisonDisplayMode.Highlight
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsHighlight/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
 
 The result:
-
-|                       Highlight mode                            |
-| :-------------------------------------------------------------: |
-| ![](/comparison/net/images/word-track-changes-option-false.png) |
 
 For a step-by-step walkthrough comparing both modes side by side, see the related tutorial: [Word Comparison in .NET: Revision Track vs Highlight Modes](https://blog.groupdocs.com/comparison/word-comparison-net-revision-track-vs-highlight-modes/).
 
@@ -107,22 +127,40 @@ For a step-by-step walkthrough comparing both modes side by side, see the relate
 
 Set [DetectStyleChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) to `true` to include formatting differences (bold, font size, colour, etc.) alongside textual edits.
 
-{{< tabs "example-style">}}
+{{< tabs "word-compare-options-style-changes">}}
 {{< tab "C#" >}}
 ```csharp
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Options;
+// ...
+
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     WordCompareOptions options = new WordCompareOptions
     {
         DisplayMode = WordCompareOptions.ComparisonDisplayMode.Revisions,
         DetectStyleChanges = true
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsStyleChanges/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -130,21 +168,39 @@ using (Comparer comparer = new Comparer("source.docx"))
 
 Set [HeaderFootersComparison](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) to `true` to include header and footer content in the comparison.
 
-{{< tabs "example-headers">}}
+{{< tabs "word-compare-options-headers-footers">}}
 {{< tab "C#" >}}
 ```csharp
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Options;
+// ...
+
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     WordCompareOptions options = new WordCompareOptions
     {
         HeaderFootersComparison = true
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsHeadersFooters/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -152,21 +208,39 @@ using (Comparer comparer = new Comparer("source.docx"))
 
 Set [MarkLineBreaks](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) to `true` to visually mark paragraph (line) breaks that differ between documents.
 
-{{< tabs "example-linebreaks">}}
+{{< tabs "word-compare-options-line-breaks">}}
 {{< tab "C#" >}}
 ```csharp
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Options;
+// ...
+
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     WordCompareOptions options = new WordCompareOptions
     {
         MarkLineBreaks = true
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/word-compare-options/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsLineBreaks/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

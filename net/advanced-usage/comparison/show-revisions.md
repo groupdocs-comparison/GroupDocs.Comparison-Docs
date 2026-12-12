@@ -34,18 +34,18 @@ structuredData:
 
 [GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to compare and customize the display of revisions in the output document.
 
-Revision is a collection of changes received when comparing documents using built-in Word tools.
+Revisions are the changes a Word document already carries as track changes.
 
-By default, the display of revisions is enabled. To turn off the display of revisions, follow these steps:
+By default, the result keeps the documents' revisions beside the highlighted changes. To leave them out, follow these steps:
 
 1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source file path or stream.
 2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target file path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [ShowRevisions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showrevisions) property to `false`.
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+3.  Instantiate the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) object. Set `DisplayMode` to `Highlight` and the `ShowRevisions` property to `false` (`CompareOptions.ShowRevisions` is obsolete).
+4.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the `WordCompareOptions` object from the previous step.
 
-The following code snippet shows how disable the display of revisions:
+The example compares the supply agreement as Harbor Lane sent it with Northwind's tracked copy, which carries six revisions by Alex Chen and Priya Natarajan. With the default, the result keeps those revisions; with `ShowRevisions = false` it holds none. The comparison finds the same seven changes either way. In a result of Word revisions (`DisplayMode = Revisions`, the default of `WordCompareOptions`), the result's revisions are the comparison's own, and the documents' revisions are never carried into it, so `ShowRevisions` changes nothing.
 
-{{< tabs "example1">}}
+{{< tabs "hide-revisions">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -55,23 +55,32 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions options = new CompareOptions() { ShowRevisions = false };
+    WordCompareOptions options = new WordCompareOptions
+    {
+        DisplayMode = WordCompareOptions.ComparisonDisplayMode.Highlight,
+        ShowRevisions = false
+    };
     comparer.Compare("result.docx", options);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/show-revisions/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/show-revisions/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/show-revisions/HideRevisions/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-|                            Closed state                             |                             Open state                             |
-| :-----------------------------------------------------------------: | :----------------------------------------------------------------: |
-| ![](/comparison/net/images/show-revisions-true-close-revisions.png) | ![](/comparison/net/images/show-revisions-true-open-revisions.png) |
-
-
-|              Disable display Revisions               |
-| :--------------------------------------------------: |
-| ![](/comparison/net/images/show-revisions-false.png) |
 
 ## See also
 

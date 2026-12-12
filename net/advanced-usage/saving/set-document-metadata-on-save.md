@@ -47,7 +47,7 @@ The following code snippets show how to set output document metadata:
 
 ## Set metadata from source file
 
-{{< tabs "example1">}}
+{{< tabs "set-metadata-from-source">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -57,15 +57,31 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    comparer.Compare("result.docx", new SaveOptions() { CloneMetadataType = MetadataType.Source });
+    comparer.Compare("result.docx", new SaveOptions { CloneMetadataType = MetadataType.Source });
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromSource/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Set metadata from target file
 
-{{< tabs "example2">}}
+{{< tabs "set-metadata-from-target">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -75,15 +91,31 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    comparer.Compare("result.docx", new SaveOptions() { CloneMetadataType = MetadataType.Target });
+    comparer.Compare("result.docx", new SaveOptions { CloneMetadataType = MetadataType.Target });
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromTarget/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Set user-defined metadata 
 
-{{< tabs "example3">}}
+{{< tabs "set-user-defined-metadata">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -93,7 +125,7 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    SaveOptions saveOptions = new SaveOptions()
+    SaveOptions saveOptions = new SaveOptions
     {
         CloneMetadataType = MetadataType.FileAuthor,
         FileAuthorMetadata = new FileAuthorMetadata
@@ -106,6 +138,22 @@ using (Comparer comparer = new Comparer("source.docx"))
     comparer.Compare("result.docx", saveOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/set-document-metadata-on-save/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/saving/set-document-metadata-on-save/SetUserDefinedMetadata/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

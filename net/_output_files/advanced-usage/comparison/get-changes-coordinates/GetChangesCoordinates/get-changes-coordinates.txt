@@ -1,0 +1,9 @@
+Type: Inserted, X: 0, Y: 0, Text: Returned by Northwind, 11 December
+Type: Deleted, X: 0, Y: 0, Text: Draft for Northwind review
+Type: Deleted, X: 511.53522, Y: 244.08324, Text: 40
+Type: Inserted, X: 525.0509, Y: 244.08324, Text: 85
+Type: Inserted, X: 85.3312, Y: 375.5213, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: Deleted, X: 250.6924, Y: 482.9786, Text: 30
+Type: Inserted, X: 265.5587, Y: 482.9786, Text: 45
+Type: Deleted, X: 85.3312, Y: 564.53253, Text:  Orders cancelled later than that are charged at half their value.
+Type: Inserted, X: 453.322, Y: 607.00616, Text:  Signed for Northwind, 11 December

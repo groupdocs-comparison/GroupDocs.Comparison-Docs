@@ -33,35 +33,50 @@ structuredData:
 [GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to set author of changes name in the resulting document. To do this, follow these steps:
 1. Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify a source file path or an input stream.
 2. Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify a target file path or an input stream.
-3. Instantiate the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) object. Set [DisplayMode](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) to `Revisions` and [ShowRevisions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/showrevisions/) to `true`.
+3. Instantiate the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) object. Set [DisplayMode](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) to `Revisions`, its default.
 4. Set author of changes by changing the [RevisionAuthorName](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) property.
 5. Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the `WordCompareOptions` object from previous step.
 
-The following code snippet shows how to change author of changes:
+The changes are written as Word revisions, and their author is "GroupDocs" unless `RevisionAuthorName` names someone else. `ShowRevisions` does not affect it. With `DisplayMode = Highlight` the result holds no revisions of the comparison, so the name appears nowhere.
 
-{{< tabs "example1">}}
-{{< tab ".NET" >}}
-```cs
+The example records Northwind's changes to the supply agreement under the name of Lena Park, who reviews them at Harbor Lane: the result's 13 revisions are hers.
+
+{{< tabs "set-author-of-changes">}}
+{{< tab "C#" >}}
+```csharp
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Options;
+// ...
+
 using (Comparer comparer = new Comparer("source.docx"))
 {
-  comparer.Add("target.docx");
-
-  WordCompareOptions options = new WordCompareOptions()
-  {
-    DisplayMode = WordCompareOptions.ComparisonDisplayMode.Revisions,
-    ShowRevisions = true,
-    RevisionAuthorName = "New author",
-  };
-
-  comparer.Compare("result.docx", options);
+    comparer.Add("target.docx");
+    WordCompareOptions options = new WordCompareOptions
+    {
+        DisplayMode = WordCompareOptions.ComparisonDisplayMode.Revisions,
+        RevisionAuthorName = "Lena Park"
+    };
+    comparer.Compare("result.docx", options);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/setting-author-of-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/setting-author-of-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/setting-author-of-changes/SetAuthorOfChanges/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
- ![Change author](/comparison/net/images/set-new-author-of-changes-example.png)
 
 ## See also
 

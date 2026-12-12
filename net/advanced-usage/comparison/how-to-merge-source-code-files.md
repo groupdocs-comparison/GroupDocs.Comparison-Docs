@@ -38,67 +38,69 @@ structuredData:
 
 [GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to merge source code files by using the [ComparisonAction](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/changeinfo/properties/comparisonaction) properties:
 
-- [ComparisonAction.Accept](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) accepts the found changes and adds them to the file without highlighting
-- [ComparisonAction.Reject](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) rejects the found changes and removes them from the output file
+- [ComparisonAction.Accept](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) accepts the found changes and adds them to the file without highlighting
+- [ComparisonAction.Reject](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) rejects the found changes and removes them from the output file
 
 To apply/reject changes to output file, follow these steps:
 
-1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
-2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
-3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare/index) method.
-4.  Call the [GetChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/getchanges/index) method to get changes list.
-5.  Set the [ComparisonAction](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/changeinfo/properties/comparisonaction) of the appropriate change object to the [ComparisonAction.Accept](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) or [ComparisonAction.Reject](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) value;
-6.  Call the [ApplyChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/applychanges/index) method. Specify the collection of changes.
+1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
+2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
+3.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/compare/index) method with `GenerateSummaryPage = false`. With the summary page (the default), the merged file ends with the summary's text, "SOURCE AND TARGET FILES ARE EQUAL", which is not code.
+4.  Call the [GetChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/getchanges/index) method to get changes list.
+5.  Set the [ComparisonAction](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/changeinfo/properties/comparisonaction) of the appropriate change object to the [ComparisonAction.Accept](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) or [ComparisonAction.Reject](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/comparisonaction) value;
+6.  Call the [ApplyChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/applychanges/index) method. Specify the collection of changes.
 
-For example, you need to compare and merge several versions of source code files and to accept or discard changes made by different persons.
+The dock's `LabelPrinter` class came back from review with two edits: its summary names the warehouse system, and `PrintCaseLabel` is gone. Dock 2 still prints case labels, so the merge takes what the target adds and keeps what it deletes: insertions are accepted and deletions rejected.
 
-![](/comparison/net/images/how-to-merge-source-code-file-source.png)
-![](/comparison/net/images/how-to-merge-source-code-file-target.png)
-
-The differences show that two methods are in the **source.cs** file: `AddNumbers` and `Sum`.
-
-If you do not use the [ComparisonAction](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/changeinfo/properties/comparisonaction) property, all changes are committed to the output file, and these methods are removed. If you need to control the merging of files, the [ComparisonAction](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/changeinfo/properties/comparisonaction) property helps you.
-
-The following code snippet shows how to merge two source code files:
-
-{{< tabs "example1">}}
+{{< tabs "merge-source-code-files">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
-using GroupDocs.Comparison.Result;
-using GroupDocs.Comparison.Options;
+using System;
 using System.IO;
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Options;
+using GroupDocs.Comparison.Result;
 // ...
 
-using (Comparer comparer = new Comparer("source.docx"))
+using (Comparer comparer = new Comparer("source.cs"))
 {
-    comparer.Add("target.docx");
-    comparer.Compare("result.docx");
-
+    comparer.Add("target.cs");
+    comparer.Compare(new CompareOptions { GenerateSummaryPage = false });
     ChangeInfo[] changes = comparer.GetChanges();
-    for (int i = 0; i < 10; i++)
+
+    // Take what the target adds, keep what it deletes
+    foreach (ChangeInfo change in changes)
     {
-        changes[i].ComparisonAction = ComparisonAction.Accept;
+        change.ComparisonAction = change.Type == ChangeType.Deleted ? ComparisonAction.Reject : ComparisonAction.Accept;
+        Console.WriteLine($"{change.ComparisonAction,-6} {change.Type,-8} {change.Text.Trim()}");
     }
 
-    for (int i = 10; i < changes.Length; i++)
-    {
-    	changes[i].ComparisonAction = ComparisonAction.Reject;
-    }
-
-    comparer.ApplyChanges(File.Create("result.docx"), new ApplyChangeOptions { Changes = changes });
+    using (Stream resultStream = File.Create("result.cs"))
+        comparer.ApplyChanges(resultStream, new ApplyChangeOptions { Changes = changes });
 }
 ```
 {{< /tab >}}
+{{< tab "source.cs" >}}
+{{< tab-text >}}
+`source.cs` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/how-to-merge-source-code-files/source.cs) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.cs" >}}
+{{< tab-text >}}
+`target.cs` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/how-to-merge-source-code-files/target.cs) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merge-source-code-files.zip" >}}  
+```text
+result.cs (651 bytes)
+result.html (1 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip)
+{{< /tab >}}
 {{< /tabs >}}
 
+## Result
 
-As a result, you get a merged source code file where the deleted elements are marked in <font color="red">**red**</font>, the added – in <font color="blue">**blue**</font>, and the modified – in <font color="green">**green**</font>.
+`result.cs` holds the source's code with the target's new summary words, and `PrintCaseLabel` is still there. Beside it, `result.html` shows the same code with every change highlighted.
 
-Also you  receive an HTML file in HTML  with changed places in the code.
-
-| Result source code file                                                 | Result HTML file                                                          |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| ![](/comparison/net/images/how-to-merge-source-code-file-result-CS.png) | ![](/comparison/net/images/how-to-merge-source-code-file-result-HTML.png) |
-
-As you can see from the resulting files, only one of the two methods was removed.
+Accepting every change gives the target's code and rejecting every change the source's. The comparison aligns code character by character, so a mix gives whole lines only where each edit is a block of its own, as here: a method replaced in the middle of a file comes back as fragments of both versions.

@@ -34,45 +34,60 @@ structuredData:
         text: Display information about the changes coordinates using the Box field for each element of the changes info object, and then use the field with the name of the coordinate.
 ---
 
-[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to detect changes between source and target documents and get changes coordinates at document preview images. These coordinates can be useful to highlight changes at the document preview images.
+[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to detect changes between source and target documents and get changes coordinates at document preview images. These coordinates can be useful to highlight changes at the document preview images.
 
 To get the changes coordinates, follow these steps:
 
-1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
-2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [CalculateCoordinates](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/calculatecoordinates) property to `true`.
-4.  Set the [CalculateCoordinatesMode](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/calculatecoordinatesmode) to `CalculateCoordinatesModeEnumeration.Source` or `CalculateCoordinatesModeEnumeration.Target` if you want to get coordinates from source or target document.
-5.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
-6.  Call the [GetChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/getchanges/index) method.
+1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
+2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
+3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [CalculateCoordinates](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/calculatecoordinates) property to `true`.
+4.  Set the [CalculateCoordinatesMode](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/calculatecoordinatesmode) to `CalculateCoordinatesModeEnumeration.Source` or `CalculateCoordinatesModeEnumeration.Target` if you want to get coordinates from source or target document.
+5.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+6.  Call the [GetChanges](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/getchanges/index) method.
 
-The following code snippet shows how to compare multiple documents with specific options:
+The following code snippet prints each change's type, coordinates and text:
 
-{{< tabs "example1">}}
+{{< tabs "get-changes-coordinates">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
 using GroupDocs.Comparison;
-using GroupDocs.Comparison.Result;
 using GroupDocs.Comparison.Options;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions compareOptions = new CompareOptions(){ CalculateCoordinates = true };
-    comparer.Compare(compareOptions);
-    ChangeInfo[] changes = comparer.GetChanges();
-    foreach (ChangeInfo change in changes)
-        Console.WriteLine("Change Type: {0}, X: {1}, Y: {2}, Text: {3}", 
-            change.Type, 
-            change.Box.X, 
-            change.Box.Y, 
-            change.Text);
+    comparer.Compare(new CompareOptions { CalculateCoordinates = true });
+    foreach (ChangeInfo change in comparer.GetChanges())
+        Console.WriteLine($"Type: {change.Type}, X: {change.Box.X}, Y: {change.Box.Y}, Text: {change.Text}");
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-changes-coordinates/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-changes-coordinates/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-changes-coordinates.txt" >}}  
+```text
+Type: Inserted, X: 0, Y: 0, Text: Returned by Northwind, 11 December
+Type: Deleted, X: 0, Y: 0, Text: Draft for Northwind review
+Type: Deleted, X: 511.53522, Y: 244.08324, Text: 40
+Type: Inserted, X: 525.0509, Y: 244.08324, Text: 85
+Type: Inserted, X: 85.3312, Y: 375.5213, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: Deleted, X: 250.6924, Y: 482.9786, Text: 30
+Type: Inserted, X: 265.5587, Y: 482.9786, Text: 45
+[TRUNCATED]
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-changes-coordinates/GetChangesCoordinates/get-changes-coordinates.txt)
+{{< /tab >}}
 {{< /tabs >}}
 
-The result is as follows:
-
-![](/comparison/net/images/get-changes-coordinates.png)
+The coordinates are in points, the unit of the page sizes that `GetDocumentInfo` reports (595 x 841 for these A4 pages). A preview rendered with the default `PreviewOptions` is twice that size, 1191 x 1684 pixels, so double the coordinates to draw on it. The first two changes are the callout's text, which is inside a shape: a change in a shape has no position, and its `X` and `Y` are 0.

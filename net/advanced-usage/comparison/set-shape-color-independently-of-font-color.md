@@ -46,42 +46,44 @@ The following code snippets show how to compare documents with specific color op
 
 ## Compare documents from local disk with custom change color for shapes
 
-{{< tabs "example1">}}
+{{< tabs "set-shape-color-independently">}}
 {{< tab "C#" >}}
 ```csharp
+using System.Drawing;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
 
+CompareOptions compareOptions = new CompareOptions
+{
+    DetectStyleChanges = true,
+    MarkChangedContent = true,
+    InsertedItemStyle = new StyleSettings { FontColor = Color.Blue, ShapeColor = Color.Purple },
+    DeletedItemStyle = new StyleSettings { FontColor = Color.Red, ShapeColor = Color.Orange },
+    ChangedItemStyle = new StyleSettings { FontColor = Color.Green, ShapeColor = Color.LightGreen }
+};
+
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions compareOptions = new CompareOptions()
-    {
-        DetectStyleChanges = true,
-        MarkChangedContent = true,
-        InsertedItemStyle = new StyleSettings()
-        {
-            FontColor = System.Drawing.Color.Blue,
-            ShapeColor = System.Drawing.Color.Purple
-        },
-        DeletedItemStyle = new StyleSettings()
-        {
-            FontColor = System.Drawing.Color.Red,
-            ShapeColor = System.Drawing.Color.Orange
-        },
-        ChangedItemStyle = new StyleSettings()
-        {
-            FontColor = System.Drawing.Color.Green,
-            ShapeColor = System.Drawing.Color.LightGreen
-        }
-    }
     comparer.Compare("result.docx", compareOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/SetShapeColorIndependently/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/set-shape-color-independently-of-font-color.png)

@@ -1,0 +1,7 @@
+Harbor Lane Provisions - cheese price list
+Trade prices in USD per unit, excluding tax, valid from 1 December
+
+Code       Product                        Unit           Price
+HL-CHE-01  Cave-aged cheddar, wheel       2 kg           38.50
+HL-CHE-04  Alpine washed rind             1.5 kg         41.20
+HL-CHE-07  Goat's cheese log              1 kg           24.60

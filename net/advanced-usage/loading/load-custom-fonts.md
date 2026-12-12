@@ -41,23 +41,53 @@ To connect custom fonts and compare documents, follow these steps:
 
 The following code snippet shows how to connect custom fonts and compare documents:
 
-{{< tabs "example1">}}
+{{< tabs "load-custom-fonts">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
 
-// Instantiate the LoadOptions object and create a list of custom font directories.
 LoadOptions loadOptions = new LoadOptions();
-loadOptions.FontDirectories.Add("./fontPath/");
+loadOptions.FontDirectories.Add("fonts/");
 
 using (Comparer comparer = new Comparer("source.docx", loadOptions))
 {
-    comparer.Add("target.docx");
-    comparer.Compare("result.docx");
+    comparer.Add("target.docx", loadOptions);
+    Document result = comparer.Compare("result.docx");
+
+    // Render the result's pages with the fonts from the fonts folder
+    PreviewOptions previewOptions = new PreviewOptions(
+        pageNumber => File.Create($"result-page-{pageNumber}.png"),
+        (pageNumber, pageStream) => pageStream.Dispose());
+    previewOptions.PreviewFormat = PreviewFormats.PNG;
+    result.GeneratePreview(previewOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-custom-fonts/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-custom-fonts/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "fonts/HarborLaneSans-Regular.ttf" >}}
+{{< tab-text >}}
+`fonts/HarborLaneSans-Regular.ttf` is the sample file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-custom-fonts/fonts/HarborLaneSans-Regular.ttf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "load-custom-fonts.zip" >}}  
+```text
+result-page-1.png (16 KB)
+result-page-2.png (20 KB)
+result.docx (8 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip)
 {{< /tab >}}
 {{< /tabs >}}
 

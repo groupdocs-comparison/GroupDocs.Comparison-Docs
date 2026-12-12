@@ -1,0 +1,921 @@
+{
+  "version": 1,
+  "urlPrefix": "/comparison/net/_preview",
+  "settings": {
+    "maxPages": 10,
+    "scale": 1.5,
+    "maxWidth": 1600,
+    "jpg": "over 250 KB, quality 85",
+    "evaluation": false,
+    "viewer": "26.9.0.0",
+    "layout": 3
+  },
+  "html": true,
+  "zips": true,
+  "files": {
+    "_output_files/advanced-usage/accept-or-reject-revisions/AcceptAllRevisions/result.docx": {
+      "id": "717e4553b4939af2.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisions/result.docx": {
+      "id": "8f5143402d992fc2.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisionsStream/result.docx": {
+      "id": "f34b1ad21be8d89e.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/compare-folders/CompareFolders/Result.html": {
+      "id": "d62b4cb1c50b8e60.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChanges/result.docx": {
+      "id": "7e57ba20331c07b7.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesStream/result.docx": {
+      "id": "442d4d68a6712dca.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip": {
+      "id": "bf3c4b543c5e540f.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/adjust-comparison-sensitivity.zip": {
+      "id": "27384d86887ad2cd.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivityTables/result.docx": {
+      "id": "232717a909080b42.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-bookmarks-in-word/CompareBookmarksInWord/result.docx": {
+      "id": "f1d7560f892ca97b.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocuments/result.docx": {
+      "id": "74b55054104d890e.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocumentsStream/result.docx": {
+      "id": "f22c64d35b8d6e7a.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/CompareMultipleProtectedDocuments/result.docx": {
+      "id": "1a61edb94f2d53f0.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/CompareMultipleProtectedDocumentsStream/result.docx": {
+      "id": "c83c3cd6dee59eac.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettings/result.docx": {
+      "id": "f47e0a95e2572250.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettingsStream/result.docx": {
+      "id": "6f30ae6bbe2d0480.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/compare-of-variables-and-document-properties/CompareVariablesAndDocumentProperties/result.docx": {
+      "id": "826916912d82fed8.docx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/customize-changes-styles/CustomizeChangesStyles/result.docx": {
+      "id": "f9ad4242ea01806c.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/customize-changes-styles/CustomizeChangesStylesStream/result.docx": {
+      "id": "69dc6c4c3177290c.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/GetExtendedSummaryInformation/result.docx": {
+      "id": "74fd56e773d05a81.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/get-only-summary-page/GetOnlySummaryPage/result.docx": {
+      "id": "f6e901b3cc497415.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 612,
+      "height": 792
+    },
+    "_output_files/advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetText/result.docx": {
+      "id": "364a52afc3f309b7.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetTextStream/result.docx": {
+      "id": "80b36f03ae512eeb.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip": {
+      "id": "7b7a928aa8177d8a.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/SetShapeColorIndependently/result.docx": {
+      "id": "fd4d259f7998b0ae.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/setting-author-of-changes/SetAuthorOfChanges/result.docx": {
+      "id": "4415bc52a2afd46a.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/show-gap-lines/ShowGapLines/result.docx": {
+      "id": "d0fd65c0a7126e21.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/show-revisions/HideRevisions/result.docx": {
+      "id": "6666c80e9e0a3715.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsHeadersFooters/result.docx": {
+      "id": "0a269c11fe764dff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsHighlight/result.docx": {
+      "id": "e7cde1359ce7b226.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsLineBreaks/result.docx": {
+      "id": "71d6bee81e6f8daa.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsRevisions/result.docx": {
+      "id": "355bba643f1a6d2d.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/word-compare-options/WordCompareOptionsStyleChanges/result.docx": {
+      "id": "a316725570d4656e.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip": {
+      "id": "d95dc93863c6d1e5.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip": {
+      "id": "a97a19f6ece466ca.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip": {
+      "id": "2a871aa9fe8b573e.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/generate-document-pages-preview/GenerateSourcePagesPreview/generate-source-pages-preview.zip": {
+      "id": "7f7d50826d1965bf.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1191,
+      "height": 1684
+    },
+    "_output_files/advanced-usage/generate-document-pages-preview/GenerateTargetPagesPreview/generate-target-pages-preview.zip": {
+      "id": "2a2e6022c3c4f279.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1191,
+      "height": 1684
+    },
+    "_output_files/advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip": {
+      "id": "d08be5ca63b2fca9.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/loading/load-file-from-local-disk/LoadFileFromLocalDisk/result.docx": {
+      "id": "b2a4100f2c2d7aa5.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/loading/load-file-from-stream/LoadFileFromStream/result.docx": {
+      "id": "32e223de23466c30.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/loading/load-password-protected-documents/LoadPasswordProtectedDocuments/result.docx": {
+      "id": "64aad505c04b2b62.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeFromFileName/result.docx": {
+      "id": "54e72f5273de26f0.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeManually/result.docx": {
+      "id": "769dd921dd01d94f.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip": {
+      "id": "59e02df138263cc8.zip",
+      "skip": "not pages"
+    },
+    "_output_files/advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromSource/result.docx": {
+      "id": "9465bd076c3bb5bf.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromTarget/result.docx": {
+      "id": "4be3b0b597b43f3e.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/saving/set-document-metadata-on-save/SetUserDefinedMetadata/result.docx": {
+      "id": "38ab8d22c8b85002.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/saving/set-password-for-resultant-document/SetPasswordForResultantDocument/result.docx": {
+      "id": "99be085fb253d8c6.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/comparison-basic/compare-documents/CompareDocuments/result.docx": {
+      "id": "313859b6682c61d9.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/comparison-basic/compare-documents/CompareDocumentsStream/result.docx": {
+      "id": "3a4b40ea1cc350f4.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/comparison-basic/compare-documents/CompareDocumentsWithLoadOptions/result.docx": {
+      "id": "094a778d7e2548ab.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/comparison-basic/compare-documents/CompareDocumentsWithOptions/result.docx": {
+      "id": "ca229dd493baf252.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/comparison-basic/how-to-get-result-document-object/GetResultDocumentObject/result.docx": {
+      "id": "5800d5a72187d080.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/accept-or-reject-revisions/Document_with_revision.docx": {
+      "id": "37c59ffefc96e5fa.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/adjusting-comparison-sensitivity/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/adjusting-comparison-sensitivity/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-bookmarks-in-word/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-bookmarks-in-word/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/source.docx": {
+      "id": "85ae77d05a9a8ea8.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/target1.docx": {
+      "id": "4746f2fd199ef054.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/target2.docx": {
+      "id": "606eaec6560e1164.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/target3.docx": {
+      "id": "0e8a4c03787bd819.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target1.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target2.docx": {
+      "id": "f0bc839413e87bdf.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target3.docx": {
+      "id": "1cc5a728aaef375a.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/target1.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/target2.docx": {
+      "id": "f0bc839413e87bdf.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-multiple-documents/target3.docx": {
+      "id": "1cc5a728aaef375a.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-of-variables-and-document-properties/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/compare-of-variables-and-document-properties/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/customize-changes-styles/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/customize-changes-styles/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-changes-coordinates/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-changes-coordinates/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-list-of-changes/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-list-of-changes/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-only-summary-page/source.docx": {
+      "id": "c881813eeb605bb3.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 419,
+      "height": 297
+    },
+    "_sample_files/advanced-usage/comparison/get-only-summary-page/target.docx": {
+      "id": "6b0ab154fab58539.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 419,
+      "height": 297
+    },
+    "_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/setting-author-of-changes/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/setting-author-of-changes/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/show-gap-lines/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/show-gap-lines/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/show-revisions/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/show-revisions/target.docx": {
+      "id": "37c59ffefc96e5fa.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/word-compare-options/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/comparison/word-compare-options/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/generate-document-pages-preview/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/generate-document-pages-preview/source.pptx": {
+      "id": "21c8a134eb22da09.pptx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/advanced-usage/generate-document-pages-preview/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/generate-document-pages-preview/target.pptx": {
+      "id": "2247e9efcce4b507.pptx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/advanced-usage/loading/load-custom-fonts/source.docx": {
+      "id": "c881813eeb605bb3.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 419,
+      "height": 297
+    },
+    "_sample_files/advanced-usage/loading/load-custom-fonts/target.docx": {
+      "id": "6b0ab154fab58539.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 419,
+      "height": 297
+    },
+    "_sample_files/advanced-usage/loading/load-file-from-local-disk/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/loading/load-file-from-local-disk/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/loading/load-file-from-stream/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/loading/load-file-from-stream/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/loading/load-password-protected-documents/source.docx": {
+      "id": "85ae77d05a9a8ea8.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/loading/load-password-protected-documents/target.docx": {
+      "id": "4746f2fd199ef054.docx",
+      "skip": "password"
+    },
+    "_sample_files/advanced-usage/loading/specify-file-type-manually/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/loading/specify-file-type-manually/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/saving/set-document-metadata-on-save/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/saving/set-document-metadata-on-save/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/saving/set-password-for-resultant-document/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/advanced-usage/saving/set-password-for-resultant-document/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/comparison-basic/compare-documents/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/comparison-basic/compare-documents/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/comparison-basic/get-file-info/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/comparison-basic/how-to-get-result-document-object/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/comparison-basic/how-to-get-result-document-object/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    }
+  }
+}

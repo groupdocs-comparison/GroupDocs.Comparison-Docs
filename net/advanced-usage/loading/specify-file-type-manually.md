@@ -42,17 +42,15 @@ If you already know the format — for example, because the input is constrained
 
 Use this approach when the document format is known at compile time.
 
-{{< tabs "example1">}}
+{{< tabs "specify-file-type-manually">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
+using GroupDocs.Comparison.Result;
 // ...
 
-LoadOptions loadOptions = new LoadOptions
-{
-    FileType = FileType.DOCX
-};
+LoadOptions loadOptions = new LoadOptions { FileType = FileType.DOCX };
 
 using (Comparer comparer = new Comparer("source.docx", loadOptions))
 {
@@ -61,13 +59,29 @@ using (Comparer comparer = new Comparer("source.docx", loadOptions))
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/specify-file-type-manually/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/specify-file-type-manually/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeManually/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
 
 ## Derive the file type from a file path
 
 When the file path is available and its extension is reliable, use [FileType.FromFileNameOrExtension](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.result/filetype/) to resolve the `FileType` from the extension. This still skips content-based auto-detection, but keeps the calling code generic.
 
-{{< tabs "example2">}}
+{{< tabs "specify-file-type-from-file-name">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -78,15 +92,8 @@ using GroupDocs.Comparison.Result;
 string sourcePath = "source.docx";
 string targetPath = "target.docx";
 
-LoadOptions sourceLoadOptions = new LoadOptions
-{
-    FileType = FileType.FromFileNameOrExtension(sourcePath)
-};
-
-LoadOptions targetLoadOptions = new LoadOptions
-{
-    FileType = FileType.FromFileNameOrExtension(targetPath)
-};
+LoadOptions sourceLoadOptions = new LoadOptions { FileType = FileType.FromFileNameOrExtension(sourcePath) };
+LoadOptions targetLoadOptions = new LoadOptions { FileType = FileType.FromFileNameOrExtension(targetPath) };
 
 using (Comparer comparer = new Comparer(sourcePath, sourceLoadOptions))
 {
@@ -94,6 +101,22 @@ using (Comparer comparer = new Comparer(sourcePath, sourceLoadOptions))
     comparer.Compare("result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/specify-file-type-manually/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/specify-file-type-manually/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeFromFileName/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -45,58 +45,90 @@ The following code snippets show how to get list of all changes:
 
 ## Get list of changes from local disk
 
-{{< tabs "example1">}}
+{{< tabs "get-list-of-changes">}}
 {{< tab "C#" >}}
 ```csharp
+using System;
 using GroupDocs.Comparison;
-using GroupDocs.Comparison.Options;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
     comparer.Compare();
-    ChangeInfo[] changes = comparer.GetChanges();
-    foreach (ChangeInfo change in changes)
-        Console.WriteLine("Change Type: {0}, Page: {1}, Change ID: {2}, Text: {3}", 
-            change.Type, 
-            change.PageInfo.PageNumber, 
-            change.Id, 
-            change.Text
-        );
+    foreach (ChangeInfo change in comparer.GetChanges())
+        Console.WriteLine($"Type: {change.Type}, Page: {change.PageInfo.PageNumber}, Id: {change.Id}, Text: {change.Text}");
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-list-of-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-list-of-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-list-of-changes.txt" >}}  
+```text
+Type: Inserted, Page: 1, Id: 0, Text: Returned by Northwind, 11 December
+Type: Deleted, Page: 1, Id: 1, Text: Draft for Northwind review
+Type: Deleted, Page: 2, Id: 2, Text: 40
+Type: Inserted, Page: 2, Id: 3, Text: 85
+Type: Inserted, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: Deleted, Page: 2, Id: 5, Text: 30
+Type: Inserted, Page: 2, Id: 6, Text: 45
+[TRUNCATED]
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-list-of-changes/GetListOfChanges/get-list-of-changes.txt)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/get-changes-list.png)
 
 ## Get list of changes from stream
 
-{{< tabs "example2">}}
+{{< tabs "get-list-of-changes-stream">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
-using GroupDocs.Comparison.Options;
+using System;
 using System.IO;
+using GroupDocs.Comparison;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     comparer.Add(File.OpenRead("target.docx"));
     comparer.Compare();
-    ChangeInfo[] changes = comparer.GetChanges();
-    foreach (ChangeInfo change in changes)
-        Console.WriteLine("Change Type: {0}, Page: {1}, Change ID: {2}, Text: {3}", 
-            change.Type, 
-            change.PageInfo.PageNumber, 
-            change.Id, 
-            change.Text
-        );
+    foreach (ChangeInfo change in comparer.GetChanges())
+        Console.WriteLine($"Type: {change.Type}, Page: {change.PageInfo.PageNumber}, Id: {change.Id}, Text: {change.Text}");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-list-of-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-list-of-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-list-of-changes-stream.txt" >}}  
+```text
+Type: Inserted, Page: 1, Id: 0, Text: Returned by Northwind, 11 December
+Type: Deleted, Page: 1, Id: 1, Text: Draft for Northwind review
+Type: Deleted, Page: 2, Id: 2, Text: 40
+Type: Inserted, Page: 2, Id: 3, Text: 85
+Type: Inserted, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: Deleted, Page: 2, Id: 5, Text: 30
+Type: Inserted, Page: 2, Id: 6, Text: 45
+[TRUNCATED]
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-list-of-changes/GetListOfChangesStream/get-list-of-changes-stream.txt)
 {{< /tab >}}
 {{< /tabs >}}
 

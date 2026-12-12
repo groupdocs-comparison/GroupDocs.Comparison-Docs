@@ -65,121 +65,177 @@ The following code snippet shows how to generate document previews:
 
 ## Get page previews for source document
 
-{{< tabs "example1">}}
+{{< tabs "generate-source-pages-preview">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
-    PreviewOptions previewOptions = new PreviewOptions(pageNumber =>
-    {
-        var pagePath = Path.Combine(@"D:\Temp\", $"result_{pageNumber}.png");
-        return File.Create(pagePath);
-    });
+    PreviewOptions previewOptions = new PreviewOptions(
+        pageNumber => File.Create($"source-page-{pageNumber}.png"),
+        // The page is complete once its stream is closed
+        (pageNumber, pageStream) => pageStream.Dispose());
     previewOptions.PreviewFormat = PreviewFormats.PNG;
     previewOptions.PageNumbers = new int[] { 1, 2 };
     comparer.Source.GeneratePreview(previewOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-source-pages-preview.zip" >}}  
+```text
+source-page-1.png (67 KB)
+source-page-2.png (71 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GenerateSourcePagesPreview/generate-source-pages-preview.zip)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/generate-document-pages-preview.png)
 
 ## Get page previews for target document
 
-{{< tabs "example2">}}
+{{< tabs "generate-target-pages-preview">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    PreviewOptions previewOptions = new PreviewOptions(pageNumber =>
-    {
-        var pagePath = Path.Combine(@"C:\", $"result_{pageNumber}.png");
-        return File.Create(pagePath);
-    });
+    PreviewOptions previewOptions = new PreviewOptions(
+        pageNumber => File.Create($"target-page-{pageNumber}.png"),
+        (pageNumber, pageStream) => pageStream.Dispose());
     previewOptions.PreviewFormat = PreviewFormats.PNG;
     previewOptions.PageNumbers = new int[] { 1, 2 };
     comparer.Targets[0].GeneratePreview(previewOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-target-pages-preview.zip" >}}  
+```text
+target-page-1.png (69 KB)
+target-page-2.png (76 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GenerateTargetPagesPreview/generate-target-pages-preview.zip)
+{{< /tab >}}
 {{< /tabs >}}
 
 ## Get page previews for output document
 
-{{< tabs "example3">}}
+{{< tabs "generate-result-pages-preview">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
     comparer.Compare("result.docx");
-    Document document = new Document(File.OpenRead("result.docx"));
-    PreviewOptions previewOptions = new PreviewOptions(pageNumber =>
-    {
-        var pagePath = Path.Combine(@"C:\", $"result_{pageNumber}.png");
-        return File.Create(pagePath);
-    });
-    previewOptions.PreviewFormat = PreviewFormats.PNG;
-    previewOptions.PageNumbers = new int[] { 1, 2 };
-    document.GeneratePreview(previewOptions);
 }
+
+// Any document can be previewed: here the result just written
+Document document = new Document("result.docx");
+PreviewOptions previewOptions = new PreviewOptions(
+    pageNumber => File.Create($"result-page-{pageNumber}.png"),
+    (pageNumber, pageStream) => pageStream.Dispose());
+previewOptions.PreviewFormat = PreviewFormats.PNG;
+previewOptions.PageNumbers = new int[] { 1, 2 };
+document.GeneratePreview(previewOptions);
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-result-pages-preview.zip" >}}  
+```text
+result-page-1.png (70 KB)
+result-page-2.png (81 KB)
+result.docx (11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Set specific size and resolution for preview images
 
-{{< tabs "example4">}}
+{{< tabs "generate-presentation-pages-preview">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.pptx"))
 {
     comparer.Add("target.pptx");
     comparer.Compare("result.pptx");
-    Document document = new Document(File.OpenRead("result.pptx"));
-    PreviewOptions previewOptions = new PreviewOptions(pageNumber =>
-    {
-        var pagePath = Path.Combine(@"C:\", $"result_{pageNumber}.png");
-        return File.Create(pagePath);
-    });
-    previewOptions.PreviewFormat = PreviewFormats.PNG;
-    previewOptions.PageNumbers = new int[] { 1, 2 };
-    previewOptions.Height = 1000;
-    previewOptions.Width = 1000;
-
-    previewOptions.Resolution = new PreviewResolution()
-    {
-      HorizontalResolution = 300,
-      VerticalResolution = 300
-    };
-
-    document.GeneratePreview(previewOptions);
 }
+
+Document document = new Document("result.pptx");
+PreviewOptions previewOptions = new PreviewOptions(
+    pageNumber => File.Create($"result-page-{pageNumber}.png"),
+    (pageNumber, pageStream) => pageStream.Dispose());
+previewOptions.PreviewFormat = PreviewFormats.PNG;
+previewOptions.PageNumbers = new int[] { 1, 2 };
+// Each image is 1000 x 1000 pixels at 300 dpi
+previewOptions.Width = 1000;
+previewOptions.Height = 1000;
+previewOptions.Resolution = new PreviewResolution
+{
+    HorizontalResolution = 300,
+    VerticalResolution = 300
+};
+document.GeneratePreview(previewOptions);
 ```
+{{< /tab >}}
+{{< tab "source.pptx" >}}
+{{< tab-text >}}
+`source.pptx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/source.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.pptx" >}}
+{{< tab-text >}}
+`target.pptx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/target.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-presentation-pages-preview.zip" >}}  
+```text
+result-page-1.png (303 KB)
+result-page-2.png (25 KB)
+result.pptx (167 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -187,38 +243,54 @@ using (Comparer comparer = new Comparer("source.pptx"))
 
 ## Get page previews and clean resources manually
 
-{{< tabs "example5">}}
+{{< tabs "generate-pages-preview-release-stream">}}
 {{< tab "C#" >}}
 ```csharp
+using System;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
-
-// Method should match with ReleasePageStream delegate signature
-private void UserReleaseStreamMethod(int pageNumber, Stream stream)
-{
-    Console.WriteLine($"Releasing memory for page: {pageNumber}");
-    stream.Close();
-}
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
     comparer.Compare("result.docx");
-    Document document = new Document(File.OpenRead("result.docx"));
-    PreviewOptions previewOptions = new PreviewOptions(pageNumber =>
-    {
-        var pagePath = Path.Combine(@"C:\", $"result_{pageNumber}.png");
-        return File.Create(pagePath);
-    });
-    previewOptions.PreviewFormat = PreviewFormats.PNG;
-    previewOptions.PageNumbers = new int[] { 1, 2 };
-    // here we set delegate target method
-    previewOptions.ReleasePageStream = UserReleaseStreamMethod;
-    document.GeneratePreview(previewOptions);
+}
+
+Document document = new Document("result.docx");
+PreviewOptions previewOptions = new PreviewOptions(pageNumber => File.Create($"result-page-{pageNumber}.png"));
+previewOptions.PreviewFormat = PreviewFormats.PNG;
+previewOptions.PageNumbers = new int[] { 1, 2 };
+// The method that receives each page's stream once the page is written
+previewOptions.ReleasePageStream = UserReleaseStreamMethod;
+document.GeneratePreview(previewOptions);
+
+// The method matches the ReleasePageStream delegate
+static void UserReleaseStreamMethod(int pageNumber, Stream stream)
+{
+    Console.WriteLine($"Releasing memory for page: {pageNumber}");
+    stream.Dispose();
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/generate-document-pages-preview/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-pages-preview-release-stream.zip" >}}  
+```text
+result-page-1.png (70 KB)
+result-page-2.png (81 KB)
+result.docx (11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip)
 {{< /tab >}}
 {{< /tabs >}}
 

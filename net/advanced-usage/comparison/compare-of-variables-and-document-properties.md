@@ -34,21 +34,23 @@ structuredData:
 
 [GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to compare various properties of a Word document such as _Variable_, _Built_, and _Custom_ properties.
 
-Use the following fields of the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) class to enable comparison functions for document properties:
+Use the following properties of the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) class to enable comparison functions for document properties (`CompareOptions` has them too, obsolete):
 
-- [CompareVariableProperty](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/comparevariableproperty) allows the comparison of _variable_ properties
-- [CompareDocumentProperty](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/comparedocumentproperty) allows  the comparison of _built_ and _custom_ properties
+- `CompareVariableProperty` allows the comparison of _variable_ properties
+- `CompareDocumentProperty` allows the comparison of _built_ and _custom_ properties
 
 To activate compare document properties, follow these steps:
 
 1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source file path or stream.
 2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target file path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [CompareVariableProperty](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/comparevariableproperty) property to `true` for the _variable_ properties and/or [CompareDocumentProperty](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/comparedocumentproperty)  for _built_ and _custom_ properties.
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+3.  Instantiate the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) object. Set `DisplayMode` to `Highlight`, which writes the changes as with `CompareOptions` (the default, `Revisions`, writes them as Word revisions). Set `CompareVariableProperty` to `true` for the _variable_ properties and/or `CompareDocumentProperty` for _built_ and _custom_ properties.
+4.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the `WordCompareOptions` object from the previous step.
 
-The following code snippet shows how activate comparison of the Variable, Built and Custom properties:
+The properties are not text, so they are not among the changes `GetChanges` returns: the result gets a **Properties Summary Page** after the summary page, with a table of the properties whose values differ, each with the target's value. The built-in table can list `HeadingPairs` and `TitlesOfParts` as modified, with the values `System.Object[]` and `System.String[]`, even when both documents hold the same values.
 
-{{< tabs "example1">}}
+In the example, Northwind's returned copy of the supply agreement has the variable `Revision` 2 instead of 1, the custom property `Review status` "Returned" instead of "Draft", and Northwind's company name, last author and comments:
+
+{{< tabs "compare-variables-and-document-properties">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -58,16 +60,30 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions options = new CompareOptions();
-    options.CompareVariableProperty = true; // to activate the comparison of variable properties
-    options.CompareDocumentProperty = true; // to activate the comparison of built and custom properties
-
+    WordCompareOptions options = new WordCompareOptions
+    {
+        DisplayMode = WordCompareOptions.ComparisonDisplayMode.Highlight,
+        CompareVariableProperty = true, // variable properties
+        CompareDocumentProperty = true  // built-in and custom properties
+    };
     comparer.Compare("result.docx", options);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-of-variables-and-document-properties/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-of-variables-and-document-properties/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/compare-of-variables-and-document-properties/CompareVariablesAndDocumentProperties/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/properties-summary-page.png)

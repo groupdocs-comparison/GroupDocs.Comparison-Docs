@@ -39,74 +39,82 @@ The following code samples show how to get file information:
 
 ## Get file info for the file from local disk
 
-{{< tabs "example1">}}
+{{< tabs "get-document-info">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Interfaces;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     IDocumentInfo info = comparer.Source.GetDocumentInfo();
-    for (int i = 0; i < info.PageCount; i++)
-    {
-        Console.WriteLine("\n" +
-            "Page number: {5}\n" +
-            "File type: {0}\n" +
-            "Number of pages: {1}\n" +
-            "Document size: {2} bytes\n" +
-            "Width: {3}\n" +
-            "Height: {4} ",
-            info.FileType, 
-            info.PageCount, 
-            info.Size, 
-            info.PagesInfo[i].Width, 
-            info.PagesInfo[i].Height, i + 1
-        );
-    }
+    Console.WriteLine($"File type: {info.FileType.FileFormat}");
+    Console.WriteLine($"Number of pages: {info.PageCount}");
+    Console.WriteLine($"Document size: {info.Size} bytes");
+    foreach (PageInfo page in info.PagesInfo)
+        Console.WriteLine($"Page {page.PageNumber}: {page.Width} x {page.Height}");
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/get-file-info/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-document-info.txt" >}}  
+```text
+File type: Microsoft Word Document
+Number of pages: 3
+Document size: 10217 bytes
+Page 1: 595 x 841
+Page 2: 595 x 841
+Page 3: 595 x 841
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/get-file-info/GetDocumentInfo/get-document-info.txt)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/get-file-info.png)
 
 ## Get file info for the file from stream
 
-{{< tabs "example2">}}
+{{< tabs "get-document-info-stream">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Interfaces;
-using System.IO;
+using GroupDocs.Comparison.Result;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     IDocumentInfo info = comparer.Source.GetDocumentInfo();
-    for (int i = 0; i < info.PageCount; i++)
-    {
-        Console.WriteLine("\n" +
-            "Page number: {5}\n" +
-            "File type: {0}\n" +
-            "Number of pages: {1}\n" +
-            "Document size: {2} bytes\n" +
-            "Width: {3}\n" +
-            "Height: {4} ",
-            info.FileType, 
-            info.PageCount, 
-            info.Size, 
-            info.PagesInfo[i].Width, 
-            info.PagesInfo[i].Height, i + 1
-        );
-    }
+    Console.WriteLine($"File type: {info.FileType.FileFormat}");
+    Console.WriteLine($"Number of pages: {info.PageCount}");
+    Console.WriteLine($"Document size: {info.Size} bytes");
+    foreach (PageInfo page in info.PagesInfo)
+        Console.WriteLine($"Page {page.PageNumber}: {page.Width} x {page.Height}");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/get-file-info/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "get-document-info-stream.txt" >}}  
+```text
+File type: Microsoft Word Document
+Number of pages: 3
+Document size: 10217 bytes
+Page 1: 595 x 841
+Page 2: 595 x 841
+Page 3: 595 x 841
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/get-file-info/GetDocumentInfoStream/get-document-info-stream.txt)
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -54,93 +54,133 @@ The following code snippets show how to accept/reject changes:
 
 ## Accept or Reject changes for documents stored at local disk
 
-{{< tabs "example1">}}
+{{< tabs "accept-or-reject-detected-changes">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 using GroupDocs.Comparison.Result;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    comparer.Compare();
+    comparer.Compare(new CompareOptions { GenerateSummaryPage = false });
     ChangeInfo[] changes = comparer.GetChanges();
-    changes[0].ComparisonAction = ComparisonAction.Reject;
-    comparer.ApplyChanges(File.Create("result.docx"), new SaveOptions(), new ApplyChangeOptions() 
-    { 
-      Changes = changes 
-    });
+
+    // Keep payment within 30 days: reject that change, accept the rest
+    foreach (ChangeInfo change in changes)
+        change.ComparisonAction = change.Text == "30" || change.Text == "45" ? ComparisonAction.Reject : ComparisonAction.Accept;
+
+    comparer.ApplyChanges("result.docx", new ApplyChangeOptions { Changes = changes });
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChanges/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-|                            Accepted changes                             |                             Rejected changes                            |
-| :-----------------------------------------------------------------: | :----------------------------------------------------------------: |
-| ![](/comparison/net/images/accepted-changes.png) | ![](/comparison/net/images/rejected-changes.png) |
-
-
 
 ## Accept or reject changes for documents provided as a stream
 
-{{< tabs "example2">}}
+{{< tabs "accept-or-reject-detected-changes-stream">}}
 {{< tab "C#" >}}
 ```csharp
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 using GroupDocs.Comparison.Result;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     comparer.Add(File.OpenRead("target.docx"));
-    comparer.Compare(new SaveOptions(), new CompareOptions());
+    comparer.Compare(new SaveOptions(), new CompareOptions { GenerateSummaryPage = false });
     ChangeInfo[] changes = comparer.GetChanges(new GetChangeOptions());
-    changes[0].ComparisonAction = ComparisonAction.Reject;
-    comparer.ApplyChanges(File.Create("result.docx"), new SaveOptions(), new ApplyChangeOptions() 
-    { 
-      Changes = changes 
-    });
+    foreach (ChangeInfo change in changes)
+        change.ComparisonAction = change.Text == "30" || change.Text == "45" ? ComparisonAction.Reject : ComparisonAction.Accept;
+
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.ApplyChanges(resultStream, new SaveOptions(), new ApplyChangeOptions { Changes = changes });
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Accept or reject detected changes using SaveOriginalState option
 
-{{< tabs "example3">}}
+{{< tabs "accept-or-reject-detected-changes-twice">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 using GroupDocs.Comparison.Result;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    comparer.Compare();
+    comparer.Compare(new CompareOptions { GenerateSummaryPage = false });
+
+    // Reject every change, and keep the changes as they were detected for a second pass
     ChangeInfo[] changes = comparer.GetChanges();
-    changes[0].ComparisonAction = ComparisonAction.Reject;
-    comparer.ApplyChanges("resultWithRejectedChange.docx", new ApplyChangeOptions() 
-    { 
-      Changes = changes, SaveOriginalState = true 
-    });
+    foreach (ChangeInfo change in changes)
+        change.ComparisonAction = ComparisonAction.Reject;
+    comparer.ApplyChanges("resultWithRejectedChanges.docx", new ApplyChangeOptions { Changes = changes, SaveOriginalState = true });
+
+    // Then accept every change
     changes = comparer.GetChanges();
-    changes[0].ComparisonAction = ComparisonAction.Accept;
-    comparer.ApplyChanges("resultWithAcceptedChange.docx", new ApplyChangeOptions() 
-    { 
-      Changes = changes 
-    });
+    foreach (ChangeInfo change in changes)
+        change.ComparisonAction = ComparisonAction.Accept;
+    comparer.ApplyChanges("resultWithAcceptedChanges.docx", new ApplyChangeOptions { Changes = changes });
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "accept-or-reject-detected-changes-twice.zip" >}}  
+```text
+resultWithAcceptedChanges.docx (10 KB)
+resultWithRejectedChanges.docx (10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip)
 {{< /tab >}}
 {{< /tabs >}}
 

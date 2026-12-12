@@ -1,0 +1,15 @@
+Harbor Lane Provisions - coffee price list
+Trade prices in USD per unit, excluding tax, valid from [1 December](4 January)
+
+Code       Product                        Unit           Price
+NW-ARB-01  Arabica, Huila, washed         1 kg           21.90
+NW-ARB-02  Arabica, Sidamo, natural       1 kg           23.50
+NW-ESP-01  Espresso blend                 1 kg           [19](20).[80](35)
+NW-HSE-25  House Blend, retail bag        250 g           [8](9).[90](45)
+NW-DEC-01  Decaf blend, Swiss water       1 kg           21.20
+
+
+	Summary page
+
+Count of deleted components: 6
+Count of inserted components: 6

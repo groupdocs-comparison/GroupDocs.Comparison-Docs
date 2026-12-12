@@ -37,23 +37,38 @@ To work with stream, follow these steps:
 
 The following code snippet shows how to load file from stream:
 
-{{< tabs "example1">}}
+{{< tabs "load-file-from-stream">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
 using System.IO;
+using GroupDocs.Comparison;
 // ...
 
 using (Stream sourceStream = File.OpenRead("source.docx"))
 using (Stream targetStream = File.OpenRead("target.docx"))
+using (Comparer comparer = new Comparer(sourceStream))
 {
-    using (Comparer comparer = new Comparer(sourceStream))
-    {
-        comparer.Add(targetStream);
-        comparer.Compare(File.Create("result.docx"));
-    }
+    comparer.Add(targetStream);
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.Compare(resultStream);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-file-from-stream/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-file-from-stream/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-file-from-stream/LoadFileFromStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

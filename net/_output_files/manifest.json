@@ -1,0 +1,488 @@
+{
+  "accept-or-reject-revisions": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisions/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AcceptOrRejectRevisions"
+  },
+  "accept-or-reject-revisions-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisionsStream/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AcceptOrRejectRevisionsStream"
+  },
+  "accept-all-revisions": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/accept-or-reject-revisions/AcceptAllRevisions/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AcceptAllRevisions"
+  },
+  "compare-folders": {
+    "type": "file",
+    "file": "Result.html",
+    "path": "advanced-usage/compare-folders/CompareFolders/Result.html",
+    "preview": "<!DOCTYPE html><style>\ndetails {\n   padding-left: 20px;\n}\ndetails details \n   padding-left: calc(100 % -20px);\n}\ndetails summary {\n    padding-left: 20px;\n    cursor: pointer;\n[TRUNCATED]",
+    "function": "CompareFolders"
+  },
+  "accept-or-reject-detected-changes": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChanges/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AcceptOrRejectDetectedChanges"
+  },
+  "accept-or-reject-detected-changes-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesStream/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "AcceptOrRejectDetectedChangesStream"
+  },
+  "accept-or-reject-detected-changes-twice": {
+    "type": "zip",
+    "file": "accept-or-reject-detected-changes-twice.zip",
+    "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip",
+    "contents": [
+      "resultWithAcceptedChanges.docx",
+      "resultWithRejectedChanges.docx"
+    ],
+    "preview": "resultWithAcceptedChanges.docx (10 KB)\nresultWithRejectedChanges.docx (10 KB)",
+    "function": "AcceptOrRejectDetectedChangesTwice"
+  },
+  "adjust-comparison-sensitivity": {
+    "type": "zip",
+    "file": "adjust-comparison-sensitivity.zip",
+    "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/adjust-comparison-sensitivity.zip",
+    "contents": [
+      "result-0.docx",
+      "result-100.docx",
+      "result-75.docx"
+    ],
+    "preview": "result-0.docx (12 KB)\nresult-100.docx (11 KB)\nresult-75.docx (11 KB)",
+    "function": "AdjustComparisonSensitivity"
+  },
+  "adjust-comparison-sensitivity-tables": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivityTables/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "AdjustComparisonSensitivityTables"
+  },
+  "compare-bookmarks-in-word": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-bookmarks-in-word/CompareBookmarksInWord/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareBookmarksInWord"
+  },
+  "compare-multiple-documents": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocuments/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleDocuments"
+  },
+  "compare-multiple-documents-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocumentsStream/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleDocumentsStream"
+  },
+  "compare-multiple-protected-documents": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/CompareMultipleProtectedDocuments/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleProtectedDocuments"
+  },
+  "compare-multiple-protected-documents-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-protected-by-password/CompareMultipleProtectedDocumentsStream/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleProtectedDocumentsStream"
+  },
+  "compare-multiple-documents-settings": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettings/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleDocumentsSettings"
+  },
+  "compare-multiple-documents-settings-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettingsStream/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareMultipleDocumentsSettingsStream"
+  },
+  "compare-variables-and-document-properties": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/compare-of-variables-and-document-properties/CompareVariablesAndDocumentProperties/result.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "CompareVariablesAndDocumentProperties"
+  },
+  "customize-changes-styles": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/customize-changes-styles/CustomizeChangesStyles/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CustomizeChangesStyles"
+  },
+  "customize-changes-styles-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/customize-changes-styles/CustomizeChangesStylesStream/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CustomizeChangesStylesStream"
+  },
+  "disable-image-comparison-in-pdf": {
+    "type": "file",
+    "file": "result.pdf",
+    "path": "advanced-usage/comparison/disable-image-comparison-in-pdf-documents/DisableImageComparisonInPdf/result.pdf",
+    "preview": "Binary file (PDF, 975 KB)",
+    "function": "DisableImageComparisonInPdf"
+  },
+  "get-changes-coordinates": {
+    "type": "text",
+    "file": "get-changes-coordinates.txt",
+    "path": "advanced-usage/comparison/get-changes-coordinates/GetChangesCoordinates/get-changes-coordinates.txt",
+    "preview": "Type: Inserted, X: 0, Y: 0, Text: Returned by Northwind, 11 December\nType: Deleted, X: 0, Y: 0, Text: Draft for Northwind review\nType: Deleted, X: 511.53522, Y: 244.08324, Text: 40\nType: Inserted, X: 525.0509, Y: 244.08324, Text: 85\nType: Inserted, X: 85.3312, Y: 375.5213, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.\nType: Deleted, X: 250.6924, Y: 482.9786, Text: 30\nType: Inserted, X: 265.5587, Y: 482.9786, Text: 45\n[TRUNCATED]",
+    "function": "GetChangesCoordinates"
+  },
+  "get-extended-summary-information": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/get-extended-information-on-the-summary-page/GetExtendedSummaryInformation/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "GetExtendedSummaryInformation"
+  },
+  "get-list-of-changes": {
+    "type": "text",
+    "file": "get-list-of-changes.txt",
+    "path": "advanced-usage/comparison/get-list-of-changes/GetListOfChanges/get-list-of-changes.txt",
+    "preview": "Type: Inserted, Page: 1, Id: 0, Text: Returned by Northwind, 11 December\nType: Deleted, Page: 1, Id: 1, Text: Draft for Northwind review\nType: Deleted, Page: 2, Id: 2, Text: 40\nType: Inserted, Page: 2, Id: 3, Text: 85\nType: Inserted, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.\nType: Deleted, Page: 2, Id: 5, Text: 30\nType: Inserted, Page: 2, Id: 6, Text: 45\n[TRUNCATED]",
+    "function": "GetListOfChanges"
+  },
+  "get-list-of-changes-stream": {
+    "type": "text",
+    "file": "get-list-of-changes-stream.txt",
+    "path": "advanced-usage/comparison/get-list-of-changes/GetListOfChangesStream/get-list-of-changes-stream.txt",
+    "preview": "Type: Inserted, Page: 1, Id: 0, Text: Returned by Northwind, 11 December\nType: Deleted, Page: 1, Id: 1, Text: Draft for Northwind review\nType: Deleted, Page: 2, Id: 2, Text: 40\nType: Inserted, Page: 2, Id: 3, Text: 85\nType: Inserted, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.\nType: Deleted, Page: 2, Id: 5, Text: 30\nType: Inserted, Page: 2, Id: 6, Text: 45\n[TRUNCATED]",
+    "function": "GetListOfChangesStream"
+  },
+  "get-only-summary-page": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/get-only-summary-page/GetOnlySummaryPage/result.docx",
+    "preview": "Binary file (DOCX, 8 KB)",
+    "function": "GetOnlySummaryPage"
+  },
+  "get-source-and-target-text": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetText/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "GetSourceAndTargetText"
+  },
+  "get-source-and-target-text-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetTextStream/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "GetSourceAndTargetTextStream"
+  },
+  "merge-source-code-files": {
+    "type": "zip",
+    "file": "merge-source-code-files.zip",
+    "path": "advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip",
+    "contents": [
+      "result.cs",
+      "result.html"
+    ],
+    "preview": "result.cs (651 bytes)\nresult.html (1 KB)",
+    "function": "MergeSourceCodeFiles"
+  },
+  "set-shape-color-independently": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/set-shape-color-independently-of-font-color/SetShapeColorIndependently/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SetShapeColorIndependently"
+  },
+  "set-author-of-changes": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/setting-author-of-changes/SetAuthorOfChanges/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "SetAuthorOfChanges"
+  },
+  "show-gap-lines": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/show-gap-lines/ShowGapLines/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "ShowGapLines"
+  },
+  "hide-revisions": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/show-revisions/HideRevisions/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "HideRevisions"
+  },
+  "word-compare-options-revisions": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/word-compare-options/WordCompareOptionsRevisions/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "WordCompareOptionsRevisions"
+  },
+  "word-compare-options-highlight": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/word-compare-options/WordCompareOptionsHighlight/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "WordCompareOptionsHighlight"
+  },
+  "word-compare-options-style-changes": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/word-compare-options/WordCompareOptionsStyleChanges/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "WordCompareOptionsStyleChanges"
+  },
+  "word-compare-options-headers-footers": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/word-compare-options/WordCompareOptionsHeadersFooters/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "WordCompareOptionsHeadersFooters"
+  },
+  "word-compare-options-line-breaks": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/comparison/word-compare-options/WordCompareOptionsLineBreaks/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "WordCompareOptionsLineBreaks"
+  },
+  "generate-source-pages-preview": {
+    "type": "zip",
+    "file": "generate-source-pages-preview.zip",
+    "path": "advanced-usage/generate-document-pages-preview/GenerateSourcePagesPreview/generate-source-pages-preview.zip",
+    "contents": [
+      "source-page-1.png",
+      "source-page-2.png"
+    ],
+    "preview": "source-page-1.png (67 KB)\nsource-page-2.png (71 KB)",
+    "function": "GenerateSourcePagesPreview"
+  },
+  "generate-target-pages-preview": {
+    "type": "zip",
+    "file": "generate-target-pages-preview.zip",
+    "path": "advanced-usage/generate-document-pages-preview/GenerateTargetPagesPreview/generate-target-pages-preview.zip",
+    "contents": [
+      "target-page-1.png",
+      "target-page-2.png"
+    ],
+    "preview": "target-page-1.png (69 KB)\ntarget-page-2.png (76 KB)",
+    "function": "GenerateTargetPagesPreview"
+  },
+  "generate-result-pages-preview": {
+    "type": "zip",
+    "file": "generate-result-pages-preview.zip",
+    "path": "advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip",
+    "contents": [
+      "result-page-1.png",
+      "result-page-2.png",
+      "result.docx"
+    ],
+    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)\nresult.docx (11 KB)",
+    "function": "GenerateResultPagesPreview"
+  },
+  "generate-presentation-pages-preview": {
+    "type": "zip",
+    "file": "generate-presentation-pages-preview.zip",
+    "path": "advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip",
+    "contents": [
+      "result-page-1.png",
+      "result-page-2.png",
+      "result.pptx"
+    ],
+    "preview": "result-page-1.png (303 KB)\nresult-page-2.png (25 KB)\nresult.pptx (167 KB)",
+    "function": "GeneratePresentationPagesPreview"
+  },
+  "generate-pages-preview-release-stream": {
+    "type": "zip",
+    "file": "generate-pages-preview-release-stream.zip",
+    "path": "advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip",
+    "contents": [
+      "result-page-1.png",
+      "result-page-2.png",
+      "result.docx"
+    ],
+    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)\nresult.docx (11 KB)",
+    "function": "GeneratePagesPreviewReleaseStream"
+  },
+  "load-custom-fonts": {
+    "type": "zip",
+    "file": "load-custom-fonts.zip",
+    "path": "advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip",
+    "contents": [
+      "result-page-1.png",
+      "result-page-2.png",
+      "result.docx"
+    ],
+    "preview": "result-page-1.png (16 KB)\nresult-page-2.png (20 KB)\nresult.docx (8 KB)",
+    "function": "LoadCustomFonts"
+  },
+  "load-file-from-local-disk": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/loading/load-file-from-local-disk/LoadFileFromLocalDisk/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "LoadFileFromLocalDisk"
+  },
+  "load-file-from-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/loading/load-file-from-stream/LoadFileFromStream/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "LoadFileFromStream"
+  },
+  "load-password-protected-documents": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/loading/load-password-protected-documents/LoadPasswordProtectedDocuments/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "LoadPasswordProtectedDocuments"
+  },
+  "load-text-from-string": {
+    "type": "text",
+    "file": "load-text-from-string.txt",
+    "path": "advanced-usage/loading/load-text-from-string/LoadTextFromString/load-text-from-string.txt",
+    "preview": "Result string:\n[source](target) text\n\n\tSummary page\n\nCount of deleted components: 1\nCount of inserted components: 1",
+    "function": "LoadTextFromString"
+  },
+  "specify-file-type-manually": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeManually/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SpecifyFileTypeManually"
+  },
+  "specify-file-type-from-file-name": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/loading/specify-file-type-manually/SpecifyFileTypeFromFileName/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SpecifyFileTypeFromFileName"
+  },
+  "save-comparison-result-in-different-format": {
+    "type": "zip",
+    "file": "save-comparison-result-in-different-format.zip",
+    "path": "advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip",
+    "contents": [
+      "result.html",
+      "result.pdf"
+    ],
+    "preview": "result.html (1 KB)\nresult.pdf (34 KB)",
+    "function": "SaveComparisonResultInDifferentFormat"
+  },
+  "set-metadata-from-source": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromSource/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SetMetadataFromSource"
+  },
+  "set-metadata-from-target": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromTarget/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SetMetadataFromTarget"
+  },
+  "set-user-defined-metadata": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/saving/set-document-metadata-on-save/SetUserDefinedMetadata/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SetUserDefinedMetadata"
+  },
+  "set-password-for-resultant-document": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "advanced-usage/saving/set-password-for-resultant-document/SetPasswordForResultantDocument/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "SetPasswordForResultantDocument"
+  },
+  "compare-documents": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "comparison-basic/compare-documents/CompareDocuments/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CompareDocuments"
+  },
+  "compare-documents-stream": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "comparison-basic/compare-documents/CompareDocumentsStream/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CompareDocumentsStream"
+  },
+  "compare-documents-with-options": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "comparison-basic/compare-documents/CompareDocumentsWithOptions/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CompareDocumentsWithOptions"
+  },
+  "compare-documents-with-load-options": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "comparison-basic/compare-documents/CompareDocumentsWithLoadOptions/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "CompareDocumentsWithLoadOptions"
+  },
+  "get-document-info": {
+    "type": "text",
+    "file": "get-document-info.txt",
+    "path": "comparison-basic/get-file-info/GetDocumentInfo/get-document-info.txt",
+    "preview": "File type: Microsoft Word Document\nNumber of pages: 3\nDocument size: 10217 bytes\nPage 1: 595 x 841\nPage 2: 595 x 841\nPage 3: 595 x 841",
+    "function": "GetDocumentInfo"
+  },
+  "get-document-info-stream": {
+    "type": "text",
+    "file": "get-document-info-stream.txt",
+    "path": "comparison-basic/get-file-info/GetDocumentInfoStream/get-document-info-stream.txt",
+    "preview": "File type: Microsoft Word Document\nNumber of pages: 3\nDocument size: 10217 bytes\nPage 1: 595 x 841\nPage 2: 595 x 841\nPage 3: 595 x 841",
+    "function": "GetDocumentInfoStream"
+  },
+  "get-supported-file-formats": {
+    "type": "text",
+    "file": "get-supported-file-formats.txt",
+    "path": "comparison-basic/get-supported-file-formats/GetSupportedFileFormats/get-supported-file-formats.txt",
+    "preview": "ActionScript Programming Language format (.as)\nActionScript Programming Language format (.as3)\nAssembler Programming Language format (.asm)\nType of interpreter that processes shell commands (.bash)\nFile determines the behavior of interactive shells (.bashrc)\nScript file in DOS, OS/2 and Microsoft Windows (.bat)\nConfiguration file for package control on the server-side (.bowerrc)\nC-Based Programming Language format (.c)\nCAD file format (.cad)\n[TRUNCATED]",
+    "function": "GetSupportedFileFormats"
+  },
+  "get-result-document-object": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "comparison-basic/how-to-get-result-document-object/GetResultDocumentObject/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "GetResultDocumentObject"
+  },
+  "load-text-from-string-and-stream": {
+    "type": "text",
+    "file": "load-text-from-string-and-stream.txt",
+    "path": "advanced-usage/loading/load-text-from-string/LoadTextFromStringAndStream/load-text-from-string-and-stream.txt",
+    "preview": "Harbor Lane Provisions - coffee price list\nTrade prices in USD per unit, excluding tax, valid from [1 December](4 January)\n\nCode       Product                        Unit           Price\nNW-ARB-01  Arabica, Huila, washed         1 kg           21.90\nNW-ARB-02  Arabica, Sidamo, natural       1 kg           23.50\nNW-ESP-01  Espresso blend                 1 kg           [19](20).[80](35)\nNW-HSE-25  House Blend, retail bag        250 g           [8](9).[90](45)\n[TRUNCATED]",
+    "function": "LoadTextFromStringAndStream"
+  }
+}

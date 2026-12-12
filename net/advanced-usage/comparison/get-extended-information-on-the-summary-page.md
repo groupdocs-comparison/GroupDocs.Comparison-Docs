@@ -37,14 +37,16 @@ You can also get the extended information about comparison of documents, which i
 
 To get extended information, follow these steps:
 
-1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
-2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [ExtendedSummaryPage](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/extendedsummarypage) property to `true`.
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source document path or stream.
+2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target document path or stream.
+3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [ExtendedSummaryPage](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/extendedsummarypage) property to `true`.
+4.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+
+Below the counts of deleted and inserted components, the summary page then lists the comparison date and how long the comparison took, the count of words and symbols, the full paths of the source and target files (also when they were opened as streams), and the comparison version. The paths are written into the result, so a result shared outside your organisation shows where its files were. In 26.10.0 the comparison date reads `1/1/0001 12:00:00 AM`.
 
 The following code snippet shows how to get extended information:
 
-{{< tabs "example1">}}
+{{< tabs "get-extended-summary-information">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -54,15 +56,24 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions options = new CompareOptions() {ExtendedSummaryPage = true};
-    comparer.Compare("result.docx", options);
+    comparer.Compare("result.docx", new CompareOptions { ExtendedSummaryPage = true });
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/GetExtendedSummaryInformation/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/how-to-get-extended-information-image.png)
-
-

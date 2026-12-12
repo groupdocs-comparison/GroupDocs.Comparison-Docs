@@ -1,0 +1,6 @@
+Harbor Lane Provisions - oil and vinegar price list
+Trade prices in USD per unit, excluding tax, valid from 1 December
+
+Code       Product                        Unit           Price
+HL-OIL-02  Extra virgin olive oil, tin    5 l            54.00
+HL-VIN-03  Aged balsamic vinegar          500 ml         12.80

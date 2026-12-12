@@ -43,101 +43,102 @@ The following code snippets show how to compare documents with specific options:
 
 ## Compare documents from local disk with custom change styles
 
-{{< tabs "example1">}}
+{{< tabs "customize-changes-styles">}}
 {{< tab "C#" >}}
 ```csharp
+using System.Drawing;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
+
+CompareOptions compareOptions = new CompareOptions
+{
+    InsertedItemStyle = new StyleSettings
+    {
+        FontColor = Color.Green,
+        HighlightColor = Color.Red,
+        IsUnderline = true,
+        IsBold = true
+    },
+    DeletedItemStyle = new StyleSettings
+    {
+        FontColor = Color.Brown,
+        HighlightColor = Color.Azure,
+        IsStrikethrough = true
+    },
+    ChangedItemStyle = new StyleSettings
+    {
+        FontColor = Color.Firebrick,
+        HighlightColor = Color.Crimson,
+        IsItalic = true
+    }
+};
 
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-    CompareOptions compareOptions = new CompareOptions()
-    {
-        InsertedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Red,
-            FontColor = System.Drawing.Color.Green,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        },
-        DeletedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Azure,
-            FontColor = System.Drawing.Color.Brown,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        },
-        ChangedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Crimson,
-            FontColor = System.Drawing.Color.Firebrick,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        }
-    };
     comparer.Compare("result.docx", compareOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/customize-changes-styles/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/customize-changes-styles/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/customize-changes-styles/CustomizeChangesStyles/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/customize-changes-styles.png)
 
 ## Compare documents from stream with custom change styles
 
-{{< tabs "example2">}}
+{{< tabs "customize-changes-styles-stream">}}
 {{< tab "C#" >}}
 ```csharp
+using System.Drawing;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
+
+CompareOptions compareOptions = new CompareOptions
+{
+    InsertedItemStyle = new StyleSettings { FontColor = Color.Green, IsUnderline = true },
+    DeletedItemStyle = new StyleSettings { IsStrikethrough = true },
+    ChangedItemStyle = new StyleSettings { IsItalic = true }
+};
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     comparer.Add(File.OpenRead("target.docx"));
-    CompareOptions compareOptions = new CompareOptions()
-    {
-        InsertedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Red,
-            FontColor = System.Drawing.Color.Green,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        },
-        DeletedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Azure,
-            FontColor = System.Drawing.Color.Brown,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        },
-        ChangedItemStyle = new StyleSettings()
-        {
-            HighlightColor = System.Drawing.Color.Crimson,
-            FontColor = System.Drawing.Color.Firebrick,
-            IsUnderline = true,
-            IsBold = true,
-            IsStrikethrough = true,
-            IsItalic = true
-        }
-    };
-    comparer.Compare(File.Create("result.docx"), compareOptions);
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.Compare(resultStream, compareOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/customize-changes-styles/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/customize-changes-styles/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/customize-changes-styles/CustomizeChangesStylesStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}

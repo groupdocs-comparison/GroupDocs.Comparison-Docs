@@ -24,7 +24,7 @@ The following code snippets show how to compare several documents:
 
 ## Compare several documents from a local disk
 
-{{< tabs "example1">}}
+{{< tabs "compare-multiple-documents">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -39,29 +39,78 @@ using (Comparer comparer = new Comparer("source.docx"))
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target1.docx" >}}
+{{< tab-text >}}
+`target1.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target2.docx" >}}
+{{< tab-text >}}
+`target2.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target3.docx" >}}
+{{< tab-text >}}
+`target3.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target3.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocuments/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/compare-multiple-word.png)
 
 ## Compare several documents from a stream
 
-{{< tabs "example2">}}
+{{< tabs "compare-multiple-documents-stream">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
 using System.IO;
+using GroupDocs.Comparison;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
-	comparer.Add(File.OpenRead("target1.docx"));
+    comparer.Add(File.OpenRead("target1.docx"));
     comparer.Add(File.OpenRead("target2.docx"));
     comparer.Add(File.OpenRead("target3.docx"));
-    comparer.Compare(File.Create("result.docx"));
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.Compare(resultStream);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target1.docx" >}}
+{{< tab-text >}}
+`target1.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target2.docx" >}}
+{{< tab-text >}}
+`target2.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target3.docx" >}}
+{{< tab-text >}}
+`target3.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/target3.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/compare-multiple-documents/_index/CompareMultipleDocumentsStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

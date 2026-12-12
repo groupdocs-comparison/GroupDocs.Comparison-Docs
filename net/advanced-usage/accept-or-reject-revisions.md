@@ -30,7 +30,7 @@ structuredData:
         text: To apply changes call the method ApplyRevisionChanges of the RevisionHandler object. The method takes a file path parameter of the resulting file and object of ApplyRevisionOptions class which should contains a Changes field initialised by RevisionInfo list.
 ---
 
-[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to get revisions from a Docx file format, process, and save the processing result.
+[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) allows you to get revisions from a Docx file format, process, and save the processing result.
 To take revisions from a document, accept / reject revisions, and write the processing result to the output file, follow these steps:
 
 1.  Instantiate the [RevisionHandler](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.words.revision/revisionhandler) object. Specify the source document path or stream.
@@ -54,90 +54,101 @@ The following code snippets show how to get revisions from a document, accept / 
 
 ## Accept or Reject revisions from local disk
 
-{{< tabs "example1">}}
+{{< tabs "accept-or-reject-revisions">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
-using GroupDocs.Comparison.Options;
 using System.Collections.Generic;
 using GroupDocs.Comparison.Words.Revision;
 // ...
 
-using (RevisionHandler revisionHandler = new RevisionHandler(
-    pathRevision + "Document_with_revision.docx"))
+using (RevisionHandler revisionHandler = new RevisionHandler("Document_with_revision.docx"))
 {
-    List<RevisionInfo> revisionList = revisionHandler.GetRevisions();
-    foreach (RevisionInfo revision in revisionList)
+    List<RevisionInfo> revisions = revisionHandler.GetRevisions();
+    foreach (RevisionInfo revision in revisions)
     {
-        if (revision.Type == RevisionType.Insertion) revision.Action = RevisionAction.Accept;
+        // Keep what the reviewers added, undo what they deleted
+        revision.Action = revision.Type == RevisionType.Insertion ? RevisionAction.Accept : RevisionAction.Reject;
     }
-    revisionHandler.ApplyRevisionChanges(pathRevision + "result.docx", new ApplyRevisionOptions() 
-    { 
-        Changes = revisionList 
-    });
+    revisionHandler.ApplyRevisionChanges("result.docx", new ApplyRevisionOptions { Changes = revisions });
 }
 ```
+{{< /tab >}}
+{{< tab "Document_with_revision.docx" >}}
+{{< tab-text >}}
+`Document_with_revision.docx` is the sample file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/accept-or-reject-revisions/Document_with_revision.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Accept or Reject revisions from stream
 
-{{< tabs "example2">}}
+{{< tabs "accept-or-reject-revisions-stream">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
-using GroupDocs.Comparison.Options;
 using System.Collections.Generic;
+using System.IO;
 using GroupDocs.Comparison.Words.Revision;
 // ...
 
-using (RevisionHandler revisionHandler = new RevisionHandler(
-    File.OpenRead("Document_with_revision.docx")))
+using (Stream sourceStream = File.OpenRead("Document_with_revision.docx"))
+using (RevisionHandler revisionHandler = new RevisionHandler(sourceStream))
 {
-    List<RevisionInfo> revisionList = revisionHandler.GetRevisions();
-    foreach (RevisionInfo revision in revisionList)
+    List<RevisionInfo> revisions = revisionHandler.GetRevisions();
+    foreach (RevisionInfo revision in revisions)
     {
-        if (revision.Type == RevisionType.Insertion) revision.Action = RevisionAction.Accept;
+        // Accept the insertions; the other revisions stay in the document
+        if (revision.Type == RevisionType.Insertion)
+            revision.Action = RevisionAction.Accept;
     }
-    revisionHandler.ApplyRevisionChanges(pathRevision + "result.docx", new ApplyRevisionOptions() 
-    { 
-        Changes = revisionList 
-    });
+    revisionHandler.ApplyRevisionChanges("result.docx", new ApplyRevisionOptions { Changes = revisions });
 }
 ```
+{{< /tab >}}
+{{< tab "Document_with_revision.docx" >}}
+{{< tab-text >}}
+`Document_with_revision.docx` is the sample file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/accept-or-reject-revisions/Document_with_revision.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/accept-or-reject-revisions/AcceptOrRejectRevisionsStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Accept or Reject all revisions
 
-{{< tabs "example3">}}
+{{< tabs "accept-all-revisions">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
-using GroupDocs.Comparison.Options;
-using System.Collections.Generic;
 using GroupDocs.Comparison.Words.Revision;
 // ...
 
-using (RevisionHandler revisionHandler = new RevisionHandler(
-    pathRevision + "Document_with_revision.docx"))
+using (RevisionHandler revisionHandler = new RevisionHandler("Document_with_revision.docx"))
 {
-    revisionHandler.ApplyRevisionChanges(pathRevision + "result.docx", new ApplyRevisionOptions() 
-    { 
-        CommonHandler = RevisionAction.Accept 
-    });
+    revisionHandler.ApplyRevisionChanges("result.docx", new ApplyRevisionOptions { CommonHandler = RevisionAction.Accept });
 }
 ```
 {{< /tab >}}
+{{< tab "Document_with_revision.docx" >}}
+{{< tab-text >}}
+`Document_with_revision.docx` is the sample file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/accept-or-reject-revisions/Document_with_revision.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/accept-or-reject-revisions/AcceptAllRevisions/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-## Result of revision processing
-
-Below are the source and output files based on the code presented earlier.
-
-| Source file                                   | Result file                                          |
-| --------------------------------------------- | ---------------------------------------------------- |
-| ![](/comparison/net/images/revision-file.png) | ![](/comparison/net/images/result-revision-file.png) |
 
 ## See also
 

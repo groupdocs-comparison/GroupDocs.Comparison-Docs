@@ -45,9 +45,10 @@ The following code snippets show how to compare multiple documents with the app
 
 ## Compare multiple documents with specific compare settings from local disk
 
-{{< tabs "example1">}}
+{{< tabs "compare-multiple-documents-settings">}}
 {{< tab "C#" >}}
 ```csharp
+using System.Drawing;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
@@ -57,31 +58,51 @@ using (Comparer comparer = new Comparer("source.docx"))
     comparer.Add("target1.docx");
     comparer.Add("target2.docx");
     comparer.Add("target3.docx");
-    CompareOptions compareOptions = new CompareOptions()
+    CompareOptions compareOptions = new CompareOptions
     {
-        InsertedItemStyle = new StyleSettings()
-        {
-            FontColor = System.Drawing.Color.Yellow
-        }
+        InsertedItemStyle = new StyleSettings { FontColor = Color.Yellow }
     };
     comparer.Compare("result.docx", compareOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target1.docx" >}}
+{{< tab-text >}}
+`target1.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target2.docx" >}}
+{{< tab-text >}}
+`target2.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target3.docx" >}}
+{{< tab-text >}}
+`target3.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target3.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettings/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/compare-multiple-settings.png)
 
 ## Compare multiple documents with specific compare settings from stream
 
-{{< tabs "example2">}}
+{{< tabs "compare-multiple-documents-settings-stream">}}
 {{< tab "C#" >}}
 ```csharp
+using System.Drawing;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
@@ -89,15 +110,39 @@ using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
     comparer.Add(File.OpenRead("target1.docx"));
     comparer.Add(File.OpenRead("target2.docx"));
     comparer.Add(File.OpenRead("target3.docx"));
-    CompareOptions compareOptions = new CompareOptions()
+    CompareOptions compareOptions = new CompareOptions
     {
-        InsertedItemStyle = new StyleSettings()
-        {
-            FontColor = System.Drawing.Color.Yellow
-        }
+        InsertedItemStyle = new StyleSettings { FontColor = Color.Yellow }
     };
-    comparer.Compare(File.Create("result.docx"), compareOptions);
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.Compare(resultStream, compareOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target1.docx" >}}
+{{< tab-text >}}
+`target1.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target2.docx" >}}
+{{< tab-text >}}
+`target2.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target3.docx" >}}
+{{< tab-text >}}
+`target3.docx` is a target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/target3.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/compare-multiple-documents/compare-multiple-documents-with-specific-compare-settings/CompareMultipleDocumentsSettingsStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}

@@ -47,7 +47,7 @@ The following code snippets show how to get specified texts from a file.
 
 ## Get source and target text from local disk
 
-{{< tabs "example1">}}
+{{< tabs "get-source-and-target-text">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
@@ -59,45 +59,71 @@ using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
     comparer.Compare("result.docx");
-    ChangeInfo[] changes = comparer.GetChanges();
-    foreach (ChangeInfo change in changes)
+    foreach (ChangeInfo change in comparer.GetChanges())
     {
-        Console.WriteLine("");
-        Console.WriteLine("Source text: " + change.SourceText);
-        Console.WriteLine("Target text: " + change.TargetText);
+        Console.WriteLine($"Source text: {change.SourceText}");
+        Console.WriteLine($"Target text: {change.TargetText}");
+        Console.WriteLine();
     }
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetText/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/get-source-and-target-text-from-files.png)
 
 ## Get source and target text from stream
 
-{{< tabs "example2">}}
+{{< tabs "get-source-and-target-text-stream">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Result;
-using System.IO;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     comparer.Add(File.OpenRead("target.docx"));
     comparer.Compare("result.docx");
-    ChangeInfo[] changes = comparer.GetChanges();
-    foreach (ChangeInfo change in changes)
+    foreach (ChangeInfo change in comparer.GetChanges())
     {
-        Console.WriteLine("");
-        Console.WriteLine("Source text: " + change.SourceText);
-        Console.WriteLine("Target text: " + change.TargetText);
+        Console.WriteLine($"Source text: {change.SourceText}");
+        Console.WriteLine($"Target text: {change.TargetText}");
+        Console.WriteLine();
     }
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/get-source-and-target-text-from-files/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-source-and-target-text-from-files/GetSourceAndTargetTextStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}

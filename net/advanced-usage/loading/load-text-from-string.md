@@ -32,15 +32,15 @@ structuredData:
 
 To compare text from variables, follow these steps:
 
-1.  Instantiate the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object. Set the [LoadText](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions/properties/loadtext) property to `true` (this indicates that passed string contains text to be compared, not file path).
-2.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source variable of the `string` type and the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object created in the previous step.
-3.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify target variable of the `string` type and the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object created in the previous step.
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method.
+1.  Instantiate the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object. Set the [LoadText](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions/properties/loadtext) property to `true` (this indicates that passed string contains text to be compared, not file path).
+2.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source variable of the `string` type and the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object created in the previous step.
+3.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify target variable of the `string` type and the [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions) object created in the previous step.
+4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method.
 5.  Call the [GetResultString](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/getresultstring) method to get string with comparison result.
 
 The following code snippet shows how to load values from variables:
 
-{{< tabs "example1">}}
+{{< tabs "load-text-from-string">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
@@ -48,43 +48,77 @@ using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
 // ...
 
-using (Comparer comparer = new Comparer("source text", new LoadOptions() { LoadText = true }))
+LoadOptions loadOptions = new LoadOptions { LoadText = true };
+
+using (Comparer comparer = new Comparer("source text", loadOptions))
 {
-    comparer.Add("target text", new LoadOptions() { LoadText = true });
+    comparer.Add("target text", loadOptions);
     comparer.Compare();
-    string result = compare.GetResultString();
-    Console.WriteLine("Result string: \n" + comparer.GetResultString());
+    Console.WriteLine("Result string:");
+    Console.WriteLine(comparer.GetResultString());
 }
 ```
 {{< /tab >}}
+{{< tab "load-text-from-string.txt" >}}  
+```text
+Result string:
+[source](target) text
+
+	Summary page
+
+Count of deleted components: 1
+Count of inserted components: 1
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-text-from-string/LoadTextFromString/load-text-from-string.txt)
+{{< /tab >}}
 {{< /tabs >}}
 
-The result is as follows:
+Text loaded from a string compares only with text: a Word document and a string raise `FileFormatException` ("can't compare files of format Words and Text together"). The following code snippet compares December's price list, opened as a stream, with January's, held as a string:
 
-![](/comparison/net/images/load-text-from-string.png)
-
-The following code snippet shows how to combine the different ways of specifying documents:
-
-{{< tabs "example2">}}
+{{< tabs "load-text-from-string-and-stream">}}
 {{< tab "C#" >}}
 ```csharp
 using System;
+using System.IO;
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
-using System.IO;
 // ...
 
-using (Stream sourceStream = File.OpenRead("./source.docx"))
+// January's price list arrives as text in memory, December's is a file
+string januaryPrices = File.ReadAllText("target.txt");
+
+using (Stream sourceStream = File.OpenRead("source.txt"))
+using (Comparer comparer = new Comparer(sourceStream))
 {
-    using (Comparer comparer = new Comparer(sourceStream))
-    {
-        comparer.Add("target text", new LoadOptions() { LoadText = true });
-        comparer.Compare();
-        string result = compare.GetResultString();
-        Console.WriteLine(result);
-    }
+    comparer.Add(januaryPrices, new LoadOptions { LoadText = true });
+    comparer.Compare();
+    Console.WriteLine(comparer.GetResultString());
 }
 ```
+{{< /tab >}}
+{{< tab "target.txt" >}}
+{{< tab-text >}}
+`target.txt` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-text-from-string/target.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "source.txt" >}}
+{{< tab-text >}}
+`source.txt` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-text-from-string/source.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "load-text-from-string-and-stream.txt" >}}  
+```text
+Harbor Lane Provisions - coffee price list
+Trade prices in USD per unit, excluding tax, valid from [1 December](4 January)
+
+Code       Product                        Unit           Price
+NW-ARB-01  Arabica, Huila, washed         1 kg           21.90
+NW-ARB-02  Arabica, Sidamo, natural       1 kg           23.50
+NW-ESP-01  Espresso blend                 1 kg           [19](20).[80](35)
+NW-HSE-25  House Blend, retail bag        250 g           [8](9).[90](45)
+[TRUNCATED]
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-text-from-string/LoadTextFromStringAndStream/load-text-from-string-and-stream.txt)
 {{< /tab >}}
 {{< /tabs >}}
 

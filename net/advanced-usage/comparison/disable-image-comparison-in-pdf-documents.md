@@ -38,13 +38,13 @@ By default, the CompareImagesPdf option is `true`. Follow these steps to turn of
 
 1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source file path or stream.
 2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target file path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Set the [CompareImagesPdf](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/compareimagespdf) property to `false`;
-3.  Set the [ImagesInheritanceMode](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/imagesinheritancemode) property to `ImagesInheritance.Source` or `ImagesInheritance.Target`;
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+3.  Instantiate the [PdfCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/pdfcompareoptions/) object. Set the `CompareImagesPdf` property to `false` (`CompareOptions` has it too, obsolete).
+4.  Set the `ImagesInheritanceMode` property to `ImagesInheritance.Source` (the default) or `ImagesInheritance.Target`, the document whose pictures the result shows.
+5.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the `PdfCompareOptions` object from the previous step.
 
-The following code snippet shows how to disable image comparison in PDF documents:
+The example compares the winter catalogue Harbor Lane sent to trade customers in December with its January reprint, in which two prices changed and the coffee's photo was replaced: the default comparison lists 11 changes, two of them the photo (deleted and inserted, of the component type `Image`); with `CompareImagesPdf = false` it lists the 9 text changes, and the result shows the target's photo. With image comparison on, `ImagesInheritanceMode` does nothing: the result holds both versions of a changed picture.
 
-{{< tabs "example1">}}
+{{< tabs "disable-image-comparison-in-pdf">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -54,17 +54,29 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.pdf"))
 {
     comparer.Add("target.pdf");
-    CompareOptions compareOptions = new CompareOptions()
+    PdfCompareOptions compareOptions = new PdfCompareOptions
     {
         CompareImagesPdf = false,
         ImagesInheritanceMode = ImagesInheritance.Target
-    }
+    };
     comparer.Compare("result.pdf", compareOptions);
 }
 ```
 {{< /tab >}}
+{{< tab "source.pdf" >}}
+{{< tab-text >}}
+`source.pdf` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/disable-image-comparison-in-pdf-documents/source.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.pdf" >}}
+{{< tab-text >}}
+`target.pdf` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/disable-image-comparison-in-pdf-documents/target.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 975 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/disable-image-comparison-in-pdf-documents/DisableImageComparisonInPdf/result.pdf)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/net/images/disable-image-comparison-in-pdf-documents.png)

@@ -28,8 +28,7 @@ structuredData:
         text: Call the Compare method of your object and put the resulting file path parameter.
 ---
 
-
-[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) detects changes in text (paragraphs, words, characters), tables, images, and shapes across a wide range of formats — Word, PDF, Excel, PowerPoint, HTML, AutoCAD, Visio, Outlook, OpenDocument, images, and more. The full list is available on the [Supported document formats]({{< ref "/comparison/net/getting-started/supported-document-formats.md" >}}) page.
+[GroupDocs.Comparison](https://products.groupdocs.com/comparison/net) detects changes in text (paragraphs, words, characters), tables, images, and shapes across a wide range of formats — Word, PDF, Excel, PowerPoint, HTML, AutoCAD, Outlook, OpenDocument, images, and more. The full list is available on the [Supported document formats]({{< ref "/comparison/net/getting-started/supported-document-formats.md" >}}) page.
 
 By default, GroupDocs.Comparison highlights detected changes with the following colours:
 
@@ -49,7 +48,7 @@ To compare two documents, follow these steps:
 
 ### Compare local documents
 
-{{< tabs "example1">}}
+{{< tabs "compare-documents">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -62,27 +61,56 @@ using (Comparer comparer = new Comparer("source.docx"))
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/compare-documents/CompareDocuments/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The output file is as follows:
-
-![](/comparison/net/images/compare-documents.png)
 
 ### Compare documents from stream
 
-{{< tabs "example2">}}
+{{< tabs "compare-documents-stream">}}
 {{< tab "C#" >}}
 ```csharp
-using GroupDocs.Comparison;
 using System.IO;
+using GroupDocs.Comparison;
 // ...
 
 using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 {
     comparer.Add(File.OpenRead("target.docx"));
-    comparer.Compare(File.Create("result.docx"));
+    using (Stream resultStream = File.Create("result.docx"))
+        comparer.Compare(resultStream);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/compare-documents/CompareDocumentsStream/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -90,7 +118,7 @@ using (Comparer comparer = new Comparer(File.OpenRead("source.docx")))
 
 To control how the comparison is performed and how the result is rendered, pass a [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object to the `Compare` method. These options work with any supported document format:
 
-{{< tabs "example-options">}}
+{{< tabs "compare-documents-with-options">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -100,7 +128,6 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
     CompareOptions options = new CompareOptions
     {
         DetectStyleChanges = true,
@@ -108,10 +135,25 @@ using (Comparer comparer = new Comparer("source.docx"))
         ShowDeletedContent = true,
         ShowInsertedContent = true
     };
-
     comparer.Compare("result.docx", options);
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/compare-documents/CompareDocumentsWithOptions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -126,17 +168,15 @@ Using a format-specific subclass is recommended when comparing a known document 
 
 While `CompareOptions` controls how documents are compared, [LoadOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/loadoptions/) controls how the source and target files are loaded into the `Comparer`. It is passed to the `Comparer` constructor and to `Add`, before any comparison runs.
 
-{{< tabs "example-loadoptions">}}
+{{< tabs "compare-documents-with-load-options">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
 using GroupDocs.Comparison.Options;
+using GroupDocs.Comparison.Result;
 // ...
 
-LoadOptions loadOptions = new LoadOptions
-{
-    FileType = FileType.DOCX
-};
+LoadOptions loadOptions = new LoadOptions { FileType = FileType.DOCX };
 
 using (Comparer comparer = new Comparer("source.docx", loadOptions))
 {
@@ -144,6 +184,22 @@ using (Comparer comparer = new Comparer("source.docx", loadOptions))
     comparer.Compare("result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/comparison-basic/compare-documents/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/comparison-basic/compare-documents/CompareDocumentsWithLoadOptions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

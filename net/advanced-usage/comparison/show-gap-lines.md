@@ -36,18 +36,20 @@ structuredData:
 
 By default, changes from the two input files (source and target files) are added to the output document and highlighted. Use the [ShowInsertedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showinsertedcontent) and [ShowDeletedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showdeletedcontent) properties to configure the content of the output file.
 
-Use the [LeaveGaps](https://reference.groupdocs.com/error/404?path=comparison/net/groupdocs.comparison.options/compareoptions/properties/leavegaps) property to adjust the display of the output document, which allows to replace changed content with empty lines. To use this property, activate the [ShowInsertedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showinsertedcontent) and [ShowDeletedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showdeletedcontent) properties.
+With the `LeaveGaps` property of [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/), a paragraph left out of the result leaves an empty line where it was; words left out of a paragraph leave nothing. `LeaveGaps` works only with `ShowInsertedContent` or `ShowDeletedContent` set to `false`, and only in a highlighted result (`DisplayMode = Highlight`): on its own it changes nothing, and in a result of Word revisions, the default of `WordCompareOptions`, the left-out content is there as revisions. `CompareOptions.LeaveGaps` is obsolete.
+
+In the example, the supply agreement Northwind returned is compared with the one Harbor Lane sent. The result has neither version of a changed number, neither the added delivery window nor the removed late-cancellation charge, and empty lines where the callout's paragraphs were. `GetChanges` returns no changes when both kinds of content are left out.
 
 Follow these steps to adjust appearance of the output document:
 
 1.  Instantiate the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) object. Specify the source file path or stream.
 2.  Call the [Add](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/methods/add/index) method. Specify the target file path or stream.
-3.  Instantiate the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object. Sets the [ShowInsertedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showinsertedcontent), [ShowDeletedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showdeletedcontent), and/or [LeaveGaps](https://reference.groupdocs.com/error/404?path=comparison/net/groupdocs.comparison.options/compareoptions/properties/leavegaps) properties.
-4.  Call the [Comparer](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer) method. Specify the [CompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions) object from the previous step.
+3.  Instantiate the [WordCompareOptions](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/wordcompareoptions/) object. Set `DisplayMode` to `Highlight`, and set the [ShowInsertedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showinsertedcontent), [ShowDeletedContent](https://reference.groupdocs.com/comparison/net/groupdocs.comparison.options/compareoptions/properties/showdeletedcontent), and `LeaveGaps` properties.
+4.  Call the [Compare](https://reference.groupdocs.com/comparison/net/groupdocs.comparison/comparer/compare/) method. Specify the `WordCompareOptions` object from the previous step.
 
-The following code snippet shows how get the desired result
+The following code snippet leaves the changes out:
 
-{{< tabs "example1">}}
+{{< tabs "show-gap-lines">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -57,24 +59,32 @@ using GroupDocs.Comparison.Options;
 using (Comparer comparer = new Comparer("source.docx"))
 {
     comparer.Add("target.docx");
-
-    CompareOptions options = new CompareOptions();
-    options.ShowInsertedContent = false;
-    options.ShowDeletedContent = false;
-    options.LeaveGaps = true;
-
+    WordCompareOptions options = new WordCompareOptions
+    {
+        // Gap lines apply to a highlighted result, not to one of Word revisions
+        DisplayMode = WordCompareOptions.ComparisonDisplayMode.Highlight,
+        ShowInsertedContent = false,
+        ShowDeletedContent = false,
+        LeaveGaps = true
+    };
     comparer.Compare("result.docx", options);
 }
 ```
 {{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/show-gap-lines/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/show-gap-lines/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/show-gap-lines/ShowGapLines/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-|                        Default result                         |                Result without LeaveGaps property                 |
-| :-----------------------------------------------------------: | :--------------------------------------------------------------: |
-| ![](/comparison/net/images/show-gap-lines-default-result.png) | ![](/comparison/net/images/show-gap-lines-without-leavegaps.png) |
-
-|                        Default result                         |                Result with LeaveGaps property                 |
-| :-----------------------------------------------------------: | :-----------------------------------------------------------: |
-| ![](/comparison/net/images/show-gap-lines-default-result.png) | ![](/comparison/net/images/show-gap-lines-with-leavegaps.png) |

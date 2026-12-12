@@ -34,7 +34,7 @@ When the source file is located on the local disk, [GroupDocs.Comparison](https:
 
 The following code snippet shows how to load files from local disk:
 
-{{< tabs "example1">}}
+{{< tabs "load-file-from-local-disk">}}
 {{< tab "C#" >}}
 ```csharp
 using GroupDocs.Comparison;
@@ -46,6 +46,22 @@ using (Comparer comparer = new Comparer("source.docx"))
     comparer.Compare("result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-file-from-local-disk/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/loading/load-file-from-local-disk/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/loading/load-file-from-local-disk/LoadFileFromLocalDisk/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
