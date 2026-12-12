@@ -1,6 +1,6 @@
 ---
 id: licensing-and-subscription
-url: comparison/python-net/getting-started/licensing-and-subscription
+url: comparison/python-net/licensing-and-evaluation
 title: Licensing and Subscription
 linkTitle: Licensing and subscription
 weight: 5
@@ -10,6 +10,7 @@ productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
 aliases:
+    - /comparison/python-net/getting-started/licensing-and-subscription/
     - /comparison/python-net/getting-started/licensing-and-evaluation-limitations/
     - /comparison/python-net/licensing-and-evaluation-limitations/
 structuredData:
@@ -41,8 +42,8 @@ You can try GroupDocs.Comparison without buying a license. The evaluation build 
 
 ### Evaluation mode limitations
 
-- Only the first two pages of each document are processed.
-- Trial badges are stamped on the top of every output page.
+- Only the first 2 pages of a document are compared. The result holds those pages only, after a "Created with evaluation version of GroupDocs.Comparison" line, and `get_changes()` lists their changes only.
+- Excel spreadsheets cannot be compared: `compare()` raises "Error occurred while converting document".
 
 ### 30-day temporary license
 
@@ -51,7 +52,7 @@ For unrestricted evaluation, request a free 30-day [temporary license](https://p
 ## How to set a license
 
 {{< alert style="info" >}}
-The license should be set **once per process**, **before** any other GroupDocs.Comparison class is used. Calling `set_license()` multiple times in the same process is harmless but wasteful — subsequent calls are no-ops.
+Set the license **once per process**, **before** the first comparison.
 {{< /alert >}}
 
 ### Set license from a file
@@ -117,32 +118,45 @@ if __name__ == "__main__":
 
 ### Set license from the GROUPDOCS_LIC_PATH environment variable
 
-For applications that should pick up a license without code changes, set `GROUPDOCS_LIC_PATH` and load it explicitly at startup:
+Set the `GROUPDOCS_LIC_PATH` environment variable to the absolute path of the license file, and GroupDocs.Comparison applies it without any license code.
 
-```bash
-export GROUPDOCS_LIC_PATH="/path/to/GroupDocs.Comparison.Python.lic"
+{{< tabs "set-license-env-var">}}
+{{< tab "Windows (Command Prompt)" >}}
+```bat
+set GROUPDOCS_LIC_PATH=C:\path\to\your\license\file.lic
 ```
+{{< /tab >}}
+{{< tab "Windows (PowerShell)" >}}
+```ps
+$env:GROUPDOCS_LIC_PATH="C:\path\to\your\license\file.lic"
+```
+{{< /tab >}}
+{{< tab "Linux" >}}
+```bash
+export GROUPDOCS_LIC_PATH="/path/to/your/license/file.lic"
+```
+{{< /tab >}}
+{{< tab "macOS" >}}
+```bash
+export GROUPDOCS_LIC_PATH="/path/to/your/license/file.lic"
+```
+{{< /tab >}}
+{{< /tabs >}}
+
+The license is applied at the first Comparison call, not when the package is imported, so a variable set after the import still counts. `GROUPDOCS_LIC_PATH` can also hold the URL of a license file. A license file is never picked up by its location alone: a `.lic` file in the folder the application runs from is not applied unless the variable or `set_license` names it.
+
+A license that cannot be applied (a missing file, an expired subscription, a license for another product) raises `LicenseError` from the first Comparison call on, instead of letting the process run in evaluation mode unnoticed. The message names the variable, the source and the reason. Applying a license with `License().set_license(...)` ends the refusal. Set `GROUPDOCS_LIC_STRICT=0` to get one `LicenseWarning` and evaluation mode instead. When `GROUPDOCS_LIC_PATH` is not set, `ASPOSE_LIC_PATH` is read instead.
 
 ```python
-import os
-from groupdocs.comparison import License
+from groupdocs.comparison import Comparer, LicenseError
 
-def apply_license_from_env():
-    lic_path = os.environ.get("GROUPDOCS_LIC_PATH")
-
-    if not lic_path:
-        print("GROUPDOCS_LIC_PATH is not set — running in evaluation mode.")
-        return
-
-    if not os.path.isfile(lic_path):
-        print(f"GROUPDOCS_LIC_PATH points at a missing file: {lic_path}")
-        return
-
-    License().set_license(lic_path)
-    print(f"License applied from: {lic_path}")
-
-if __name__ == "__main__":
-    apply_license_from_env()
+try:
+    with Comparer("source.docx") as comparer:
+        comparer.add("target.docx")
+        comparer.compare("result.docx")
+except LicenseError as error:
+    # GROUPDOCS_LIC_PATH=... could not be applied: <the reason>
+    print(error)
 ```
 
 ## Metered license
