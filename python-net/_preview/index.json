@@ -269,6 +269,30 @@
       "width": 595,
       "height": 841
     },
+    "_output_files/developer-guide/comparing-documents/word-compare-options/compare_with_highlight/result.docx": {
+      "id": "0e0f8f829409b05c.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/comparing-documents/word-compare-options/compare_with_revisions/result.docx": {
+      "id": "74b6899c5da3a036.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/comparing-documents/word-compare-options/detect_style_changes/result.docx": {
+      "id": "083a0dda545adc91.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
     "_output_files/developer-guide/comparing-documents/word-track-changes/highlight_changes/result.docx": {
       "id": "b830d90faefb1c81.docx",
       "pages": 4,
@@ -754,6 +778,22 @@
       "height": 841
     },
     "_sample_files/developer-guide/comparing-documents/specify-file-type-manually/target.docx": {
+      "id": "79ddec9885ad51ff.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/comparing-documents/word-compare-options/source.docx": {
+      "id": "3b6651ec07b99edb.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/comparing-documents/word-compare-options/target.docx": {
       "id": "79ddec9885ad51ff.docx",
       "pages": 3,
       "total": 3,

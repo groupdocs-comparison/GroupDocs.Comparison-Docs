@@ -467,5 +467,26 @@
     "path": "product-overview/compare_protected_documents/result.docx",
     "preview": "Binary file (DOCX, 11 KB)",
     "function": "compare_protected_documents"
+  },
+  "developer-guide/comparing-documents/word-compare-options#word-compare-options-highlight": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "developer-guide/comparing-documents/word-compare-options/compare_with_highlight/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "compare_with_highlight"
+  },
+  "developer-guide/comparing-documents/word-compare-options#word-compare-options-revisions": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "developer-guide/comparing-documents/word-compare-options/compare_with_revisions/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "compare_with_revisions"
+  },
+  "developer-guide/comparing-documents/word-compare-options#word-compare-options-style-changes": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "developer-guide/comparing-documents/word-compare-options/detect_style_changes/result.docx",
+    "preview": "Binary file (DOCX, 10 KB)",
+    "function": "detect_style_changes"
   }
 }

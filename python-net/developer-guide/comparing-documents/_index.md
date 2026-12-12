@@ -40,6 +40,7 @@ The pages here are grouped by intent:
 **Format-specific**
 
 - [Compare Word documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-word-documents" >}})
+- [Word document comparison options]({{< ref "comparison/python-net/developer-guide/comparing-documents/word-compare-options" >}})
 - [Compare PDF documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-pdf-documents" >}})
 - [Compare JSON documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-json-documents" >}})
 - [Compare Markdown documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-markdown-documents" >}})

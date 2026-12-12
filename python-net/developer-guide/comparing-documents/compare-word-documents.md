@@ -91,6 +91,8 @@ The base flow above works for any Word format. `WordCompareOptions`, a `CompareO
 | `show_revisions` | Keep or leave out the revisions the documents already carry | [Show revisions]({{< ref "comparison/python-net/developer-guide/comparing-documents/show-revisions" >}}) |
 | `compare_variable_property` / `compare_document_property` | Compare document variables and properties | [Compare variables and document properties]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-of-variables-and-document-properties" >}}) |
 
+[Word document comparison options]({{< ref "comparison/python-net/developer-guide/comparing-documents/word-compare-options" >}}) compares the two display modes and lists what changes when an option moves from `CompareOptions` to `WordCompareOptions`.
+
 ## Related topics
 
 - [Accept or reject detected changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/accept-or-reject-detected-changes" >}}) — apply only the changes you want.
