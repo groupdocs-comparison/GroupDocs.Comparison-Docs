@@ -1,16 +1,16 @@
 ---
 id: supported-document-formats
-url: comparison/python-net/getting-started/supported-document-formats
+url: comparison/python-net/supported-document-formats
 title: Supported Document Formats
 linkTitle: Supported document formats
-weight: 2
+weight: 4
 description: "Complete list of file formats GroupDocs.Comparison for Python via .NET can compare: Word, PDF, Excel, PowerPoint, images, CAD, email, OneNote, source code, and more."
 keywords: supported file formats, supported document formats, file types, GroupDocs.Comparison
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
 aliases:
-    - /comparison/python-net/supported-document-formats/
+    - /comparison/python-net/getting-started/supported-document-formats/
 structuredData:
   showOrganization: true
 ---

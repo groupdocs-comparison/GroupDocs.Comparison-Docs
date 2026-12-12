@@ -1,16 +1,16 @@
 ---
 id: how-to-run-examples
-url: comparison/python-net/getting-started/how-to-run-examples
+url: comparison/python-net/how-to-run-examples
 title: How to Run Examples
 linkTitle: How to run examples
-weight: 6
+weight: 7
 description: "Clone the GroupDocs.Comparison for Python via .NET examples repository, install dependencies, and run the bundled examples that accompany this documentation."
 keywords: run examples, GroupDocs.Comparison examples, GitHub repository, examples runner
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
 aliases:
-    - /comparison/python-net/how-to-run-examples/
+    - /comparison/python-net/getting-started/how-to-run-examples/
 structuredData:
   showOrganization: true
 ---
@@ -56,7 +56,7 @@ Make sure [Python 3.5 or newer](https://python.org/) is installed.
 
 ## Apply a license before running
 
-By default, examples run in evaluation mode (two-page cap + trial badges). To run them with a license:
+By default, examples run in evaluation mode: only the first 2 pages of each document are compared, each result starts with an evaluation line, and the Excel examples fail. To run them with a license:
 
 ```bash
 export GROUPDOCS_LIC_PATH=/path/to/GroupDocs.Comparison.Python.lic

@@ -3,7 +3,7 @@ id: agents-and-llm-integration
 url: comparison/python-net/agents-and-llm-integration
 title: AI Agents and LLM Integration
 linkTitle: Agents and LLMs
-weight: 5
+weight: 6
 description: "GroupDocs.Comparison for Python via .NET is AI agent and LLM friendly — machine-readable documentation, an MCP server, AGENTS.md shipped inside the pip package, and runnable code examples for AI-driven document review and change-detection pipelines."
 keywords: AI, LLM, agent, RAG, MCP, machine-readable, documentation, Claude, GPT, Copilot, AGENTS.md, document comparison, change detection
 productName: GroupDocs.Comparison for Python via .NET
@@ -108,7 +108,7 @@ Every documentation page is available as a plain Markdown file that AI tools can
 | Full documentation (single file) | `https://docs.groupdocs.com/comparison/python-net/llms-full.txt` |
 | Full documentation (all products) | `https://docs.groupdocs.com/llms-full.txt` |
 | Individual page (any page) | Append `.md` to the page URL, e.g. `https://docs.groupdocs.com/comparison/python-net.md` |
-| Quick start guide | `https://docs.groupdocs.com/comparison/python-net/getting-started/quick-start-guide.md` |
+| Quick start guide | `https://docs.groupdocs.com/comparison/python-net/quick-start-guide.md` |
 
 ### How to use with AI tools
 
@@ -122,7 +122,7 @@ as a reference for GroupDocs.Comparison for Python via .NET API.
 Or reference individual pages for focused tasks:
 
 ```
-Read https://docs.groupdocs.com/comparison/python-net/getting-started/quick-start-guide.md
+Read https://docs.groupdocs.com/comparison/python-net/quick-start-guide.md
 and help me compare two DOCX files in Python and print the detected changes.
 ```
 
@@ -140,6 +140,8 @@ Typical agent-driven tasks:
 
 A minimal end-to-end snippet an agent can lift directly:
 
+{{< tabs "agents-detect-changes">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.comparison import Comparer
 from groupdocs.comparison.options import CompareOptions, ChangeType
@@ -154,12 +156,24 @@ with Comparer("revision_a.docx") as comparer:
 
     changes = comparer.get_changes()
     for c in changes:
-        print(f"[{c.type}] {c.text!r}  at ({c.box.x:.0f}, {c.box.y:.0f})")
+        print(f"[{c.type.name}] {c.text!r}  at ({c.box.x:.0f}, {c.box.y:.0f})")
 
     # Step 2: filter — only feed inserts/deletes to the LLM
     material = [c for c in changes
                 if c.type in (ChangeType.INSERTED, ChangeType.DELETED)]
 ```
+{{< /tab >}}
+{{< tab "revision_a.docx" >}}
+{{< tab-text >}}
+`revision_a.docx` is the source file used in this example. Click [here](/comparison/python-net/_sample_files/agents-and-llm-integration/revision_a.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "revision_b.docx" >}}
+{{< tab-text >}}
+`revision_b.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/agents-and-llm-integration/revision_b.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 For end-to-end examples — including [accept-or-reject-detected-changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/accept-or-reject-detected-changes" >}}), [compare-multiple-documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-multiple-documents" >}}), and [get-changes-coordinates]({{< ref "comparison/python-net/developer-guide/comparing-documents/get-changes-coordinates" >}}) — see the [Developer Guide]({{< ref "comparison/python-net/developer-guide" >}}). Every code block on those pages has a runnable counterpart in the [examples repository](https://github.com/groupdocs-comparison/GroupDocs.Comparison-for-Python-via-.NET).
 
@@ -300,7 +314,7 @@ with Comparer("source.docx") as comparer:
     comparer.add("target.docx")
     comparer.compare()                       # call with no args before get_changes()
     for change in comparer.get_changes():
-        print(f"[{change.type}] {change.text}")
+        print("[%s] %s" % (change.type.name, change.text))
 
 # Filter by change type
 with Comparer("source.docx") as comparer:
@@ -372,7 +386,7 @@ from groupdocs.comparison.options import PreviewOptions, PreviewFormats
 
 def create_page_stream(page_number: int):
     # Return a writable stream — .NET writes the rendered page into it.
-    return open(f"page-{page_number}.png", "wb")
+    return open("page-%d.png" % page_number, "wb")
 
 def release_page_stream(page_number: int):
     # Called after .NET is done with the stream. The stream you returned
@@ -387,6 +401,8 @@ with Comparer("source.docx") as comparer:
 ```
 
 `PreviewOptions(create_page_stream)` is also valid — pass just the create callback and omit the release one.
+
+To render into memory, return an `io.BytesIO()` from the create callback. It holds the page once the page is released, and a release callback written as `release(page_number, stream)` receives it.
 
 ## Get Change Coordinates
 
@@ -403,23 +419,46 @@ with Comparer("source.docx") as comparer:
     comparer.compare("result.docx", options)
     for change in comparer.get_changes():
         b = change.box
-        print(f"({b.x:.0f}, {b.y:.0f}) {b.width:.0f}x{b.height:.0f} — {change.text!r}")
+        print("(%.0f, %.0f) %.0fx%.0f: %r" % (b.x, b.y, b.width, b.height, change.text))
 ```
+
+## Compare Scanned Images by Their Text (OCR)
+
+```python
+from groupdocs.comparison import Comparer
+from groupdocs.comparison.options import CompareOptions, OcrDisplayMode, OcrOptions
+
+options = CompareOptions()
+options.ocr = OcrOptions()
+options.ocr.enabled = True
+options.ocr.display_mode = OcrDisplayMode.TEXT   # the recognised text with the changes marked
+
+with Comparer("scan-v1.png") as comparer:
+    comparer.add("scan-v2.png")
+    comparer.compare("result.png", options)      # with OCR the result is an image, not a PDF
+    for change in comparer.get_changes():
+        print(change.type.name, change.text)
+```
+
+Latin text is recognised with the model in the package, offline. Another `OcrOptions.language` downloads its model from Aspose's repository at first use (Cyrillic: 8.9 MB) into the current working directory unless `resources_path` names a folder; `disable_resource_downloads = True` makes a missing model an error instead. On Linux, image comparison needs `libgdiplus`.
 
 ## Password-Protected Documents
 
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import LoadOptions, SaveOptions
+from groupdocs.comparison.options import CompareOptions, LoadOptions, PasswordSaveOption, SaveOptions
 
 src_load = LoadOptions(); src_load.password = "1234"
 tgt_load = LoadOptions(); tgt_load.password = "5678"
+
+# Without PasswordSaveOption.USER the password is ignored. A PDF result then needs it to open;
+# a Word or Excel result opens without it and needs it to edit.
+compare_opts = CompareOptions(); compare_opts.password_save_option = PasswordSaveOption.USER
 save_opts = SaveOptions(); save_opts.password = "out-secret"
 
 with Comparer("protected_source.docx", load_options=src_load) as comparer:
     comparer.add("protected_target.docx", load_options=tgt_load)
-    comparer.compare("result.docx",
-                     compare_options=None, save_options=save_opts)
+    comparer.compare("result.docx", save_options=save_opts, compare_options=compare_opts)
 ```
 
 ## Compare from Stream
@@ -433,11 +472,13 @@ with open("source.docx", "rb") as src, open("target.docx", "rb") as tgt:
         comparer.add(tgt)
         comparer.compare("result.docx")
 
-# Or from in-memory bytes
-src_buf = io.BytesIO(source_bytes)
-tgt_buf = io.BytesIO(target_bytes)
-with Comparer(src_buf) as comparer:
-    comparer.add(tgt_buf)
+# From bytes already in memory (an upload, a database column)
+with open("source.docx", "rb") as f:
+    source_bytes = f.read()
+with open("target.docx", "rb") as f:
+    target_bytes = f.read()
+with Comparer(io.BytesIO(source_bytes)) as comparer:
+    comparer.add(io.BytesIO(target_bytes))
     comparer.compare("result.docx")
 ```
 
@@ -448,7 +489,7 @@ from groupdocs.comparison import Comparer
 
 with Comparer("document.docx") as comparer:
     info = comparer.source.get_document_info()
-    print(f"Pages: {info.page_count}, Size: {info.size}")
+    print("Pages: %d, Size: %d" % (info.page_count, info.size))
 ```
 
 ## Command Line
@@ -457,30 +498,33 @@ The wheel installs a `groupdocs-comparison` console script (also reachable via `
 
 ```bash
 groupdocs-comparison compare SOURCE TARGET OUTPUT [flags]
-groupdocs-comparison info FILE
+groupdocs-comparison info FILE [--password P] [--json]
 groupdocs-comparison list-formats
-groupdocs-comparison --license PATH ...        # apply a license first
+groupdocs-comparison --license SOURCE ...      # a licence file or URL, applied first
 groupdocs-comparison --version
-groupdocs-comparison --help
-python -m groupdocs.comparison --version       # equivalent module form
 ```
 
 `compare` flags:
 
 | Flag | Type | Effect |
 |---|---|---|
-| `--password` | str | Password for protected source/target documents |
-| `--output-password` | str | Password applied to the resultant document |
+| `--password` | str | Password of the source, and of the target unless `--target-password` is given |
+| `--target-password` | str | Password of the target |
+| `--output-password` | str | Password for the result: a PDF needs it to open; a Word or Excel result opens and needs it to edit |
 | `--sensitivity` | int (0-100) | Sensitivity of comparison |
 | `--detect-style-changes` | flag | Detect bold / italic / colour changes |
 | `--mark-changed-content` | flag | Mark changed content in the result |
 | `--compare-bookmarks` | flag | Include bookmark comparison |
-| `--generate-summary-page` | flag | Append a summary page with statistics |
-| `--show-revisions` | flag | Show Word track-changes revisions |
+| `--no-summary-page` | flag | Leave out the summary page, which the result has by default |
+| `--hide-revisions` | flag | Leave out the Word revisions the inputs carry, which the result keeps by default |
 
-**Exit codes.** `0` success · `2` user error (missing input) · `1` runtime error (.NET exception body printed).
+`--generate-summary-page` and `--show-revisions` are still accepted and change nothing: they name the defaults.
 
-**Limits.** The CLI is a thin shim over the Python API for the common case. Drop into Python for: multi-target compare in one Comparer, in-memory streams (`io.BytesIO`), accept/reject individual changes (`apply_changes`), folder comparison, custom logging or comparer settings, revision handlers.
+**The output's name.** The result has the source's format; an image (PNG, JPEG, BMP) gives a PDF. A JSON or text result marks changes inline and ends with the summary page as plain text, so pass `--no-summary-page` for valid JSON. `compare` refuses an output named as another format (exit 2) and writes nothing, and a comparison that fails leaves no file.
+
+**Exit codes.** `0` success; `2` user error (missing input, an output named as another format, `--sensitivity` outside 0-100); `1` engine error, printed on one line.
+
+**Limits.** The CLI compares one pair of documents. Drop into Python for: several targets in one Comparer, in-memory streams (`io.BytesIO`), accept/reject individual changes (`apply_changes`), folder comparison, OCR, custom logging or comparer settings, revision handlers.
 
 ## Licensing
 
@@ -495,9 +539,9 @@ with open("license.lic", "rb") as f:
     License().set_license(f)
 ```
 
-Or auto-apply: `export GROUPDOCS_LIC_PATH="path/to/license.lic"`
+Or set `GROUPDOCS_LIC_PATH` to a licence file or URL: it is applied at the first Comparison call. A licence that cannot be applied (expired, for another product, missing) makes every call raise `LicenseError` until one is applied; `GROUPDOCS_LIC_STRICT=0` turns that into a `LicenseWarning` and evaluation mode.
 
-**Evaluation vs licensed.** Without a license the library still runs, but PDF output carries an evaluation watermark stamp and non-PDF targets show an equivalent evaluation mark; there is also a page/document count cap. Set `GROUPDOCS_LIC_PATH` (or call `License().set_license(...)`) and re-run to clear both. A 30-day full license is free: https://purchase.groupdocs.com/temporary-license
+**Evaluation vs licensed.** Without a licence, only the first 2 pages are compared: the result holds those pages only, after a "Created with evaluation version of GroupDocs.Comparison" line, and `get_changes()` lists their changes only. Excel files cannot be compared at all ("Error occurred while converting document"). A 30-day full licence is free: https://purchase.groupdocs.com/temporary-license
 
 ## API Reference
 
@@ -507,7 +551,7 @@ Or auto-apply: `export GROUPDOCS_LIC_PATH="path/to/license.lic"`
 |---|---|---|
 | `__init__(file_path=None, folder_path=None, compare_options=None, load_options=None, settings=None, document=None)` | | Open a source. Pass path positionally, or `folder_path=` / `document=` (stream) by kwarg |
 | `add(file_path=None, compare_options=None, load_options=None, document=None)` | `None` | Register a target for comparison. Call repeatedly for multi-source |
-| `compare(file_path=None, stream=None, compare_options=None, save_options=None)` | `Document` | Run the comparison. Call with no args before `get_changes()` to materialise without writing output |
+| `compare(file_path=None, stream=None, compare_options=None, document=None, save_options=None)` | `Document` | Run the comparison. Call with no args before `get_changes()` to materialise without writing output |
 | `get_changes(get_change_options=None, filter=None)` | `list[ChangeInfo]` | Retrieve detected changes after `compare()` |
 | `apply_changes(file_path=None, apply_change_options=None, stream=None, save_options=None)` | `None` | Re-emit the result honoring per-change `comparison_action` |
 | `compare_directory(file_path=None, compare_options=None)` | `None` | Folder-level compare (set `compare_options.directory_compare = True`) |
@@ -558,6 +602,15 @@ Properties: `source: Document`, `targets: list[Document]`, `result: Document`, `
 | `diagram_master_setting` | `DiagramMasterSetting` | yes |
 | `show_revisions` | `bool` | yes |
 | `leave_gaps` | `bool` | yes |
+| `ocr` | `OcrOptions` | yes |
+
+Ten of these are Word- or PDF-only, and .NET 26.10 marks them obsolete on `CompareOptions`: `compare_bookmarks`,
+`compare_document_property`, `compare_variable_property`, `leave_gaps`, `mark_line_breaks`, `revision_author_name`,
+`show_revisions` and `word_track_changes` belong to `WordCompareOptions`, `compare_images_pdf` and
+`images_inheritance_mode` to `PdfCompareOptions`. They still work here. `WordCompareOptions` writes the changes as
+Word revisions unless `display_mode = WordCompareOptions.ComparisonDisplayMode.HIGHLIGHT`: with `REVISIONS`, its
+default, no bookmark changes are reported and `leave_gaps` does nothing. `display_mode = REVISIONS` is what
+`word_track_changes = True` did.
 
 ### LoadOptions
 
@@ -567,6 +620,20 @@ Properties: `source: Document`, `targets: list[Document]`, `result: Document`, `
 | `font_directories` | `list` | yes |
 | `load_text` | `bool` | yes |
 | `file_type` | `FileType` | yes |
+| `skip_external_resources` | `bool` | yes |
+| `whitelisted_resources` | `list[str]` | yes |
+
+### OcrOptions
+
+Set as `CompareOptions.ocr` to compare images (PNG, JPEG, BMP) by their recognised text.
+
+| Property | Type | Default |
+|---|---|---|
+| `enabled` | `bool` | `False` (images are compared by pixels) |
+| `display_mode` | `OcrDisplayMode` | `SIDE_BY_SIDE`; `TEXT` gives the recognised text with the changes marked |
+| `language` | `OcrLanguage` | `LATIN`, the only model in the package |
+| `disable_resource_downloads` | `bool` | `False`: another language's model is downloaded at first use |
+| `resources_path` | `str` | `None`: models go into the current working directory |
 
 ### SaveOptions
 
@@ -592,6 +659,7 @@ Properties: `source: Document`, `targets: list[Document]`, `result: Document`, `
 | `comparison_action` | `ComparisonAction` | Set to ACCEPT / REJECT before `apply_changes()` |
 | `box` | `Rectangle` | Coordinates if `calculate_coordinates=True` was set. Read via `change.box.x / .y / .width / .height` |
 | `style_changes` | `list[StyleChangeInfo]` | Per-property style deltas |
+| `row`, `column`, `column_header` | `int`, `int`, `str` | The changed cell of a spreadsheet (zero-based) and its column's header from the first row; `None` for other formats |
 
 ## Key Patterns
 
@@ -607,27 +675,31 @@ Properties: `source: Document`, `targets: list[Document]`, `result: Document`, `
 
 | Platform | Requirements |
 |---|---|
-| Windows | None |
-| Linux | `apt install libgdiplus libfontconfig1 ttf-mscorefonts-installer` |
-| macOS | `brew install mono-libgdiplus` |
+| Windows | None (x64; there is no 32-bit wheel) |
+| Linux | glibc 2.29+ (Ubuntu 20.04+, Debian 11+, RHEL 9+). `apt install libicu-dev libfontconfig1`; `libgdiplus` for images, OCR, presentations, DXF and HTML previews; `ttf-mscorefonts-installer` for PDF comparison (it needs Arial) |
+| macOS | 13+. `brew install mono-libgdiplus` for the formats Linux needs `libgdiplus` for |
 
 ## Troubleshooting
 
-**`"Error occurred while converting document"` when comparing XLSX → XLSX** -- known upstream-side issue in `GroupDocs.Comparison.dll` SaveDocument step (reproduces in pure .NET, not a wrapper bug). DOCX/PDF/TXT/PPTX paths are unaffected. Track upstream for a fix; in the meantime convert to PDF or DOCX target instead.
+**`Gdip` type initializer / `Unable to load shared library 'libgdiplus'`** (Linux/macOS) -- images, OCR, PowerPoint and OpenDocument presentations, DXF and HTML previews use `System.Drawing`: `apt install libgdiplus` / `brew install mono-libgdiplus`. Without it a PowerPoint file can also fail with "Error occurred while converting document" or a NullReferenceException.
 
-**`Gdip` type initializer / `libgdiplus` DllNotFoundException on macOS Apple Silicon** -- `GroupDocs.Comparison.dll`'s PDF and image diff paths go through `System.Drawing.Common`, which fails to load `libgdiplus` on mac-arm64 even when the library is installed and individually loadable. DOCX/TXT/HTML/PPTX compares are unaffected. Workarounds: (a) compare to a non-rasterized target format like DOCX or HTML when possible; (b) run the comparison on macOS x64, Linux, or Windows where this code path works. Engine-side fix needed (drop `System.Drawing.Common` in favour of SkiaSharp / Aspose.Drawing, which other GroupDocs products already use cross-platform).
+**`Font Arial was not found. Comparison cannot create result document.`** (Linux, PDF) -- install the Microsoft core fonts: `apt install ttf-mscorefonts-installer && fc-cache -f` (Debian: enable `contrib`). Liberation Sans does not stand in for Arial.
 
-**`System.Drawing.Common is not supported`** -- install libgdiplus: `sudo apt install libgdiplus` (Linux) / `brew install mono-libgdiplus` (macOS)
+**`OS does not support the type of comparison.`** (Linux/macOS, OneNote) -- OneNote comparison runs on Windows only.
 
-**`Gdip` type initializer exception** -- outdated libgdiplus: `brew reinstall mono-libgdiplus` (macOS)
+**`InvalidPasswordException` / `PasswordProtectedFileException`** -- pass each document's password: `Comparer(path, load_options=LoadOptions(password="..."))`, and the same for `add()`.
 
-**Garbled text / missing fonts** -- install fonts: `sudo apt install ttf-mscorefonts-installer fontconfig && sudo fc-cache -f`
+**An image missing from an HTML result** -- external resources are not loaded by default: `LoadOptions(skip_external_resources=False)` for a trusted document, or `whitelisted_resources`.
 
-**`DllNotFoundException: libSkiaSharp`** -- stale system copy conflicts with bundled version. Rename it: `sudo mv /usr/local/lib/libSkiaSharp.dylib /usr/local/lib/libSkiaSharp.dylib.bak`
+**Files with random names (`0bwmxltx.i4w`) in the working directory** -- a `.gz`, `.emz` or `.svgz` document was opened: the engine decompresses it there, keeps the copies, and then refuses the format. Check the extension before opening a file.
 
-**`DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` errors** -- do NOT set this. Install ICU: `sudo apt install libicu-dev`
+**An `aspose-ocr-*.ocr` file in the working directory** -- OCR downloaded a non-Latin model there; set `OcrOptions.resources_path`, or `disable_resource_downloads = True`.
 
-**`TypeLoadException`** -- reinstall: `pip install --force-reinstall groupdocs-comparison-net`
+**`DllNotFoundException: libSkiaSharp`** (macOS) -- a stale system copy conflicts with the bundled one. Rename it: `sudo mv /usr/local/lib/libSkiaSharp.dylib /usr/local/lib/libSkiaSharp.dylib.bak`
+
+**Exit code 134, `Couldn't find a valid ICU package`** (Linux) -- install ICU (`apt install libicu-dev`); do NOT set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT`.
+
+**`RuntimeError: The .NET runtime cannot be used in a process forked after it started`** (Linux/macOS) -- a worker forked after the first GroupDocs call: use `multiprocessing.get_context("spawn")` or start the workers first.
 
 **Still stuck?** Post your question at https://forum.groupdocs.com/c/comparison/ -- the development team responds directly.
 ````

@@ -28,20 +28,34 @@ structuredData:
 {{< button style="primary" link="https://pypi.org/project/groupdocs-comparison-net/" >}} {{< icon "gdoc_download" >}} Download from PyPI {{< /button >}}
 {{< button style="primary" link="https://products.groupdocs.app/comparison/total" >}} <svg class="gdoc-icon gdoc-product-doc__btn-icon"><use xlink:href="/img/groupdocs-stack.svg#app"></use></svg> Online app {{< /button >}}
 
-**GroupDocs.Comparison for Python via .NET** is a Python version of the GroupDocs.Comparison API. It detects differences between source and target files at paragraph, word, and character levels — including style and formatting changes. The API supports 50+ document types including Microsoft Office, OpenOffice, AutoCAD, Visio, images, source code, PDFs, and more.
+**GroupDocs.Comparison for Python via .NET** is a Python version of the GroupDocs.Comparison API. It detects differences between source and target files at paragraph, word, and character levels — including style and formatting changes. The API supports 50+ document types including Microsoft Office, OpenOffice, AutoCAD, images, source code, PDFs, and more.
 
 <div style="clear:left"></div>
 
 ## Quick example
 
+{{< tabs "quick-example">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.comparison import Comparer
 
-# Compare two DOCX revisions and write a tracked-changes result
+# Compare two versions of a DOCX and write the result with the changes marked
 with Comparer("source.docx") as comparer:
     comparer.add("target.docx")
     comparer.compare("result.docx")
 ```
+{{< /tab >}}
+{{< tab "source.docx" >}}
+{{< tab-text >}}
+`source.docx` is the source file used in this example. Click [here](/comparison/python-net/_sample_files/source.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "target.docx" >}}
+{{< tab-text >}}
+`target.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/target.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Key features
 
@@ -54,7 +68,7 @@ with Comparer("source.docx") as comparer:
 
 GroupDocs.Comparison supports a wide range of file formats. For a complete list, see the [full list of supported formats]({{< ref "comparison/python-net/getting-started/supported-document-formats" >}}).
 
-- **Microsoft Office** (Word, Excel, PowerPoint, Visio)
+- **Microsoft Office** (Word, Excel, PowerPoint)
 - **PDF** (Standard PDFs)
 - **OpenDocument** (ODT, ODS, ODP)
 - **Images** (JPEG, PNG, BMP, TIFF)

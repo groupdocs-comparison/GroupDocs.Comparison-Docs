@@ -1,16 +1,16 @@
 ---
 id: quick-start-guide
-url: comparison/python-net/getting-started/quick-start-guide
+url: comparison/python-net/quick-start-guide
 title: Quick Start Guide
 linkTitle: Quick start guide
-weight: 1
+weight: 4
 description: "Install GroupDocs.Comparison for Python via .NET, compare your first two documents, and inspect the detected changes — end to end in under five minutes."
 keywords: quick start, hello world, first comparison, getting started Python, GroupDocs.Comparison tutorial
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
 aliases:
-    - /comparison/python-net/hello-world/
+    - /comparison/python-net/getting-started/quick-start-guide/
 structuredData:
   showOrganization: true
 ---
@@ -23,7 +23,7 @@ This guide walks you through installing GroupDocs.Comparison for Python via .NET
 - A package manager — pip is bundled with Python.
 - Two sample documents to compare. You can [download `source.docx`](/comparison/python-net/_sample_files/getting-started/quick-start-guide/source.docx) and [`target.docx`](/comparison/python-net/_sample_files/getting-started/quick-start-guide/target.docx) used in this guide, or use your own.
 
-On Linux and macOS, GroupDocs.Comparison also requires `libgdiplus` and font support — see the [installation guide]({{< ref "comparison/python-net/getting-started/installation" >}}) for the exact commands.
+On Linux, GroupDocs.Comparison needs ICU and fontconfig, and some formats need `libgdiplus` and a font named Arial; on macOS, some formats need `mono-libgdiplus`. See the [installation guide]({{< ref "comparison/python-net/getting-started/installation" >}}) for the exact commands.
 
 ## Step 1 — Install the package
 
@@ -68,7 +68,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/getting-started/quick-start-guide/quick_start/result.docx)
 {{< /tab >}}
@@ -90,7 +90,7 @@ def list_changes():
         comparer.add("./target.docx")
         comparer.compare()
         for change in comparer.get_changes():
-            print(f"Type: {change.type}, Text: {change.text}")
+            print(f"Type: {change.type.name}, Text: {change.text}")
 
 if __name__ == "__main__":
     list_changes()
@@ -108,15 +108,15 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "list-changes.txt" >}}  
 ```text
-Type: 2, Text: Cool
-Type: 2, Text:  
-Type: 3, Text: test 
-Type: 2, Text:  signatures
-Type: 2, Text: Our 
-Type: 2, Text: char[
-Type: 2, Text: 255]
-Type: 2, Text:  
-Type: 3, Text:
+Type: INSERTED, Text: Returned by Northwind, 11 December
+Type: DELETED, Text: Draft for Northwind review
+Type: DELETED, Text: 40
+Type: INSERTED, Text: 85
+Type: INSERTED, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: DELETED, Text: 30
+Type: INSERTED, Text: 45
+Type: DELETED, Text:  Orders cancelled later than that are charged at half their value.
+Type: INSERTED, Text:  Signed for Northwind, 11 December
 ```
 [Download full output](/comparison/python-net/_output_files/getting-started/quick-start-guide/list_changes/list-changes.txt)
 {{< /tab >}}
@@ -124,7 +124,7 @@ Type: 3, Text:
 
 ## Evaluation vs licensed mode
 
-Without a license, GroupDocs.Comparison processes only the first two pages of any document and stamps trial badges on the output. To unlock the full feature set, apply a license — either via the `GROUPDOCS_LIC_PATH` environment variable (zero-code) or by calling `License().set_license(path)`. Request a free 30-day temporary license at [purchase.groupdocs.com/temporary-license](https://purchase.groupdocs.com/temporary-license).
+Without a license, GroupDocs.Comparison compares only the first 2 pages of each document, the result starts with a line saying it was created with the evaluation version, and Excel spreadsheets cannot be compared. To unlock the full feature set, apply a license — either via the `GROUPDOCS_LIC_PATH` environment variable (zero-code) or by calling `License().set_license(path)`. Request a free 30-day temporary license at [purchase.groupdocs.com/temporary-license](https://purchase.groupdocs.com/temporary-license).
 
 See [Licensing and subscription]({{< ref "comparison/python-net/getting-started/licensing-and-subscription" >}}) for the full set of options, including metered licensing and stream-based license loading.
 

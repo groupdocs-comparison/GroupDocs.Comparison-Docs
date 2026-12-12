@@ -3,7 +3,7 @@ id: technical-support
 url: comparison/python-net/technical-support
 title: Technical Support
 linkTitle: Technical support
-weight: 10
+weight: 7
 description: "How to get help with GroupDocs.Comparison for Python via .NET — the free support forum, paid helpdesk, and tips for reporting issues efficiently."
 keywords: GroupDocs.Comparison support, free support forum, paid helpdesk, technical support
 productName: GroupDocs.Comparison for Python via .NET

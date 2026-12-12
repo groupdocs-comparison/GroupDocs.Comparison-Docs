@@ -1,6 +1,6 @@
 ---
 id: features-overview
-url: comparison/python-net/getting-started/features-overview
+url: comparison/python-net/features-overview
 title: Features Overview
 linkTitle: Features overview
 weight: 1
@@ -10,7 +10,7 @@ productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
 aliases:
-    - /comparison/python-net/features-overview/
+    - /comparison/python-net/getting-started/features-overview/
 structuredData:
   showOrganization: true
 ---
