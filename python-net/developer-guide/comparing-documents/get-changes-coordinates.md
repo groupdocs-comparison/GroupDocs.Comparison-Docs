@@ -4,7 +4,7 @@ url: comparison/python-net/developer-guide/comparing-documents/get-changes-coord
 title: Get Changes Coordinates
 linkTitle: Get changes coordinates
 weight: 15
-description: "Compute pixel coordinates for each detected change to overlay highlights on page previews, using GroupDocs.Comparison for Python via .NET."
+description: "Compute the page coordinates of each detected change to overlay highlights on page previews, using GroupDocs.Comparison for Python via .NET."
 keywords: changes coordinates, calculate_coordinates, preview overlay, highlight changes, GroupDocs.Comparison Python
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
@@ -33,7 +33,7 @@ structuredData:
         text: Call compare(), then get_changes() and read the Box on each change.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can compute pixel coordinates for each detected change, letting you overlay highlights on preview images of the source and target documents.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can compute the position of each detected change on its page, letting you overlay highlights on preview images of the source and target documents.
 
 ## Example: Get coordinates for detected changes
 
@@ -52,7 +52,7 @@ def get_changes_coordinates():
         options.calculate_coordinates = True
         comparer.compare(options)
         for change in comparer.get_changes():
-            print(f"Type: {change.type}, X: {change.box.x}, Y: {change.box.y}, Text: {change.text}")
+            print(f"Type: {change.type.name}, X: {change.box.x}, Y: {change.box.y}, Text: {change.text}")
 
 if __name__ == "__main__":
     get_changes_coordinates()
@@ -70,18 +70,19 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "get-changes-coordinates.txt" >}}  
 ```text
-Type: 2, X: 488.96243, Y: 223.86372, Text: Cool
-Type: 2, X: 560.054, Y: 223.86372, Text:  
-Type: 3, X: 389.23828, Y: 285.49686, Text: test 
-Type: 2, X: 206.4055, Y: 375.95325, Text:  signatures
-Type: 2, X: 119.997, Y: 595.8851, Text: Our 
-Type: 2, X: 435.85577, Y: 657.51825, Text: char[
-Type: 2, X: 435.85577, Y: 657.51825, Text: 255]
-Type: 2, X: 498.0422, Y: 657.51825, Text:  
-Type: 3, X: 119.997, Y: 922.6783, Text:
+Type: INSERTED, X: 0, Y: 0, Text: Returned by Northwind, 11 December
+Type: DELETED, X: 0, Y: 0, Text: Draft for Northwind review
+Type: DELETED, X: 511.53522, Y: 244.08324, Text: 40
+Type: INSERTED, X: 525.0509, Y: 244.08324, Text: 85
+Type: INSERTED, X: 85.3312, Y: 375.5213, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: DELETED, X: 250.6924, Y: 482.9786, Text: 30
+Type: INSERTED, X: 265.5587, Y: 482.9786, Text: 45
+[TRUNCATED]
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-changes-coordinates/get_changes_coordinates/get-changes-coordinates.txt)
 {{< /tab >}}
 {{< /tabs >}}
+
+The coordinates are in points, the unit of the page sizes that `get_document_info()` reports (595 x 841 for these A4 pages). A preview rendered with the default `PreviewOptions` is twice that size, 1191 x 1684 pixels, so double the coordinates to draw on it. The first two changes are the callout's text, which is inside a shape: a change in a shape has no position, and its `box.x` and `box.y` are 0.
 
 Use case: draw bounding boxes over page previews to visualise change locations.

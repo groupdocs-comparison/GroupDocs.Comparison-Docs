@@ -68,7 +68,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/specify-file-type-manually/specify_file_type_manually/result.docx)
 {{< /tab >}}

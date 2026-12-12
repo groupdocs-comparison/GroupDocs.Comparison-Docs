@@ -32,9 +32,9 @@ structuredData:
         text: Pass a result file path whose extension matches the desired output format.
 ---
 
-The simplest way to control the output format of a comparison is to pick a result file path with the matching extension. GroupDocs.Comparison infers the output format from the extension and produces a result file in that format.
+For some formats, the result file's extension chooses the result's format. The example compares the coffee price lists exported in December and in January, two text files, and writes the result as a PDF.
 
-## Example: Export a DOCX vs DOCX diff to PDF
+## Example: Save a text comparison as PDF
 
 {{< tabs "save-different-format">}}
 {{< tab "save_comparison_result_in_different_format.py" >}}
@@ -42,33 +42,34 @@ The simplest way to control the output format of a comparison is to pick a resul
 from groupdocs.comparison import Comparer
 
 def save_comparison_result_in_different_format():
-    with Comparer("./source.docx") as comparer:
-        comparer.add("./target.docx")
-        # Output is inferred from the file extension — .pdf in this case.
+    with Comparer("./source.txt") as comparer:
+        comparer.add("./target.txt")
+        # The .pdf extension makes the result a PDF
         comparer.compare("./result.pdf")
 
 if __name__ == "__main__":
     save_comparison_result_in_different_format()
 ```
 {{< /tab >}}
-{{< tab "source.docx" >}}
+{{< tab "source.txt" >}}
 {{< tab-text >}}
-`source.docx` is the source file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/saving-results/save-comparison-result-in-different-format/source.docx) to download it.
+`source.txt` is the source file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/saving-results/save-comparison-result-in-different-format/source.txt) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "target.docx" >}}
+{{< tab "target.txt" >}}
 {{< tab-text >}}
-`target.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/saving-results/save-comparison-result-in-different-format/target.docx) to download it.
+`target.txt` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/saving-results/save-comparison-result-in-different-format/target.txt) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "result.pdf" >}}  
+{{< tab "save-comparison-result-in-different-format-outputs.zip" >}}  
 ```text
-Binary file (PDF, 25 KB)
+result.html (1 KB)
+result.pdf (34 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/result.pdf)
+[Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/save-comparison-result-in-different-format-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
-Supported output formats depend on the source file type. Common targets include DOCX, PDF, and HTML.
+Comparing text files also writes `result.html` beside the result, with the changes marked in HTML, whatever the result's extension.
 
-Use case: deliver a PDF diff to stakeholders while keeping DOCX for editing.
+Which formats a result can take depends on the documents compared. A comparison of Word documents is saved as a Word document whatever the extension: a `result.pdf` path receives a DOCX file. A comparison of text files writes PDF, HTML or plain text: a `result.docx` path receives plain text. Check the result's format when you choose an extension for another input format.

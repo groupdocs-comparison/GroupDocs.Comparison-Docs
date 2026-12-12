@@ -63,7 +63,7 @@ if __name__ == "__main__":
 {{< tab "load-text-from-string-outputs.zip" >}}  
 ```text
 result.docx (107 bytes)
-result.html (479 bytes)
+result.html (402 bytes)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string-outputs.zip)
 {{< /tab >}}

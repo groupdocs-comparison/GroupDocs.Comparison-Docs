@@ -1,0 +1,6 @@
+Harbor Lane Provisions - bakery price list
+Trade prices in USD per unit, excluding tax, valid from 4 January
+
+Code       Product                        Unit           Price
+HL-BAK-01  Sourdough loaves, case of 12   12 x 800 g     28.80
+HL-BAK-05  Rye crispbread, case           24 x 250 g     33.60

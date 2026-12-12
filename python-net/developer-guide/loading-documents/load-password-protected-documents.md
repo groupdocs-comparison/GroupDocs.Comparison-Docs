@@ -71,7 +71,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 24 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/loading-documents/load-password-protected-documents/load_password_protected_documents/result.docx)
 {{< /tab >}}

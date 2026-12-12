@@ -35,27 +35,20 @@ structuredData:
         text: Call apply_changes() with ApplyChangeOptions(changes=...) to produce the merged file.
 ---
 
-GroupDocs.Comparison can merge source code files by exposing each detected change as a `ChangeInfo` and letting you set `comparison_action` to `ComparisonAction.ACCEPT` (apply without highlighting) or `ComparisonAction.REJECT` (discard from the result).
+GroupDocs.Comparison can merge two versions of a source code file. Each change `get_changes()` returns is a `ChangeInfo`: set its `comparison_action` to `ComparisonAction.ACCEPT` to apply it, or to `ComparisonAction.REJECT` to leave the source as it was there, then call `apply_changes()` to write the merged file.
 
 ## Steps to apply or reject changes
 
 1. Instantiate `Comparer` with the source document path or stream.
 2. Call `add()` with the target document.
-3. Call `compare()` to run the comparison.
+3. Call `compare()` with `generate_summary_page = False`. With the summary page (the default), the merged file ends with the summary's text, "SOURCE AND TARGET FILES ARE EQUAL", which is not code.
 4. Call `get_changes()` to retrieve the change collection.
 5. Set `comparison_action` on each change to `ComparisonAction.ACCEPT` or `ComparisonAction.REJECT`.
 6. Call `apply_changes()` with `ApplyChangeOptions(changes=...)` to produce the merged file.
 
 ## Example scenario
 
-You need to compare several versions of source code files and selectively accept or discard changes made by different authors.
-
-Before comparison:
-
-![Source file](/comparison/python-net/images/how-to-merge-source-code-file-source.png)
-![Target file](/comparison/python-net/images/how-to-merge-source-code-file-target.png)
-
-The differences show two methods in `source.cs`: `AddNumbers` and `Sum`. Without using `comparison_action`, all changes are auto-applied to the output and both methods are removed. With `comparison_action` you can choose which method survives.
+The dock's `LabelPrinter` class came back from review with two edits: its summary names the warehouse system, and `PrintCaseLabel` is gone. Dock 2 still prints case labels, so the merge takes what the target adds and keeps what it deletes: insertions are accepted and deletions rejected.
 
 ## Example: Merge two source code files
 
@@ -63,18 +56,22 @@ The differences show two methods in `source.cs`: `AddNumbers` and `Sum`. Without
 {{< tab "merge_source_code_files.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import ApplyChangeOptions
+from groupdocs.comparison.options import ApplyChangeOptions, ChangeType, CompareOptions
 from groupdocs.comparison.result import ComparisonAction
 
 def merge_source_code_files():
     with Comparer("./source.cs") as comparer:
         comparer.add("./target.cs")
-        comparer.compare("./result.cs")
+        options = CompareOptions()
+        options.generate_summary_page = False
+        comparer.compare(compare_options=options)
         changes = comparer.get_changes()
 
-        # Accept the first 10 changes; reject the rest
-        for i, change in enumerate(changes):
-            change.comparison_action = ComparisonAction.ACCEPT if i < 10 else ComparisonAction.REJECT
+        # Take what the target adds, keep what it deletes
+        for change in changes:
+            keep = change.type == ChangeType.DELETED
+            change.comparison_action = ComparisonAction.REJECT if keep else ComparisonAction.ACCEPT
+            print(f"{change.comparison_action.name:<6} {change.type.name:<8} {change.text.strip()!r}")
 
         with open("./result.cs", "wb") as result_file:
             comparer.apply_changes(result_file, ApplyChangeOptions(changes=changes))
@@ -95,7 +92,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.cs" >}}  
 ```text
-Binary file (CS, 121 bytes)
+Binary file (CS, 651 bytes)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/how-to-merge-source-code-files/merge_source_code_files/result.cs)
 {{< /tab >}}
@@ -103,10 +100,6 @@ Binary file (CS, 121 bytes)
 
 ## Result
 
-The merged file marks deleted elements in red, added elements in blue, and modified elements in green. An accompanying HTML file highlights every changed code region.
+`result.cs` holds the source's code with the target's new summary words, and `PrintCaseLabel` is still there. Beside it, `result.html` shows the same code with every change highlighted.
 
-| Result source code file | Result HTML file |
-| --- | --- |
-| ![](/comparison/python-net/images/how-to-merge-source-code-file-result-CS.png) | ![](/comparison/python-net/images/how-to-merge-source-code-file-result-HTML.png) |
-
-As shown, only one of the two methods was removed.
+Accepting every change gives the target's code and rejecting every change the source's. The comparison aligns code character by character, so a mix gives whole lines only where each edit is a block of its own, as here: a method replaced in the middle of a file comes back as fragments of both versions.

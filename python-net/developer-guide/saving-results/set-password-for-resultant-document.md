@@ -37,7 +37,7 @@ structuredData:
         text: Call compare() with both option objects.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can apply a password to the comparison result. Combine `CompareOptions.password_save_option = PasswordSaveOption.USER` with `SaveOptions.password = "<your password>"`.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can apply a password to the comparison result. Combine `CompareOptions.password_save_option = PasswordSaveOption.USER` with `SaveOptions.password = "<your password>"`. Without `PasswordSaveOption.USER` the password is ignored: `password_save_option` is `PasswordSaveOption.NONE` by default.
 
 ## Example: Password-protect the result document
 
@@ -75,10 +75,17 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/set-password-for-resultant-document/set_password_for_resultant_document/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Opening `result.docx` will require the password `3333`.
+What the password does depends on the result's format:
+
+| Result | With the password |
+|---|---|
+| Word | The document opens without it. Word asks for the password to edit it, or opens it read-only. |
+| PDF, PowerPoint | The file is encrypted: opening it asks for the password. |
+
+To compare an encrypted result again, open it with `LoadOptions(password="3333")`, as [Load password-protected documents]({{< ref "comparison/python-net/developer-guide/loading-documents/load-password-protected-documents" >}}) shows.

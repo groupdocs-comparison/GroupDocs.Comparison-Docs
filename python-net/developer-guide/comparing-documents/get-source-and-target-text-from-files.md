@@ -66,7 +66,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-source-and-target-text-from-files/get_source_and_target_text/result.docx)
 {{< /tab >}}
@@ -102,7 +102,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-source-and-target-text-from-files/get_source_and_target_text_stream/result.docx)
 {{< /tab >}}

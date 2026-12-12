@@ -34,7 +34,7 @@ structuredData:
         text: Call compare() with the result path and SaveOptions.
 ---
 
-The comparison result document can carry metadata (author, organization, creation date, etc.). Use [`SaveOptions.clone_metadata_type`](https://reference.groupdocs.com/comparison/python-net/groupdocs.comparison.options.save/saveoptions/) to choose where it comes from:
+The comparison result document can carry metadata (author, organization, creation date, etc.). Use [`SaveOptions.clone_metadata_type`](https://reference.groupdocs.com/comparison/python-net/groupdocs.comparison.options/saveoptions/) to choose where it comes from:
 
 - `MetadataType.SOURCE` — clone metadata from the source document.
 - `MetadataType.TARGET` — clone metadata from the target document.
@@ -71,7 +71,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/set-document-metadata-on-save/set_metadata_from_source/result.docx)
 {{< /tab >}}
@@ -103,7 +103,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/set-document-metadata-on-save/set_metadata_from_target/result.docx)
 {{< /tab >}}
@@ -143,7 +143,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/set-document-metadata-on-save/set_user_defined_metadata/result.docx)
 {{< /tab >}}

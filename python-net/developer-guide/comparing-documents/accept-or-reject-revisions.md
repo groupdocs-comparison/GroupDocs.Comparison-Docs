@@ -44,16 +44,18 @@ To process revisions, follow these steps:
 
 ## Example 1: Accept insertions and reject other revisions (file)
 
+`revision.type` is a `RevisionType`. Compare it with `RevisionType.INSERTION` or `RevisionType.DELETION`; it never equals a string such as `"Insertion"`.
+
 {{< tabs "accept-reject-revisions-path">}}
 {{< tab "accept_or_reject_revisions.py" >}}
 ```python
-from groupdocs.comparison.words.revision import RevisionHandler, RevisionAction, ApplyRevisionOptions
+from groupdocs.comparison.words.revision import RevisionHandler, RevisionAction, RevisionType, ApplyRevisionOptions
 
 def accept_or_reject_revisions():
     with RevisionHandler("./Document_with_revision.docx") as revision_handler:
         revisions = revision_handler.get_revisions()
         for revision in revisions:
-            if revision.type == "Insertion":
+            if revision.type == RevisionType.INSERTION:
                 revision.action = RevisionAction.ACCEPT
             else:
                 revision.action = RevisionAction.REJECT
@@ -73,7 +75,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 21 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/accept-or-reject-revisions/accept_or_reject_revisions/result.docx)
 {{< /tab >}}
@@ -84,14 +86,14 @@ Binary file (DOCX, 21 KB)
 {{< tabs "accept-reject-revisions-stream">}}
 {{< tab "accept_or_reject_revisions_stream.py" >}}
 ```python
-from groupdocs.comparison.words.revision import RevisionHandler, RevisionAction, ApplyRevisionOptions
+from groupdocs.comparison.words.revision import RevisionHandler, RevisionAction, RevisionType, ApplyRevisionOptions
 
 def accept_or_reject_revisions_stream():
     with open("./Document_with_revision.docx", "rb") as source_stream:
         with RevisionHandler(source_stream) as revision_handler:
             revisions = revision_handler.get_revisions()
             for revision in revisions:
-                if revision.type == "Insertion":
+                if revision.type == RevisionType.INSERTION:
                     revision.action = RevisionAction.ACCEPT
 
             options = ApplyRevisionOptions()
@@ -109,7 +111,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 21 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/accept-or-reject-revisions/accept_or_reject_revisions_stream/result.docx)
 {{< /tab >}}
@@ -141,17 +143,11 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 21 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/accept-or-reject-revisions/accept_all_revisions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
-
-## Result of revision processing
-
-| Source file | Result file |
-| --- | --- |
-| ![](/comparison/python-net/images/revision-file.png) | ![](/comparison/python-net/images/result-revision-file.png) |
 
 ## Related topics
 

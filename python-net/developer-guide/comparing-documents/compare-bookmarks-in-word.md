@@ -28,12 +28,14 @@ structuredData:
       - name: Add the target DOCX
         text: Add the target Word document via add().
       - name: Configure options
-        text: Set compare_bookmarks = True on CompareOptions.
+        text: Set compare_bookmarks = True on WordCompareOptions, with display_mode HIGHLIGHT.
       - name: Compare documents
         text: Call compare() with the options and a result path.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) supports bookmark comparison in Word documents — enable `compare_bookmarks` on `CompareOptions` to detect differences in bookmarked ranges.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can report the bookmarks that were added to or removed from a Word document. Enable `compare_bookmarks` on `WordCompareOptions`: each such bookmark adds two changes, its start and its end, of the component types `BookmarkStart` and `BookmarkEnd`, with no text.
+
+In the example, Northwind's returned copy of the supply agreement bookmarks its freshness clause, so the comparison finds 11 changes instead of 9.
 
 ## Example: Enable bookmark comparison
 
@@ -41,14 +43,18 @@ structuredData:
 {{< tab "compare_bookmarks_in_word.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
+from groupdocs.comparison.options import WordCompareOptions
 
 def compare_bookmarks_in_word():
     with Comparer("./source.docx") as comparer:
         comparer.add("./target.docx")
-        options = CompareOptions()
+        options = WordCompareOptions()
+        options.display_mode = WordCompareOptions.ComparisonDisplayMode.HIGHLIGHT
         options.compare_bookmarks = True
         comparer.compare("./result.docx", options)
+        for change in comparer.get_changes():
+            if change.component_type.startswith("Bookmark"):
+                print(f"{change.type.name} {change.component_type}")
 
 if __name__ == "__main__":
     compare_bookmarks_in_word()
@@ -66,23 +72,19 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 27 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-bookmarks-in-word/compare_bookmarks_in_word/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: validate that critical bookmarked sections (e.g., contract clauses) remain unchanged.
-
-The result is as follows:
-
-![](/comparison/python-net/images/compared-bookmarks.png)
+Use case: check that the anchors other documents link to, such as contract clauses, are still there.
 
 ## Notes
 
-- **Word-only.** Bookmark comparison applies only to Microsoft Word documents (`.doc`, `.docx`, `.dot`, `.dotx`). For other formats the option is silently ignored.
-- **Interaction with `word_track_changes`.** Bookmark comparison runs alongside revision processing — if a bookmarked range contains tracked changes, both are surfaced in the result.
-- **Bookmark *content* vs. bookmark *definitions*.** `compare_bookmarks = True` detects content changes inside bookmarked ranges. Pure bookmark-name renames without content change are not surfaced as content diffs.
+- **Word documents.** The option belongs to `WordCompareOptions`, for Word documents. `CompareOptions` still has it, but .NET marks it obsolete there.
+- **A highlighted result.** `WordCompareOptions` writes the changes as Word revisions unless `display_mode` is `HIGHLIGHT`, and in a result of revisions the comparison reports no bookmark changes. The example highlights them.
+- **Added and removed, not renamed.** A bookmark renamed in place is not reported. Changes to the text inside a bookmark are reported with or without the option, like any other text.
 
 ## Related topics
 

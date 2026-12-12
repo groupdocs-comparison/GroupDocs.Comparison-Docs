@@ -35,6 +35,8 @@ structuredData:
 
 [GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can produce a result document that contains only the summary page — useful when you want to share change counts without exposing the underlying document content.
 
+The example compares the House Blend shelf card as sent to the printer with the printer's proof, in which the price changed: the result holds the counts of deleted and inserted components, one each.
+
 ## Example: Get only the summary page
 
 {{< tabs "summary-only">}}
@@ -74,19 +76,15 @@ Binary file (DOCX, 8 KB)
 
 Use case: share a concise overview of differences without exposing full document content.
 
-The result is as follows:
-
-![](/comparison/python-net/images/get-only-summary-page.png)
-
 ## When to use which summary option
 
 | Option | Result content | Use it when |
 |---|---|---|
-| `generate_summary_page = True` | Result document body + appended summary page | You want both the diff *and* a high-level overview |
+| `generate_summary_page = True` (the default) | Result document body + appended summary page | You want both the diff *and* a high-level overview |
 | `show_only_summary_page = True` | Only the summary page, no body | You want a concise overview without exposing full document content |
-| `extended_summary_page = True` | Adds per-section statistics to whichever summary mode is active | Reporting to non-technical stakeholders who need the breakdown |
+| `extended_summary_page = True` | Adds the extended statistics (date, duration, word and character counts, file paths, version) to the summary page | You record how and when the result was produced |
 
-The three flags can be combined — e.g., `show_only_summary_page = True` plus `extended_summary_page = True` produces a summary-only document with the richest statistics.
+`show_only_summary_page = True` plus `extended_summary_page = True` gives a summary-only document with the extended statistics.
 
 ## Related topics
 

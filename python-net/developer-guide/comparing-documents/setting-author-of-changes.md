@@ -28,12 +28,14 @@ structuredData:
       - name: Add target
         text: Add the target via add().
       - name: Configure options
-        text: Set word_track_changes, show_revisions, and revision_author_name on CompareOptions.
+        text: Set display_mode and revision_author_name on WordCompareOptions.
       - name: Compare documents
         text: Call compare() with the options and a result path.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) lets you set a custom revision-author name on the changes recorded in the result document. Useful for audit trails and to attribute changes to a specific reviewer or automated system.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) writes the changes to a Word document as Word revisions with `WordCompareOptions` (`display_mode = REVISIONS`, its default), and their author is "GroupDocs" unless `revision_author_name` names someone else. The name applies only to those revisions: in a highlighted result (`display_mode = HIGHLIGHT`, or `CompareOptions`) there are none to name.
+
+The example records Northwind's changes to the supply agreement under the name of Lena Park, who reviews them at Harbor Lane.
 
 ## Example: Set the revision author name
 
@@ -41,15 +43,14 @@ structuredData:
 {{< tab "set_author_of_changes.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
+from groupdocs.comparison.options import WordCompareOptions
 
 def set_author_of_changes():
     with Comparer("./source.docx") as comparer:
         comparer.add("./target.docx")
-        options = CompareOptions()
-        options.show_revisions = True
-        options.word_track_changes = True
-        options.revision_author_name = "New author"
+        options = WordCompareOptions()
+        options.display_mode = WordCompareOptions.ComparisonDisplayMode.REVISIONS
+        options.revision_author_name = "Lena Park"
         comparer.compare("./result.docx", options)
 
 if __name__ == "__main__":
@@ -68,24 +69,17 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 24 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/setting-author-of-changes/set_author_of_changes/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-The result is as follows:
-
-![Change author](/comparison/python-net/images/set-new-author-of-changes-example.png)
-
 ## Dependencies
 
-`revision_author_name` only takes effect when revisions are actually being written into the result document. Both of the following must be true:
+`revision_author_name` takes effect only when the changes are written as Word revisions: `display_mode = REVISIONS`. `show_revisions` does not affect it: the result's 13 revisions are Lena Park's with `show_revisions` `True` or `False`. With `display_mode = HIGHLIGHT` the result highlights the changes and holds no revisions of the comparison, so the name appears nowhere.
 
-- `word_track_changes = True` — the comparison engine emits the diffs as Word Track Changes revisions.
-- `show_revisions = True` — the revisions are displayed inline rather than hidden.
-
-If either is `False`, `revision_author_name` is recorded in the underlying revision metadata but won't surface in the rendered output.
+`CompareOptions` still has `revision_author_name` and `word_track_changes` (`True` for revisions), but .NET marks them obsolete there.
 
 ## When to use
 

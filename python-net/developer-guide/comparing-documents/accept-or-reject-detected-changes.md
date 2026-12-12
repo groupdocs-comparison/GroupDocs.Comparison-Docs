@@ -35,13 +35,15 @@ structuredData:
         text: Call apply_changes() with ApplyChangeOptions to produce the final file.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) lets you programmatically accept or reject individual changes before producing the final result. This enables reviewer-style workflows: get the change list, decide per change, then apply the accepted ones.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) lets you programmatically accept or reject individual changes before producing the final result. This enables reviewer-style workflows: get the change list, decide per change, then apply the decisions.
+
+The examples compare the supply agreement as Harbor Lane sent it with the copy Northwind returned. Harbor Lane takes Northwind's edits except one: payment stays within 30 days, so the change from 30 to 45 is rejected.
 
 ## Steps to accept or reject changes
 
-1. Compare two documents using `Comparer.compare()`.
+1. Compare two documents using `Comparer.compare()`. Turn off `generate_summary_page`, or the summary page stays at the end of the result.
 2. Enumerate the changes via `comparer.get_changes()`.
-3. For each `ChangeInfo`, set `comparison_action` to `ComparisonAction.ACCEPT` or `ComparisonAction.REJECT`.
+3. For each `ChangeInfo`, set `comparison_action` to `ComparisonAction.ACCEPT` or `ComparisonAction.REJECT`. A change left at `ComparisonAction.NONE`, the default, stays in the result as the comparison marks it: deleted and inserted text both, highlighted.
 4. Call `comparer.apply_changes()` with `ApplyChangeOptions(changes=...)` to produce the merged result.
 
 ## Example 1: Accept or reject changes (file paths)
@@ -50,18 +52,21 @@ structuredData:
 {{< tab "accept_or_reject_changes.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import ApplyChangeOptions
+from groupdocs.comparison.options import ApplyChangeOptions, CompareOptions
 from groupdocs.comparison.result import ComparisonAction
 
 def accept_or_reject_changes():
     with Comparer("./source.docx") as comparer:
         comparer.add("./target.docx")
-        comparer.compare()
+        options = CompareOptions()
+        options.generate_summary_page = False
+        comparer.compare(compare_options=options)
         changes = comparer.get_changes()
 
-        # Reject the first change; accept everything else
-        if changes:
-            changes[0].comparison_action = ComparisonAction.REJECT
+        # Keep payment within 30 days: reject that change, accept the rest
+        for change in changes:
+            reject = change.text in ("30", "45")
+            change.comparison_action = ComparisonAction.REJECT if reject else ComparisonAction.ACCEPT
 
         comparer.apply_changes("./result.docx", ApplyChangeOptions(changes=changes))
 
@@ -81,17 +86,11 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/accept-or-reject-detected-changes/accept_or_reject_changes/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-|                            Accepted changes                             |                             Rejected changes                            |
-| :-----------------------------------------------------------------: | :----------------------------------------------------------------: |
-| ![](/comparison/python-net/images/accepted-changes.png) | ![](/comparison/python-net/images/rejected-changes.png) |
 
 ## Example 2: Accept or reject changes (streams)
 
@@ -101,7 +100,7 @@ Same operation, but everything runs through streams — useful in services that 
 {{< tab "accept_or_reject_changes_stream.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import ApplyChangeOptions
+from groupdocs.comparison.options import ApplyChangeOptions, CompareOptions
 from groupdocs.comparison.result import ComparisonAction
 
 def accept_or_reject_changes_stream():
@@ -109,10 +108,13 @@ def accept_or_reject_changes_stream():
          open("./target.docx", "rb") as target_stream:
         with Comparer(source_stream) as comparer:
             comparer.add(target_stream)
-            comparer.compare()
+            options = CompareOptions()
+            options.generate_summary_page = False
+            comparer.compare(compare_options=options)
             changes = comparer.get_changes()
-            if changes:
-                changes[0].comparison_action = ComparisonAction.REJECT
+            for change in changes:
+                reject = change.text in ("30", "45")
+                change.comparison_action = ComparisonAction.REJECT if reject else ComparisonAction.ACCEPT
             with open("./result.docx", "wb") as out_stream:
                 comparer.apply_changes(out_stream, ApplyChangeOptions(changes=changes))
 
@@ -132,7 +134,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 10 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/accept-or-reject-detected-changes/accept_or_reject_changes_stream/result.docx)
 {{< /tab >}}

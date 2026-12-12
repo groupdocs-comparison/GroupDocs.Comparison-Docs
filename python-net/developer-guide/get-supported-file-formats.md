@@ -61,7 +61,6 @@ Script file in DOS, OS/2 and Microsoft Windows (.bat)
 Configuration file for package control on the server-side (.bowerrc)
 C-Based Programming Language format (.c)
 CAD file format (.cad)
-CSharp cross-platform build automation system format (
 [TRUNCATED]
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/get-supported-file-formats/get_supported_file_formats/get-supported-file-formats.txt)

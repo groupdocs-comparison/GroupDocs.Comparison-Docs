@@ -31,13 +31,14 @@ structuredData:
   showVideo: true
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) compares JSON files and detects differences in nested objects, arrays, data types, and structures. This is useful for validating APIs, configurations, and large datasets where accuracy is critical.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) compares JSON files as text: it finds the values, objects and lines that changed. The examples compare North Pier's stock feed at 08:00 and at 14:00, in which two quantities moved, an item sold out and an item arrived.
 
 The API can:
 
 - Compare two or more **JSON documents**.
 - Highlight differences in nested objects, arrays, and values.
-- Produce a **visual** HTML report with highlighted differences, or a **textual** merged JSON file with inline diff markers.
+- Produce a **visual** HTML report with highlighted differences, or the target's JSON text with inline diff markers.
+- List the changes for your own code.
 - Accept or reject detected changes programmatically.
 
 ## Example 1: Compare JSON files
@@ -68,32 +69,28 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "compare-json-documents-outputs.zip" >}}  
 ```text
-result.html (635 bytes)
-result.json (170 bytes)
+result.html (1 KB)
+result.json (744 bytes)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_documents/compare-json-documents-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
-The resulting `result.json` contains the combined JSON structure with differences highlighted inline.
+A `.json` path writes two files. `result.json` is the target's text with each deleted value in square brackets and each inserted value in parentheses (`"quantity": [240](197)`), and `result.html` is the same text with deletions in red and insertions in blue. Both end with the summary page, which `generate_summary_page` adds by default; in `result.json` it is plain text. With the markers and the summary, `result.json` is not valid JSON: read the changes from `get_changes()` instead (Example 3).
 
 ## Example 2: Visual comparison (HTML report with summary)
 
-Generate a single HTML report that highlights changes visually — deletions in red, insertions or modifications in blue. Add a summary page that lists every change.
+An `.html` path writes the report alone: deletions in red, insertions in blue, and the summary page with the number of deleted and inserted components.
 
 {{< tabs "compare-json-html">}}
 {{< tab "compare_json_to_html.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
 
 def compare_json_to_html():
-    options = CompareOptions()
-    options.generate_summary_page = True
-
     with Comparer("./source.json") as comparer:
         comparer.add("./target.json")
-        comparer.compare("./result.html", options)
+        comparer.compare("./result.html")
 
 if __name__ == "__main__":
     compare_json_to_html()
@@ -109,29 +106,36 @@ if __name__ == "__main__":
 `target.json` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-json-documents/target.json) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "result.html" >}}  
+```text
+HTML file (1 KB)
+```
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_to_html/result.html)
+{{< /tab >}}
 {{< /tabs >}}
 
-## Example 3: Textual comparison with style detection
+## Example 3: List the changes
 
-Produce a merged JSON file with inline diff markers; detect style and deletion changes.
+`get_changes()` returns each change with its type and text, which your code can process. With `generate_summary_page = False`, `result.json` holds no summary either.
 
-{{< tabs "compare-json-textual">}}
-{{< tab "compare_json_textual.py" >}}
+{{< tabs "compare-json-changes">}}
+{{< tab "list_json_changes.py" >}}
 ```python
 from groupdocs.comparison import Comparer
 from groupdocs.comparison.options import CompareOptions
 
-def compare_json_textual():
+def list_json_changes():
     options = CompareOptions()
-    options.detect_style_changes = True
-    options.show_deleted_content = True
+    options.generate_summary_page = False
 
     with Comparer("./source.json") as comparer:
         comparer.add("./target.json")
         comparer.compare("./result.json", options)
+        for change in comparer.get_changes():
+            print(f"{change.type.name:<8} {change.text.strip()}")
 
 if __name__ == "__main__":
-    compare_json_textual()
+    list_json_changes()
 ```
 {{< /tab >}}
 {{< tab "source.json" >}}
@@ -139,12 +143,17 @@ if __name__ == "__main__":
 `source.json` is the source file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-json-documents/source.json) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "compare-json-textual-outputs.zip" >}}  
+{{< tab "target.json" >}}
+{{< tab-text >}}
+`target.json` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-json-documents/target.json) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "list-json-changes-outputs.zip" >}}  
 ```text
-result.html (635 bytes)
-result.json (170 bytes)
+result.html (1 KB)
+result.json (658 bytes)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_textual/compare-json-textual-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/list_json_changes/list-json-changes-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -152,11 +161,10 @@ result.json (170 bytes)
 
 | Result extension | Output | Best for |
 |---|---|---|
-| `.json` | Merged JSON with inline diff markers (`[deleted]`, `(inserted)`) | Programmatic diff post-processing |
-| `.html` | Single HTML report with deletions in red and insertions in blue | Human review, embedded into a PR-review UI |
-| `.md` / `.txt` | Plain-text diff representation | CI log output, ChatOps notifications |
+| `.json` | The target's text with inline diff markers (`[deleted]`, `(inserted)`), and an `.html` copy beside it | Reading the changes in context |
+| `.html` | An HTML page with deletions in red and insertions in blue | Human review, embedded into a review UI |
 
-`generate_summary_page = True` appends a high-level change-count summary to any output format. `detect_style_changes = True` ensures structural / type-level changes in JSON (e.g., a string becoming a number) are surfaced explicitly.
+`generate_summary_page` is `True` by default and adds the summary page to every result. For processing in code, use `get_changes()`.
 
 ## Related topics
 

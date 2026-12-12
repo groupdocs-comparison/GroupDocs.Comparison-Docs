@@ -73,7 +73,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.pdf" >}}  
 ```text
-Binary file (PDF, 279 KB)
+Binary file (PDF, 1.0 MB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-pdf-documents/compare_pdf_documents/result.pdf)
 {{< /tab >}}

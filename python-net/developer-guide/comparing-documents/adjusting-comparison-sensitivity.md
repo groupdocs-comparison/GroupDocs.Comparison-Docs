@@ -55,7 +55,7 @@ They share two common sub-sequences: the word `is` and three space characters. T
 
 ## Example 1: Adjust overall sensitivity
 
-Increase sensitivity to detect smaller changes; lower it for faster processing.
+The example compares the supply agreement as Harbor Lane sent it with Northwind's returned copy at three values and prints the first changes of each.
 
 {{< tabs "sensitivity-overall">}}
 {{< tab "adjust_comparison_sensitivity.py" >}}
@@ -64,11 +64,16 @@ from groupdocs.comparison import Comparer
 from groupdocs.comparison.options import CompareOptions
 
 def adjust_comparison_sensitivity():
-    with Comparer("./source.docx") as comparer:
-        comparer.add("./target.docx")
-        options = CompareOptions()
-        options.sensitivity_of_comparison = 100
-        comparer.compare("./result.docx", options)
+    for sensitivity in (0, 75, 100):
+        with Comparer("./source.docx") as comparer:
+            comparer.add("./target.docx")
+            options = CompareOptions()
+            options.sensitivity_of_comparison = sensitivity
+            comparer.compare(f"./result-{sensitivity}.docx", options)
+            changes = comparer.get_changes()
+            print(f"Sensitivity {sensitivity}: {len(changes)} changes")
+            for change in changes[:4]:
+                print(f"  {change.type.name:<8} {change.text[:50]!r}")
 
 if __name__ == "__main__":
     adjust_comparison_sensitivity()
@@ -84,19 +89,21 @@ if __name__ == "__main__":
 `target.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/target.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "result.docx" >}}  
+{{< tab "adjust-comparison-sensitivity-outputs.zip" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+result-0.docx (12 KB)
+result-100.docx (11 KB)
+result-75.docx (11 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result.docx)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/adjust-comparison-sensitivity-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: maximise accuracy for legal or scientific documents where subtle edits matter.
+At 0, each changed paragraph and the price table are reported as replaced whole. At 75, the default, the changes are the words that changed. At 100, every common character counts, so the callout's new text "Returned by Northwind, 11 December" comes back in fragments such as "Returne" and "raft", as in the worked example above.
 
 ## Example 2: Adjust sensitivity for tables
 
-Tables can have their own sensitivity value, independent of the overall setting:
+Tables can have their own sensitivity value, independent of the overall setting. With `sensitivity_of_comparison_for_tables = 0`, the price table is reported as replaced whole, while the text keeps its word-level changes:
 
 {{< tabs "sensitivity-tables">}}
 {{< tab "adjust_comparison_sensitivity_tables.py" >}}
@@ -108,9 +115,10 @@ def adjust_comparison_sensitivity_tables():
     with Comparer("./source.docx") as comparer:
         comparer.add("./target.docx")
         options = CompareOptions()
-        options.sensitivity_of_comparison = 100
-        options.sensitivity_of_comparison_for_tables = 75
+        options.sensitivity_of_comparison_for_tables = 0
         comparer.compare("./result.docx", options)
+        for change in comparer.get_changes():
+            print(f"{change.type.name:<8} {change.component_type:<12} {change.text[:50]!r}")
 
 if __name__ == "__main__":
     adjust_comparison_sensitivity_tables()
@@ -128,10 +136,10 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity_tables/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: tune detection granularity in tables while keeping overall sensitivity high.
+Use it when a table's rows are reviewed as one unit, such as a price schedule.

@@ -18,10 +18,10 @@ structuredData:
 
 [GroupDocs.Comparison](https://products.groupdocs.com/comparison/python-net) offers a wide surface for controlling how comparisons run and how the result is rendered. The [`CompareOptions`](https://reference.groupdocs.com/comparison/python-net/groupdocs.comparison.options/compareoptions) class lets you tune behaviour across the following dimensions:
 
-- **What gets compared** — `compare_bookmarks`, `compare_variable_property`, `compare_document_property`, `header_footers_comparison`, `compare_images_pdf`.
+- **What gets compared** — `header_footers_comparison`, and for Word and PDF documents `compare_bookmarks`, `compare_variable_property`, `compare_document_property` (`WordCompareOptions`) and `compare_images_pdf` (`PdfCompareOptions`).
 - **How sensitively** — `sensitivity_of_comparison`, `sensitivity_of_comparison_for_tables`, `detalisation_level`.
-- **Which changes to surface** — `show_inserted_content`, `show_deleted_content`, `show_only_changed`, `show_revisions`, `detect_style_changes`.
-- **Visual styling** — `inserted_item_style`, `deleted_item_style`, `changed_item_style`, `mark_nested_content`, `mark_changed_content`, `mark_line_breaks`, `leave_gaps`.
+- **Which changes to surface** — `show_inserted_content`, `show_deleted_content`, `show_only_changed`, `detect_style_changes`, and `show_revisions` (`WordCompareOptions`).
+- **Visual styling** — `inserted_item_style`, `deleted_item_style`, `changed_item_style`, `mark_nested_content`, `mark_changed_content`, and `mark_line_breaks` and `leave_gaps` (`WordCompareOptions`).
 - **Coordinate output** — `calculate_coordinates`, `calculate_coordinates_mode`.
 - **Result document properties** — `paper_size`, `password_save_option`, `original_size`.
 - **Summary reporting** — `generate_summary_page`, `extended_summary_page`, `show_only_summary_page`.

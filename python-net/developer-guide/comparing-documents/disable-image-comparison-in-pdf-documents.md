@@ -33,7 +33,9 @@ structuredData:
         text: Call compare() with the options to produce the result PDF.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can skip image comparison when diffing PDFs — useful when only text changes matter and embedded graphics would otherwise add noise to the result.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can skip image comparison when diffing PDFs — useful when only text changes matter.
+
+The example compares the winter catalogue Harbor Lane sent to trade customers in December with its January reprint, in which two prices changed and the coffee's photo was replaced: the default comparison lists 11 changes, two of them the photo (deleted and inserted, of the component type `Image`); with `PdfCompareOptions.compare_images_pdf = False` it lists the 9 text changes, and the result shows the photo from the document `images_inheritance_mode` names.
 
 ## Example: Disable image comparison for PDFs
 
@@ -41,12 +43,12 @@ structuredData:
 {{< tab "disable_image_comparison_in_pdf.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions, ImagesInheritance
+from groupdocs.comparison.options import ImagesInheritance, PdfCompareOptions
 
 def disable_image_comparison_in_pdf():
     with Comparer("./source.pdf") as comparer:
         comparer.add("./target.pdf")
-        options = CompareOptions()
+        options = PdfCompareOptions()
         options.compare_images_pdf = False
         options.images_inheritance_mode = ImagesInheritance.TARGET
         comparer.compare("./result.pdf", options)
@@ -67,25 +69,21 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.pdf" >}}  
 ```text
-Binary file (PDF, 279 KB)
+Binary file (PDF, 975 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/disable-image-comparison-in-pdf-documents/disable_image_comparison_in_pdf/result.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: speed up PDF comparisons and avoid noise from embedded graphics.
-
-The result is as follows:
-
-![](/comparison/python-net/images/disable-image-comparison-in-pdf-documents.png)
+Use case: review a PDF's text changes when its pictures change too.
 
 ## When to disable image comparison
 
 Disable image comparison when:
 
 - **You only care about text edits.** Legal redlines, contract markup, and editorial review workflows usually treat embedded figures as visual context, not diff content.
-- **The PDFs differ only in cosmetic backgrounds.** Scanned letterheads, watermarks, and stamps inflate the change count without surfacing meaningful differences.
-- **You need a faster comparison.** Image diffing is the most expensive part of PDF comparison; skipping it can shave seconds off each comparison and is essential at high throughput.
+- **The pictures change for reasons of their own.** A new photo or a re-exported logo is a change of the component type `Image`, deleted and inserted, in every comparison.
+- **You compare many image-heavy PDFs.** The comparison is faster without image comparison, by an amount that grows with the images: about 0.2 s of 1.2 s on the example's two pages.
 
 Keep image comparison enabled when:
 
@@ -94,13 +92,14 @@ Keep image comparison enabled when:
 
 ## `ImagesInheritance` values
 
-When image comparison is disabled, `images_inheritance_mode` controls which document's images appear in the result PDF:
+Both options belong to `PdfCompareOptions`; `CompareOptions` still has them, but .NET marks them obsolete there.
+
+When image comparison is disabled, `images_inheritance_mode` controls which document's images appear in the result PDF. With image comparison on, it does nothing: the result holds both versions of a changed picture.
 
 | Value | Behaviour |
 |---|---|
-| `ImagesInheritance.SOURCE` | The result PDF inherits images from the source document. |
-| `ImagesInheritance.TARGET` | The result PDF inherits images from the target document. Useful when the target is the "newer" version and you want its visual layer. |
-| `ImagesInheritance.AVERAGE` | A blended image is generated; appropriate only when the images differ only slightly. |
+| `ImagesInheritance.SOURCE` (the default) | The result PDF inherits images from the source document. |
+| `ImagesInheritance.TARGET` | The result PDF inherits images from the target document. Useful when the target is the newer version, as in the example. |
 
 ## Related topics
 

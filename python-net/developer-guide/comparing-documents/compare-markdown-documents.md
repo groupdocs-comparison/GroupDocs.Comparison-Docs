@@ -65,6 +65,13 @@ if __name__ == "__main__":
 `target.md` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-markdown-documents/target.md) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "compare-markdown-documents-outputs.zip" >}}  
+```text
+result.html (1 KB)
+result.md (772 bytes)
+```
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/compare-markdown-documents-outputs.zip)
+{{< /tab >}}
 {{< /tabs >}}
 
 ## Markdown-specific notes

@@ -33,7 +33,7 @@ structuredData:
         text: Call compare() with the options and a result path.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can append a summary page with extended statistics to the comparison result, going beyond the basic insert/delete/modify counts.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can add **Extended statistics** to the summary page of the result: when the comparison ran and how long it took, the number of words and characters, the paths of the compared files and the product version.
 
 ## Example: Enable extended summary information
 
@@ -66,34 +66,32 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 26 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-extended-information-on-the-summary-page/get_extended_summary_information/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: provide management with detailed metrics beyond the standard summary counts.
-
-The result is as follows:
-
-![](/comparison/python-net/images/how-to-get-extended-information-image.png)
+Use case: record how and when a comparison result was produced.
 
 ## What you get with extended summary
 
-The extended summary expands the default change-count summary with:
+Below the counts of deleted and inserted components, the summary page lists:
 
-- Per-section change counts (header, body, footer, footnotes).
-- Style-change counts broken out from content-change counts.
-- Document-property diffs (when combined with `compare_document_property = True`).
-- Page-by-page change distribution.
+- Comparison date and comparison time (how long the comparison took).
+- Count of words and count of symbols.
+- Source file path and target file path: the full paths of the files compared, also when they were opened as file objects.
+- Comparison version.
+
+The paths are written into the result, so a result shared outside your organisation shows where its files were. In 26.10.0 the comparison date reads `1/1/0001 12:00:00 AM`.
 
 ## When to use which summary option
 
 | Option | Result content | Use it when |
 |---|---|---|
-| `generate_summary_page = True` | Result document body + appended summary page | You want both the diff *and* a high-level overview |
+| `generate_summary_page = True` (the default) | Result document body + appended summary page | You want both the diff *and* a high-level overview |
 | `show_only_summary_page = True` | Only the summary page, no body | You want to share a concise overview without exposing full document content |
-| `extended_summary_page = True` | Adds per-section statistics to whichever summary mode is active | You're reporting to non-technical stakeholders who need the breakdown |
+| `extended_summary_page = True` | Adds the extended statistics to the summary page | You record how and when the result was produced |
 
 ## Related topics
 

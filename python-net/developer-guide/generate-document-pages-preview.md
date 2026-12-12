@@ -70,11 +70,13 @@ if __name__ == "__main__":
 `source.docx` is the document used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/generate-document-pages-preview/source.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "page-1.png" >}}  
+{{< tab "generate-document-pages-preview-outputs.zip" >}}  
 ```text
-Binary file (PNG, 163 KB)
+page-1.png (67 KB)
+page-2.png (71 KB)
+page-3.png (23 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/generate-document-pages-preview/generate_document_pages_preview/page-1.png)
+[Download full output](/comparison/python-net/_output_files/developer-guide/generate-document-pages-preview/generate_document_pages_preview/generate-document-pages-preview-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 

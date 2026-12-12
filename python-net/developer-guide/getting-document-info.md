@@ -66,8 +66,8 @@ if __name__ == "__main__":
 {{< tab "get-document-info.txt" >}}  
 ```text
 File type: Microsoft Word Document
-Number of pages: 1
-Document size: 26611 bytes
+Number of pages: 3
+Document size: 10217 bytes
 
 Document info extracted successfully.
 ```
@@ -102,8 +102,8 @@ if __name__ == "__main__":
 {{< tab "get-document-info-from-stream.txt" >}}  
 ```text
 File type: Microsoft Word Document
-Number of pages: 1
-Document size: 26611 bytes
+Number of pages: 3
+Document size: 10217 bytes
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/getting-document-info/get_document_info_from_stream/get-document-info-from-stream.txt)
 {{< /tab >}}

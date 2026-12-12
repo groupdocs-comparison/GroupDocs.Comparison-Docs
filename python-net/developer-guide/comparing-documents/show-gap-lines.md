@@ -33,7 +33,9 @@ structuredData:
         text: Call compare() with the options and a result path.
 ---
 
-[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can produce redacted-style results in which inserted and deleted content is hidden and replaced with empty gap lines. The layout alignment is preserved so readers can see where changes occurred without seeing the changed text.
+[GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can leave inserted and deleted content out of the result, so that it holds only the text both documents share. With `leave_gaps = True`, a paragraph left out leaves an empty line where it was; words left out of a paragraph leave nothing. `leave_gaps` works only with `show_inserted_content` or `show_deleted_content` turned off: on its own it changes nothing. It is an option of `WordCompareOptions`, for Word documents, and works in a highlighted result (`display_mode = HIGHLIGHT`): in a result of Word revisions, the default of `WordCompareOptions`, the left-out content is there as revisions. `CompareOptions` still has `leave_gaps`, but .NET marks it obsolete there.
+
+In the example, the supply agreement Northwind returned is compared with the one Harbor Lane sent. The result has neither version of a changed number, neither the added delivery window nor the removed late-cancellation charge, and empty lines where the callout's paragraphs were. `get_changes()` lists no changes when both kinds of content are left out.
 
 ## Example: Replace changes with gap lines
 
@@ -41,12 +43,13 @@ structuredData:
 {{< tab "show_gap_lines.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
+from groupdocs.comparison.options import WordCompareOptions
 
 def show_gap_lines():
     with Comparer("./source.docx") as comparer:
         comparer.add("./target.docx")
-        options = CompareOptions()
+        options = WordCompareOptions()
+        options.display_mode = WordCompareOptions.ComparisonDisplayMode.HIGHLIGHT
         options.show_inserted_content = False
         options.show_deleted_content = False
         options.leave_gaps = True
@@ -68,30 +71,17 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/show-gap-lines/show_gap_lines/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: provide redacted-style diffs that keep layout alignment without showing actual changed text.
-
-The result is as follows:
-
-|                        Default result                         |                Result without LeaveGaps                       |
-| :-----------------------------------------------------------: | :------------------------------------------------------------: |
-| ![](/comparison/python-net/images/show-gap-lines-default-result.png) | ![](/comparison/python-net/images/show-gap-lines-without-leavegaps.png) |
-
-|                        Default result                         |                Result with LeaveGaps                          |
-| :-----------------------------------------------------------: | :-----------------------------------------------------------: |
-| ![](/comparison/python-net/images/show-gap-lines-default-result.png) | ![](/comparison/python-net/images/show-gap-lines-with-leavegaps.png) |
+Use case: share the part of a document both versions agree on.
 
 ## When to use gap lines
 
-Gap-line output is useful in two scenarios:
-
-- **Redacted-style diffs for regulatory review.** Reviewers can see *where* changes occurred and *how many* without seeing the actual content — useful when the comparison artifact will be circulated more widely than the underlying documents.
-- **Visual change density reporting.** A gap-line result document gives a quick visual sense of how much was changed and where, without the cognitive load of reading every diff.
+Use gap lines when the result should show where whole paragraphs were added or removed, without their text. It does not hide that something changed inside a paragraph: the paragraph is simply shorter.
 
 For full-content review use the default settings (`show_inserted_content = True`, `show_deleted_content = True`, `leave_gaps = False`).
 

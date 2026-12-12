@@ -85,7 +85,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/set-shape-color-independently-of-font-color/set_shape_color_independently/result.docx)
 {{< /tab >}}
@@ -93,17 +93,13 @@ Binary file (DOCX, 25 KB)
 
 Use case: emphasize shape modifications (e.g., diagrams) without altering text colour coding.
 
-The result is as follows:
-
-![](/comparison/python-net/images/set-shape-color-independently-of-font-color.png)
-
 ## When the distinction matters
 
-`StyleSettings.font_color` controls the colour of *text runs* in the result. `StyleSettings.shape_color` controls the colour of *shape outlines and fills* — text frames, callouts, lines, autoshapes, diagram elements.
+`StyleSettings.font_color` controls the colour of *text runs* in the result. `StyleSettings.shape_color` controls the outline colour of a shape that was inserted or deleted. In the example, the stamp Northwind added to the agreement is drawn with a purple outline, while the callout, whose text changed, keeps its outline and shows the changed text in the font colours.
 
 In documents that mix prose and diagrams (technical specs, contracts with embedded org charts, marketing decks with infographics), using a single colour for both makes shape changes hard to spot against the text-change highlights. Setting `shape_color` distinct from `font_color` gives you a visually obvious "this shape was modified" signal.
 
-When the source/target only differ in text, set `font_color` only and skip `shape_color` — leaving it at the default keeps shapes visually neutral.
+When the source and target only differ in text, set `font_color` only.
 
 ## Related topics
 

@@ -47,7 +47,7 @@ def get_list_of_changes():
         comparer.add("./target.docx")
         comparer.compare()
         for change in comparer.get_changes():
-            print(f"Type: {change.type}, Page: {change.page_info.page_number}, Id: {change.id}, Text: {change.text}")
+            print(f"Type: {change.type.name}, Page: {change.page_info.page_number}, Id: {change.id}, Text: {change.text}")
 
 if __name__ == "__main__":
     get_list_of_changes()
@@ -65,15 +65,14 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "get-list-of-changes.txt" >}}  
 ```text
-Type: 2, Page: 1, Id: 0, Text: Cool
-Type: 2, Page: 1, Id: 1, Text:  
-Type: 3, Page: 1, Id: 2, Text: test 
-Type: 2, Page: 1, Id: 3, Text:  signatures
-Type: 2, Page: 1, Id: 4, Text: Our 
-Type: 2, Page: 1, Id: 5, Text: char[
-Type: 2, Page: 1, Id: 6, Text: 255]
-Type: 2, Page: 1, Id: 7, Text:  
-Type: 3, Page: 1, Id: 8, Text:
+Type: INSERTED, Page: 1, Id: 0, Text: Returned by Northwind, 11 December
+Type: DELETED, Page: 1, Id: 1, Text: Draft for Northwind review
+Type: DELETED, Page: 2, Id: 2, Text: 40
+Type: INSERTED, Page: 2, Id: 3, Text: 85
+Type: INSERTED, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: DELETED, Page: 2, Id: 5, Text: 30
+Type: INSERTED, Page: 2, Id: 6, Text: 45
+[TRUNCATED]
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-list-of-changes/get_list_of_changes/get-list-of-changes.txt)
 {{< /tab >}}
@@ -95,7 +94,7 @@ def get_list_of_changes_stream():
             comparer.add(target_stream)
             comparer.compare()
             for change in comparer.get_changes():
-                print(f"Type: {change.type}, Page: {change.page_info.page_number}, Id: {change.id}, Text: {change.text}")
+                print(f"Type: {change.type.name}, Page: {change.page_info.page_number}, Id: {change.id}, Text: {change.text}")
 
 if __name__ == "__main__":
     get_list_of_changes_stream()
@@ -108,15 +107,14 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "get-list-of-changes-stream.txt" >}}  
 ```text
-Type: 2, Page: 1, Id: 0, Text: Cool
-Type: 2, Page: 1, Id: 1, Text:  
-Type: 3, Page: 1, Id: 2, Text: test 
-Type: 2, Page: 1, Id: 3, Text:  signatures
-Type: 2, Page: 1, Id: 4, Text: Our 
-Type: 2, Page: 1, Id: 5, Text: char[
-Type: 2, Page: 1, Id: 6, Text: 255]
-Type: 2, Page: 1, Id: 7, Text:  
-Type: 3, Page: 1, Id: 8, Text:
+Type: INSERTED, Page: 1, Id: 0, Text: Returned by Northwind, 11 December
+Type: DELETED, Page: 1, Id: 1, Text: Draft for Northwind review
+Type: DELETED, Page: 2, Id: 2, Text: 40
+Type: INSERTED, Page: 2, Id: 3, Text: 85
+Type: INSERTED, Page: 2, Id: 4, Text:  Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.
+Type: DELETED, Page: 2, Id: 5, Text: 30
+Type: INSERTED, Page: 2, Id: 6, Text: 45
+[TRUNCATED]
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/get-list-of-changes/get_list_of_changes_stream/get-list-of-changes-stream.txt)
 {{< /tab >}}

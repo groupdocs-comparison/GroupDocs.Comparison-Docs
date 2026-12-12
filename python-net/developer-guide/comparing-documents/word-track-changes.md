@@ -4,8 +4,8 @@ url: comparison/python-net/developer-guide/comparing-documents/word-track-change
 title: Word Track Changes
 linkTitle: Word track changes
 weight: 30
-description: "Choose whether to include or ignore Microsoft Word Track Changes (revisions) during comparison via word_track_changes on CompareOptions in GroupDocs.Comparison for Python via .NET."
-keywords: Word track changes, word_track_changes, revisions, GroupDocs.Comparison Python
+description: "Write the changes to Word documents as Microsoft Word Track Changes (revisions) or highlight them, with display_mode on WordCompareOptions in GroupDocs.Comparison for Python via .NET."
+keywords: Word track changes, display_mode, WordCompareOptions, word_track_changes, revisions, GroupDocs.Comparison Python
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
 toc: true
@@ -28,32 +28,39 @@ structuredData:
       - name: Add target
         text: Add the target DOCX file via add().
       - name: Configure options
-        text: Set word_track_changes on CompareOptions to include or ignore revisions.
+        text: Set display_mode on WordCompareOptions to REVISIONS or HIGHLIGHT.
       - name: Compare and save
         text: Call compare() to produce the result file.
 ---
 
-By default, GroupDocs.Comparison includes Microsoft Word Track Changes (revisions) during comparison. Use `CompareOptions.word_track_changes` to toggle that behaviour.
+`WordCompareOptions.display_mode` decides how the result document shows the changes in Word documents:
 
-## Example 1: Include Word revisions during comparison
+- `REVISIONS`, the default: the changes are written as Word revisions (track changes), which Word's **Review** tab accepts or rejects one by one. Their author is "GroupDocs", or the name set in `revision_author_name`. The documents are compared as they were before their own revisions, and those revisions are not carried into the result.
+- `HIGHLIGHT`: the changes are highlighted in colour, as `CompareOptions` shows them. Revisions the documents already carry stay in the result as revisions, and text they deleted is compared as text.
 
-Detect and include tracked revisions (changes, comments, insertions, deletions) from the source document so that any previously tracked changes are preserved in the comparison output.
+`CompareOptions.word_track_changes` makes the same choice (`True` for revisions, `False`, its default, for highlighting), but .NET marks it obsolete.
+
+Both examples compare Northwind's tracked copy of the supply agreement, which carries six revisions by Alex Chen and Priya Natarajan, with the same copy after the revisions were accepted.
+
+## Example 1: Write the changes as Word revisions
+
+The source is compared as it was before its revisions, so the result holds six revisions by "GroupDocs": Northwind's edits.
 
 {{< tabs "track-changes-include">}}
-{{< tab "include_word_track_changes.py" >}}
+{{< tab "track_changes_as_revisions.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
+from groupdocs.comparison.options import WordCompareOptions
 
-def include_word_track_changes():
+def track_changes_as_revisions():
     with Comparer("./source-with-revisions.docx") as comparer:
         comparer.add("./target.docx")
-        options = CompareOptions()
-        options.word_track_changes = True
+        options = WordCompareOptions()
+        options.display_mode = WordCompareOptions.ComparisonDisplayMode.REVISIONS
         comparer.compare("./result.docx", options)
 
 if __name__ == "__main__":
-    include_word_track_changes()
+    track_changes_as_revisions()
 ```
 {{< /tab >}}
 {{< tab "source-with-revisions.docx" >}}
@@ -68,31 +75,31 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 10 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/word-track-changes/include_word_track_changes/result.docx)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/word-track-changes/track_changes_as_revisions/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-## Example 2: Ignore Word revisions during comparison
+## Example 2: Highlight the changes
 
-Compare only the final text and ignore previously tracked revisions so historical edits do not affect the diff.
+The source's revisions stay in the result as Word revisions by Alex Chen and Priya Natarajan, cut to what the comparison found: five of them, and the added delivery window, which both documents hold, is no longer one. The text they deleted is compared as text, so `get_changes()` reports five deletions: `40`, `30 days` and the late-cancellation sentence, which the reviewers deleted, and `$7.` and `within `, the start of two of their insertions.
 
 {{< tabs "track-changes-ignore">}}
-{{< tab "ignore_word_track_changes.py" >}}
+{{< tab "highlight_changes.py" >}}
 ```python
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import CompareOptions
+from groupdocs.comparison.options import WordCompareOptions
 
-def ignore_word_track_changes():
+def highlight_changes():
     with Comparer("./source-with-revisions.docx") as comparer:
         comparer.add("./target.docx")
-        options = CompareOptions()
-        options.word_track_changes = False
+        options = WordCompareOptions()
+        options.display_mode = WordCompareOptions.ComparisonDisplayMode.HIGHLIGHT
         comparer.compare("./result.docx", options)
 
 if __name__ == "__main__":
-    ignore_word_track_changes()
+    highlight_changes()
 ```
 {{< /tab >}}
 {{< tab "source-with-revisions.docx" >}}
@@ -107,22 +114,10 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 30 KB)
+Binary file (DOCX, 11 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/word-track-changes/ignore_word_track_changes/result.docx)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/word-track-changes/highlight_changes/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
-Use case: produce a clean diff focused on current content for executive review.
-
-Note: the availability of particular options can depend on the document format and library version.
-
-The result is as follows:
-
-|                     word_track_changes = True                  |
-| :------------------------------------------------------------: |
-| ![](/comparison/python-net/images/word-track-changes-option-true.png) |
-
-|                     word_track_changes = False                 |
-| :-------------------------------------------------------------: |
-| ![](/comparison/python-net/images/word-track-changes-option-false.png) |
+The option applies to Word documents. To keep or drop the documents' own revisions in a highlighted result, see [Show revisions]({{< ref "comparison/python-net/developer-guide/comparing-documents/show-revisions" >}}).

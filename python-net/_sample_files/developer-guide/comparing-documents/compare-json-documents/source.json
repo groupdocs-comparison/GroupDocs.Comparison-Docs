@@ -1,1 +1,10 @@
-{"name": "GroupDocs", "version": "26.4.0", "platform": "python"}
+{
+    "site": "North Pier distribution centre",
+    "taken": "2026-12-14T08:00:00Z",
+    "items": [
+        { "sku": "HL-OIL-02", "name": "Extra virgin olive oil, 5 l tin", "quantity": 96, "bin": "C-11-1" },
+        { "sku": "NW-DEC-01", "name": "Decaf blend, Swiss water, 1 kg", "quantity": 36, "bin": "A-05-3" },
+        { "sku": "NW-ESP-01", "name": "Espresso blend, 1 kg", "quantity": 240, "bin": "A-03-2" },
+        { "sku": "NW-HSE-25", "name": "House Blend, retail bag 250 g", "quantity": 1180, "bin": "A-04-1" }
+    ]
+}

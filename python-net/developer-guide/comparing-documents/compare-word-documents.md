@@ -73,7 +73,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-word-documents/compare_word_documents/result.docx)
 {{< /tab >}}
@@ -81,15 +81,15 @@ Binary file (DOCX, 25 KB)
 
 ## Word-specific options
 
-The base flow above works for any Word format, but several options on `CompareOptions` are specifically useful when comparing Word documents:
+The base flow above works for any Word format. `WordCompareOptions`, a `CompareOptions` for Word documents, adds the options that apply to them; `CompareOptions` still has most of them, but .NET marks them obsolete there. `WordCompareOptions` writes the changes as Word revisions unless `display_mode` is `HIGHLIGHT`:
 
 | Option | Purpose | Topic |
 |---|---|---|
-| `word_track_changes` | Include or ignore previously-tracked revisions | [Word track changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/word-track-changes" >}}) |
-| `compare_bookmarks` | Detect changes inside bookmarked ranges | [Compare bookmarks in Word documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-bookmarks-in-word" >}}) |
-| `revision_author_name` | Attribute changes in the result to a specific author | [Setting author of changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/setting-author-of-changes" >}}) |
-| `show_revisions` | Show or hide inline revision markers in the result | [Show revisions]({{< ref "comparison/python-net/developer-guide/comparing-documents/show-revisions" >}}) |
-| `compare_variable_property` / `compare_document_property` | Compare document metadata | [Compare variables and document properties]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-of-variables-and-document-properties" >}}) |
+| `display_mode` | Write the changes as Word revisions (`REVISIONS`, the default) or highlight them (`HIGHLIGHT`) | [Word track changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/word-track-changes" >}}) |
+| `compare_bookmarks` | Report the bookmarks added or removed | [Compare bookmarks in Word documents]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-bookmarks-in-word" >}}) |
+| `revision_author_name` | Name the author of the result's revisions | [Setting author of changes]({{< ref "comparison/python-net/developer-guide/comparing-documents/setting-author-of-changes" >}}) |
+| `show_revisions` | Keep or leave out the revisions the documents already carry | [Show revisions]({{< ref "comparison/python-net/developer-guide/comparing-documents/show-revisions" >}}) |
+| `compare_variable_property` / `compare_document_property` | Compare document variables and properties | [Compare variables and document properties]({{< ref "comparison/python-net/developer-guide/comparing-documents/compare-of-variables-and-document-properties" >}}) |
 
 ## Related topics
 

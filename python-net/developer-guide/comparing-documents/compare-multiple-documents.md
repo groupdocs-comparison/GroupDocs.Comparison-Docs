@@ -87,15 +87,11 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-multiple-documents/compare_multiple_documents/result.docx)
 {{< /tab >}}
 {{< /tabs >}}
-
-The result is as follows:
-
-![](/comparison/python-net/images/compare-multiple-word.png)
 
 ## Example 2: Compare several documents from streams
 
@@ -134,7 +130,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-multiple-documents/compare_multiple_documents_stream/result.docx)
 {{< /tab >}}
@@ -179,7 +175,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-multiple-documents/compare_multiple_documents_settings/result.docx)
 {{< /tab >}}
@@ -237,7 +233,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 25 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-multiple-documents/compare_multiple_documents_protected/result.docx)
 {{< /tab >}}
