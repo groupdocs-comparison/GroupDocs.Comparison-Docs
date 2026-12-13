@@ -440,7 +440,7 @@ with Comparer("scan-v1.png") as comparer:
         print(change.type.name, change.text)
 ```
 
-Latin text is recognised with the model in the package, offline. Another `OcrOptions.language` downloads its model from Aspose's repository at first use (Cyrillic: 8.9 MB) into the current working directory unless `resources_path` names a folder; `disable_resource_downloads = True` makes a missing model an error instead. On Linux, image comparison needs `libgdiplus`.
+Latin text is recognised with the model in the package, offline. Another `OcrOptions.language` downloads its model from Aspose's repository at first use (Cyrillic: 8.9 MB) into the current working directory unless `resources_path` names a folder; `disable_resource_downloads = True` makes a missing model an error instead. The setting holds for the rest of the process: once a comparison has set it to `True`, a later one does not download a model even with `False`. On Linux, image comparison needs `libgdiplus`.
 
 ## Password-Protected Documents
 
@@ -520,7 +520,7 @@ groupdocs-comparison --version
 
 `--generate-summary-page` and `--show-revisions` are still accepted and change nothing: they name the defaults.
 
-**The output's name.** The result has the source's format; an image (PNG, JPEG, BMP) gives a PDF. A JSON or text result marks changes inline and ends with the summary page as plain text, so pass `--no-summary-page` for valid JSON. `compare` refuses an output named as another format (exit 2) and writes nothing, and a comparison that fails leaves no file.
+**The output's name.** The result has the source's format; an image (PNG, JPEG, BMP) gives a PDF. A JSON or text result marks changes inline, `[deleted](inserted)`, and ends with the summary page as plain text. `--no-summary-page` leaves the page out, but a JSON result stays JSON only where every change is inside a string: a changed number reads `[240](197)`. `compare` refuses an output named as another format (exit 2) and writes nothing, and a comparison that fails leaves no file.
 
 **Exit codes.** `0` success; `2` user error (missing input, an output named as another format, `--sensitivity` outside 0-100); `1` engine error, printed on one line.
 
@@ -687,7 +687,9 @@ Set as `CompareOptions.ocr` to compare images (PNG, JPEG, BMP) by their recognis
 
 **`OS does not support the type of comparison.`** (Linux/macOS, OneNote) -- OneNote comparison runs on Windows only.
 
-**`InvalidPasswordException` / `PasswordProtectedFileException`** -- pass each document's password: `Comparer(path, load_options=LoadOptions(password="..."))`, and the same for `add()`.
+**`InvalidPasswordException` / `PasswordProtectedFileException`** -- pass each document's password: `Comparer(path, load_options=LoadOptions(password="..."))`, and the same for `add()`. A protected PowerPoint file without its password raises `FileFormatException: can't compare files of format Words and Slides together.` instead.
+
+**Local paths in the extended summary page** -- `extended_summary_page = True` writes each input's full path into the result (a file object's too), and a `CompareOptions` used again also lists the earlier comparisons' inputs. Before sharing such a result, compare from `BytesIO` with a new `CompareOptions` each time, or copy the inputs to a neutral folder first.
 
 **An image missing from an HTML result** -- external resources are not loaded by default: `LoadOptions(skip_external_resources=False)` for a trusted document, or `whitelisted_resources`.
 

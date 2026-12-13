@@ -3,7 +3,7 @@ id: compare-folders
 url: comparison/net/compare-folders
 title: Comparing Folders
 weight: 4
-description: "Compare two directory trees with GroupDocs.Comparison for .NET to detect added, deleted, or modified files and folders — outputs an HTML or PDF summary report."
+description: "Compare two directory trees with GroupDocs.Comparison for .NET to list the files and folders added or deleted — outputs an HTML or PDF summary report."
 keywords: compare folders, compare directories, folder diff, directory comparison .NET, CompareOptions FolderComparisonExtension, detect added deleted files
 productName: GroupDocs.Comparison for .NET
 hideChildren: False

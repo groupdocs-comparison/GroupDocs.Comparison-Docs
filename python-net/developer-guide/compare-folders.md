@@ -4,7 +4,7 @@ url: comparison/python-net/developer-guide/compare-folders
 title: Compare Folders
 linkTitle: Compare folders
 weight: 5
-description: "Compare two folders to detect added, deleted, and modified files using the directory_compare option of GroupDocs.Comparison for Python via .NET."
+description: "Compare two folders to list the files added to or deleted from them, using the directory_compare option of GroupDocs.Comparison for Python via .NET."
 keywords: directories comparison, folder comparison, compare directories, GroupDocs.Comparison Python
 productName: GroupDocs.Comparison for Python via .NET
 hideChildren: false
