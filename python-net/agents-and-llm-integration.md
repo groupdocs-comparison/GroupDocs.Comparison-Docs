@@ -146,21 +146,28 @@ A minimal end-to-end snippet an agent can lift directly:
 from groupdocs.comparison import Comparer
 from groupdocs.comparison.options import CompareOptions, ChangeType
 
-# Step 1: detect changes without writing an output document
-with Comparer("revision_a.docx") as comparer:
-    comparer.add("revision_b.docx")
-    options = CompareOptions()
-    options.detect_style_changes = True
-    options.calculate_coordinates = True
-    comparer.compare(compare_options=options)
 
-    changes = comparer.get_changes()
-    for c in changes:
-        print(f"[{c.type.name}] {c.text!r}  at ({c.box.x:.0f}, {c.box.y:.0f})")
+def detect_changes():
+    # Step 1: detect changes without writing an output document
+    with Comparer("revision_a.docx") as comparer:
+        comparer.add("revision_b.docx")
+        options = CompareOptions()
+        options.detect_style_changes = True
+        options.calculate_coordinates = True
+        comparer.compare(compare_options=options)
 
-    # Step 2: filter — only feed inserts/deletes to the LLM
-    material = [c for c in changes
+        changes = comparer.get_changes()
+        for c in changes:
+            print(f"[{c.type.name}] {c.text!r}  at ({c.box.x:.0f}, {c.box.y:.0f})")
+
+        # Step 2: filter — only feed inserts/deletes to the LLM
+        return [c for c in changes
                 if c.type in (ChangeType.INSERTED, ChangeType.DELETED)]
+
+
+if __name__ == "__main__":
+    material = detect_changes()
+    print(f"{len(material)} inserts and deletes for the LLM")
 ```
 {{< /tab >}}
 {{< tab "revision_a.docx" >}}
@@ -172,6 +179,20 @@ with Comparer("revision_a.docx") as comparer:
 {{< tab-text >}}
 `revision_b.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/agents-and-llm-integration/revision_b.docx) to download it.
 {{< /tab-text >}}
+{{< /tab >}}
+{{< tab "detect-changes.txt" >}}  
+```text
+[INSERTED] 'Returned by Northwind, 11 December'  at (0, 0)
+[DELETED] 'Draft for Northwind review'  at (0, 0)
+[DELETED] '40'  at (512, 244)
+[INSERTED] '85'  at (525, 244)
+[STYLE_CHANGED] 'Prices are fixed until 30 June 2027.'  at (85, 294)
+[INSERTED] ' Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.'  at (85, 376)
+[DELETED] '30'  at (251, 483)
+[INSERTED] '45'  at (266, 483)
+[TRUNCATED]
+```
+[Download full output](/comparison/python-net/_output_files/agents-and-llm-integration/detect_changes/detect-changes.txt)
 {{< /tab >}}
 {{< /tabs >}}
 

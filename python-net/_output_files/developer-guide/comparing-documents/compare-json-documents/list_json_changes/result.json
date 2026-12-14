@@ -1,0 +1,11 @@
+{
+    "site": "North Pier distribution centre",
+    "taken": "2026-12-14T[08](14):00:00Z",
+    "items": [
+(        { "sku": "HL-CHE-01", "name": "Cave-aged cheddar, 2 kg wheel", "quantity": 64, "bin": "K-02-4" },
+)        { "sku": "HL-OIL-02", "name": "Extra virgin olive oil, 5 l tin", "quantity": 96, "bin": "C-11-1" },
+[        { "sku": "NW-DEC-01", "name": "Decaf blend, Swiss water, 1 kg", "quantity": 36, "bin": "A-05-3" },
+]        { "sku": "NW-ESP-01", "name": "Espresso blend, 1 kg", "quantity": [240](197), "bin": "A-03-2" },
+        { "sku": "NW-HSE-25", "name": "House Blend, retail bag 250 g", "quantity": [1180](965), "bin": "A-04-1" }
+    ]
+}

@@ -13,6 +13,14 @@
   "html": true,
   "zips": true,
   "files": {
+    "_output_files/_index/quick-example/result.docx": {
+      "id": "ef03f3d210fc9e68.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
     "_output_files/developer-guide/compare-folders/compare_folders/Result.html": {
       "id": "1dfba2193976936d.html",
       "pages": 1,
@@ -61,9 +69,29 @@
       "width": 595,
       "height": 841
     },
-    "_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/adjust-comparison-sensitivity-outputs.zip": {
-      "id": "d9821262159bb965.zip",
-      "skip": "not pages"
+    "_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-0.docx": {
+      "id": "450a99a8970e97d0.docx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-100.docx": {
+      "id": "d32ccb8ea1c557e5.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-75.docx": {
+      "id": "698e07ec433eef64.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
     },
     "_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity_tables/result.docx": {
       "id": "8367427133fe9cb2.docx",
@@ -105,10 +133,6 @@
       "width": 595,
       "height": 841
     },
-    "_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_documents/compare-json-documents-outputs.zip": {
-      "id": "f6ce71a1ed146bf1.zip",
-      "skip": "not pages"
-    },
     "_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_to_html/result.html": {
       "id": "6b79b85bafc97119.html",
       "pages": 1,
@@ -116,14 +140,6 @@
       "first": "page-1.html",
       "width": 816,
       "height": 1056
-    },
-    "_output_files/developer-guide/comparing-documents/compare-json-documents/list_json_changes/list-json-changes-outputs.zip": {
-      "id": "37a85e9a3f725d8b.zip",
-      "skip": "not pages"
-    },
-    "_output_files/developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/compare-markdown-documents-outputs.zip": {
-      "id": "5f27bbb6fb9d6e8b.zip",
-      "skip": "not pages"
     },
     "_output_files/developer-guide/comparing-documents/compare-multiple-documents/compare_multiple_documents/result.docx": {
       "id": "6e789129911670c3.docx",
@@ -318,8 +334,12 @@
       "height": 1684
     },
     "_output_files/developer-guide/loading-documents/load-custom-fonts/load_custom_fonts/load-custom-fonts-outputs.zip": {
-      "id": "072d783b16f0e6db.zip",
-      "skip": "not pages"
+      "id": "bc9ea67c21b66c86.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 839,
+      "height": 596
     },
     "_output_files/developer-guide/loading-documents/load-file-from-local-disk/load_file_from_local_disk/result.docx": {
       "id": "17119a3576a8ae51.docx",
@@ -345,10 +365,6 @@
       "width": 595,
       "height": 841
     },
-    "_output_files/developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string-outputs.zip": {
-      "id": "ebc74d96880e3539.zip",
-      "skip": "not pages"
-    },
     "_output_files/developer-guide/logging-and-diagnostics/logging_console/result.docx": {
       "id": "028b01b0c2a62a15.docx",
       "pages": 4,
@@ -356,10 +372,6 @@
       "first": "page-1.png",
       "width": 595,
       "height": 841
-    },
-    "_output_files/developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/save-comparison-result-in-different-format-outputs.zip": {
-      "id": "aae1758fe2194623.zip",
-      "skip": "not pages"
     },
     "_output_files/developer-guide/saving-results/set-document-metadata-on-save/set_metadata_from_source/result.docx": {
       "id": "ea9beeae8721406e.docx",

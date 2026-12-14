@@ -82,7 +82,6 @@ if __name__ == "__main__":
 ```text
 result-page-1.png (16 KB)
 result-page-2.png (20 KB)
-result.docx (8 KB)
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/loading-documents/load-custom-fonts/load_custom_fonts/load-custom-fonts-outputs.zip)
 {{< /tab >}}

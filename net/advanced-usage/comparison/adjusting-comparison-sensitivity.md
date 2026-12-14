@@ -104,13 +104,23 @@ foreach (int sensitivity in new[] { 0, 75, 100 })
 `target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/adjusting-comparison-sensitivity/target.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "adjust-comparison-sensitivity.zip" >}}  
+{{< tab "result-0.docx" >}}  
 ```text
-result-0.docx (12 KB)
-result-100.docx (11 KB)
-result-75.docx (11 KB)
+Binary file (DOCX, 12 KB)
 ```
-[Download full output](/comparison/net/_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/adjust-comparison-sensitivity.zip)
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-0.docx)
+{{< /tab >}}
+{{< tab "result-75.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-75.docx)
+{{< /tab >}}
+{{< tab "result-100.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-100.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

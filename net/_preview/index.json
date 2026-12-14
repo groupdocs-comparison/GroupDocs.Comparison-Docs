@@ -61,13 +61,45 @@
       "width": 595,
       "height": 841
     },
-    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip": {
-      "id": "bf3c4b543c5e540f.zip",
-      "skip": "not pages"
+    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithAcceptedChanges.docx": {
+      "id": "f56c3abd4b749046.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
     },
-    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/adjust-comparison-sensitivity.zip": {
-      "id": "27384d86887ad2cd.zip",
-      "skip": "not pages"
+    "_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithRejectedChanges.docx": {
+      "id": "bd408ed1bf00d273.docx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-0.docx": {
+      "id": "0128ba7ee1a61615.docx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-100.docx": {
+      "id": "bbed569db6b07fc6.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-75.docx": {
+      "id": "211f2c93ca6e96a6.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
     },
     "_output_files/advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivityTables/result.docx": {
       "id": "232717a909080b42.docx",
@@ -189,10 +221,6 @@
       "width": 595,
       "height": 841
     },
-    "_output_files/advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip": {
-      "id": "7b7a928aa8177d8a.zip",
-      "skip": "not pages"
-    },
     "_output_files/advanced-usage/comparison/set-shape-color-independently-of-font-color/SetShapeColorIndependently/result.docx": {
       "id": "fd4d259f7998b0ae.docx",
       "pages": 4,
@@ -266,16 +294,28 @@
       "height": 841
     },
     "_output_files/advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip": {
-      "id": "d95dc93863c6d1e5.zip",
-      "skip": "not pages"
+      "id": "4cd6efb39cba6f4f.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1191,
+      "height": 1684
     },
     "_output_files/advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip": {
-      "id": "a97a19f6ece466ca.zip",
-      "skip": "not pages"
+      "id": "a329a3c91f10d476.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.jpg",
+      "width": 1000,
+      "height": 1000
     },
     "_output_files/advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip": {
-      "id": "2a871aa9fe8b573e.zip",
-      "skip": "not pages"
+      "id": "36259751725af41c.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1191,
+      "height": 1684
     },
     "_output_files/advanced-usage/generate-document-pages-preview/GenerateSourcePagesPreview/generate-source-pages-preview.zip": {
       "id": "7f7d50826d1965bf.png",
@@ -294,8 +334,12 @@
       "height": 1684
     },
     "_output_files/advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip": {
-      "id": "d08be5ca63b2fca9.zip",
-      "skip": "not pages"
+      "id": "fe010e5fefc8d7df.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 839,
+      "height": 596
     },
     "_output_files/advanced-usage/loading/load-file-from-local-disk/LoadFileFromLocalDisk/result.docx": {
       "id": "b2a4100f2c2d7aa5.docx",
@@ -336,10 +380,6 @@
       "first": "page-1.png",
       "width": 595,
       "height": 841
-    },
-    "_output_files/advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip": {
-      "id": "59e02df138263cc8.zip",
-      "skip": "not pages"
     },
     "_output_files/advanced-usage/saving/set-document-metadata-on-save/SetMetadataFromSource/result.docx": {
       "id": "9465bd076c3bb5bf.docx",

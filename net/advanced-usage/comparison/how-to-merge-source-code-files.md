@@ -90,12 +90,21 @@ using (Comparer comparer = new Comparer("source.cs"))
 `target.cs` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/how-to-merge-source-code-files/target.cs) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "merge-source-code-files.zip" >}}  
+{{< tab "result.cs" >}}  
 ```text
-result.cs (651 bytes)
-result.html (1 KB)
+using System;
+
+namespace HarborLane.Dock
+{
+    /// <summary>Prints the receiving labels at North Pier's docks for the warehouse system.</summary>
+    public class LabelPrinter
+    {
+        private readonly string _dock;
+
+        public LabelPrinter(string dock)
+[TRUNCATED]
 ```
-[Download full output](/comparison/net/_output_files/advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip)
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/result.cs)
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -42,15 +42,27 @@
     "function": "accept_all_revisions"
   },
   "developer-guide/comparing-documents/adjusting-comparison-sensitivity#sensitivity-overall": {
-    "type": "zip",
-    "file": "adjust-comparison-sensitivity-outputs.zip",
-    "path": "developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/adjust-comparison-sensitivity-outputs.zip",
-    "contents": [
-      "result-0.docx",
-      "result-100.docx",
-      "result-75.docx"
+    "type": "files",
+    "files": [
+      {
+        "type": "file",
+        "file": "result-0.docx",
+        "path": "developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-0.docx",
+        "preview": "Binary file (DOCX, 12 KB)"
+      },
+      {
+        "type": "file",
+        "file": "result-75.docx",
+        "path": "developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-75.docx",
+        "preview": "Binary file (DOCX, 11 KB)"
+      },
+      {
+        "type": "file",
+        "file": "result-100.docx",
+        "path": "developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-100.docx",
+        "preview": "Binary file (DOCX, 11 KB)"
+      }
     ],
-    "preview": "result-0.docx (12 KB)\nresult-100.docx (11 KB)\nresult-75.docx (11 KB)",
     "function": "adjust_comparison_sensitivity"
   },
   "developer-guide/comparing-documents/adjusting-comparison-sensitivity#sensitivity-tables": {
@@ -89,14 +101,10 @@
     "function": "compare_documents_to_stream"
   },
   "developer-guide/comparing-documents/compare-json-documents#compare-json-basic": {
-    "type": "zip",
-    "file": "compare-json-documents-outputs.zip",
-    "path": "developer-guide/comparing-documents/compare-json-documents/compare_json_documents/compare-json-documents-outputs.zip",
-    "contents": [
-      "result.html",
-      "result.json"
-    ],
-    "preview": "result.html (1 KB)\nresult.json (744 bytes)",
+    "type": "file",
+    "file": "result.json",
+    "path": "developer-guide/comparing-documents/compare-json-documents/compare_json_documents/result.json",
+    "preview": "{\n    \"site\": \"North Pier distribution centre\",\n    \"taken\": \"2026-12-14T[08](14):00:00Z\",\n    \"items\": [\n(        { \"sku\": \"HL-CHE-01\", \"name\": \"Cave-aged cheddar, 2 kg wheel\", \"quantity\": 64, \"bin\": \"K-02-4\" },\n)        { \"sku\": \"HL-OIL-02\", \"name\": \"Extra virgin olive oil, 5 l tin\", \"quantity\": 96, \"bin\": \"C-11-1\" },\n[        { \"sku\": \"NW-DEC-01\", \"name\": \"Decaf blend, Swiss water, 1 kg\", \"quantity\": 36, \"bin\": \"A-05-3\" },\n[TRUNCATED]",
     "function": "compare_json_documents"
   },
   "developer-guide/comparing-documents/compare-json-documents#compare-json-html": {
@@ -107,25 +115,17 @@
     "function": "compare_json_to_html"
   },
   "developer-guide/comparing-documents/compare-json-documents#compare-json-changes": {
-    "type": "zip",
-    "file": "list-json-changes-outputs.zip",
-    "path": "developer-guide/comparing-documents/compare-json-documents/list_json_changes/list-json-changes-outputs.zip",
-    "contents": [
-      "result.html",
-      "result.json"
-    ],
-    "preview": "result.html (1 KB)\nresult.json (658 bytes)",
+    "type": "file",
+    "file": "result.json",
+    "path": "developer-guide/comparing-documents/compare-json-documents/list_json_changes/result.json",
+    "preview": "{\n    \"site\": \"North Pier distribution centre\",\n    \"taken\": \"2026-12-14T[08](14):00:00Z\",\n    \"items\": [\n(        { \"sku\": \"HL-CHE-01\", \"name\": \"Cave-aged cheddar, 2 kg wheel\", \"quantity\": 64, \"bin\": \"K-02-4\" },\n)        { \"sku\": \"HL-OIL-02\", \"name\": \"Extra virgin olive oil, 5 l tin\", \"quantity\": 96, \"bin\": \"C-11-1\" },\n[        { \"sku\": \"NW-DEC-01\", \"name\": \"Decaf blend, Swiss water, 1 kg\", \"quantity\": 36, \"bin\": \"A-05-3\" },\n[TRUNCATED]",
     "function": "list_json_changes"
   },
   "developer-guide/comparing-documents/compare-markdown-documents#compare-markdown": {
-    "type": "zip",
-    "file": "compare-markdown-documents-outputs.zip",
-    "path": "developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/compare-markdown-documents-outputs.zip",
-    "contents": [
-      "result.html",
-      "result.md"
-    ],
-    "preview": "result.html (1 KB)\nresult.md (772 bytes)",
+    "type": "file",
+    "file": "result.md",
+    "path": "developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/result.md",
+    "preview": "# Cold store: receiving frozen goods\n\nHarbor Lane Provisions, North Pier distribution centre. Version [1](2). Owner: Ruth Okafor.\n\n## Before the truck is opened\n\n1. Check the delivery note against the purchase order.\n2. Read the trailer's temperature display. It must show -[18](20) C or colder.\n3. Put on gloves and a thermal jacket.\n\n[TRUNCATED]",
     "function": "compare_markdown_documents"
   },
   "developer-guide/comparing-documents/compare-multiple-documents#compare-multiple-path": {
@@ -258,7 +258,7 @@
     "type": "file",
     "file": "result.cs",
     "path": "developer-guide/comparing-documents/how-to-merge-source-code-files/merge_source_code_files/result.cs",
-    "preview": "Binary file (CS, 651 bytes)",
+    "preview": "using System;\n\nnamespace HarborLane.Dock\n{\n    /// <summary>Prints the receiving labels at North Pier's docks for the warehouse system.</summary>\n    public class LabelPrinter\n    {\n        private readonly string _dock;\n\n        public LabelPrinter(string dock)\n[TRUNCATED]",
     "function": "merge_source_code_files"
   },
   "developer-guide/comparing-documents/set-shape-color-independently-of-font-color#shape-color-independent": {
@@ -349,10 +349,9 @@
     "path": "developer-guide/loading-documents/load-custom-fonts/load_custom_fonts/load-custom-fonts-outputs.zip",
     "contents": [
       "result-page-1.png",
-      "result-page-2.png",
-      "result.docx"
+      "result-page-2.png"
     ],
-    "preview": "result-page-1.png (16 KB)\nresult-page-2.png (20 KB)\nresult.docx (8 KB)",
+    "preview": "result-page-1.png (16 KB)\nresult-page-2.png (20 KB)",
     "function": "load_custom_fonts"
   },
   "developer-guide/loading-documents/load-file-from-local-disk#load-from-disk": {
@@ -377,14 +376,10 @@
     "function": "load_password_protected_documents"
   },
   "developer-guide/loading-documents/load-text-from-string#load-from-string": {
-    "type": "zip",
-    "file": "load-text-from-string-outputs.zip",
-    "path": "developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string-outputs.zip",
-    "contents": [
-      "result.docx",
-      "result.html"
-    ],
-    "preview": "result.docx (107 bytes)\nresult.html (402 bytes)",
+    "type": "text",
+    "file": "load-text-from-string.txt",
+    "path": "developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string.txt",
+    "preview": "Result string:\n[source](target) text\r\n\r\n\tSummary page\r\n\r\nCount of deleted components: 1\r\nCount of inserted components: 1",
     "function": "load_text_from_string"
   },
   "developer-guide/logging-and-diagnostics#logging-console": {
@@ -395,14 +390,10 @@
     "function": "logging_console"
   },
   "developer-guide/saving-results/save-comparison-result-in-different-format#save-different-format": {
-    "type": "zip",
-    "file": "save-comparison-result-in-different-format-outputs.zip",
-    "path": "developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/save-comparison-result-in-different-format-outputs.zip",
-    "contents": [
-      "result.html",
-      "result.pdf"
-    ],
-    "preview": "result.html (1 KB)\nresult.pdf (34 KB)",
+    "type": "file",
+    "file": "result.pdf",
+    "path": "developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/result.pdf",
+    "preview": "Binary file (PDF, 34 KB)",
     "function": "save_comparison_result_in_different_format"
   },
   "developer-guide/saving-results/set-document-metadata-on-save#metadata-source": {
@@ -488,5 +479,19 @@
     "path": "developer-guide/comparing-documents/word-compare-options/detect_style_changes/result.docx",
     "preview": "Binary file (DOCX, 10 KB)",
     "function": "detect_style_changes"
+  },
+  "_index#quick-example": {
+    "type": "file",
+    "file": "result.docx",
+    "path": "_index/quick-example/result.docx",
+    "preview": "Binary file (DOCX, 11 KB)",
+    "function": "quick-example"
+  },
+  "agents-and-llm-integration#agents-detect-changes": {
+    "type": "text",
+    "file": "detect-changes.txt",
+    "path": "agents-and-llm-integration/detect_changes/detect-changes.txt",
+    "preview": "[INSERTED] 'Returned by Northwind, 11 December'  at (0, 0)\n[DELETED] 'Draft for Northwind review'  at (0, 0)\n[DELETED] '40'  at (512, 244)\n[INSERTED] '85'  at (525, 244)\n[STYLE_CHANGED] 'Prices are fixed until 30 June 2027.'  at (85, 294)\n[INSERTED] ' Deliveries arrive between 06:00 and 08:00; a delivery that misses the window is made by 12:00 the same day.'  at (85, 376)\n[DELETED] '30'  at (251, 483)\n[INSERTED] '45'  at (266, 483)\n[TRUNCATED]",
+    "function": "detect_changes"
   }
 }

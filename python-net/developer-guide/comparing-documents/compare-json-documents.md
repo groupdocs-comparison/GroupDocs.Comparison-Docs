@@ -67,12 +67,18 @@ if __name__ == "__main__":
 `target.json` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-json-documents/target.json) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "compare-json-documents-outputs.zip" >}}  
+{{< tab "result.json" >}}  
 ```text
-result.html (1 KB)
-result.json (744 bytes)
+{
+    "site": "North Pier distribution centre",
+    "taken": "2026-12-14T[08](14):00:00Z",
+    "items": [
+(        { "sku": "HL-CHE-01", "name": "Cave-aged cheddar, 2 kg wheel", "quantity": 64, "bin": "K-02-4" },
+)        { "sku": "HL-OIL-02", "name": "Extra virgin olive oil, 5 l tin", "quantity": 96, "bin": "C-11-1" },
+[        { "sku": "NW-DEC-01", "name": "Decaf blend, Swiss water, 1 kg", "quantity": 36, "bin": "A-05-3" },
+[TRUNCATED]
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_documents/compare-json-documents-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/compare_json_documents/result.json)
 {{< /tab >}}
 {{< /tabs >}}
 
@@ -148,12 +154,18 @@ if __name__ == "__main__":
 `target.json` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-json-documents/target.json) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "list-json-changes-outputs.zip" >}}  
+{{< tab "result.json" >}}  
 ```text
-result.html (1 KB)
-result.json (658 bytes)
+{
+    "site": "North Pier distribution centre",
+    "taken": "2026-12-14T[08](14):00:00Z",
+    "items": [
+(        { "sku": "HL-CHE-01", "name": "Cave-aged cheddar, 2 kg wheel", "quantity": 64, "bin": "K-02-4" },
+)        { "sku": "HL-OIL-02", "name": "Extra virgin olive oil, 5 l tin", "quantity": 96, "bin": "C-11-1" },
+[        { "sku": "NW-DEC-01", "name": "Decaf blend, Swiss water, 1 kg", "quantity": 36, "bin": "A-05-3" },
+[TRUNCATED]
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/list_json_changes/list-json-changes-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-json-documents/list_json_changes/result.json)
 {{< /tab >}}
 {{< /tabs >}}
 

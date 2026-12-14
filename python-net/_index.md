@@ -55,6 +55,12 @@ with Comparer("source.docx") as comparer:
 `target.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/target.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/python-net/_output_files/_index/quick-example/result.docx)
+{{< /tab >}}
 {{< /tabs >}}
 
 ## Key features

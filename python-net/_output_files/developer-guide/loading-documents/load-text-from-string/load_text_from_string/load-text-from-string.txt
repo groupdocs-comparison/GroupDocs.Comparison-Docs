@@ -1,0 +1,7 @@
+Result string:
+[source](target) text
+
+	Summary page
+
+Count of deleted components: 1
+Count of inserted components: 1

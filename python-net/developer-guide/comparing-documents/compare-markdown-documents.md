@@ -65,12 +65,21 @@ if __name__ == "__main__":
 `target.md` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/compare-markdown-documents/target.md) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "compare-markdown-documents-outputs.zip" >}}  
+{{< tab "result.md" >}}  
 ```text
-result.html (1 KB)
-result.md (772 bytes)
+# Cold store: receiving frozen goods
+
+Harbor Lane Provisions, North Pier distribution centre. Version [1](2). Owner: Ruth Okafor.
+
+## Before the truck is opened
+
+1. Check the delivery note against the purchase order.
+2. Read the trailer's temperature display. It must show -[18](20) C or colder.
+3. Put on gloves and a thermal jacket.
+
+[TRUNCATED]
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/compare-markdown-documents-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/compare-markdown-documents/compare_markdown_documents/result.md)
 {{< /tab >}}
 {{< /tabs >}}
 

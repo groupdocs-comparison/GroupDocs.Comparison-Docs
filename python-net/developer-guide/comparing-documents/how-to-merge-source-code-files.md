@@ -92,7 +92,17 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "result.cs" >}}  
 ```text
-Binary file (CS, 651 bytes)
+using System;
+
+namespace HarborLane.Dock
+{
+    /// <summary>Prints the receiving labels at North Pier's docks for the warehouse system.</summary>
+    public class LabelPrinter
+    {
+        private readonly string _dock;
+
+        public LabelPrinter(string dock)
+[TRUNCATED]
 ```
 [Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/how-to-merge-source-code-files/merge_source_code_files/result.cs)
 {{< /tab >}}

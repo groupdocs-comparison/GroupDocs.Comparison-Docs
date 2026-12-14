@@ -180,7 +180,6 @@ document.GeneratePreview(previewOptions);
 ```text
 result-page-1.png (70 KB)
 result-page-2.png (81 KB)
-result.docx (11 KB)
 ```
 [Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip)
 {{< /tab >}}
@@ -233,7 +232,6 @@ document.GeneratePreview(previewOptions);
 ```text
 result-page-1.png (303 KB)
 result-page-2.png (25 KB)
-result.pptx (167 KB)
 ```
 [Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip)
 {{< /tab >}}
@@ -288,7 +286,6 @@ static void UserReleaseStreamMethod(int pageNumber, Stream stream)
 ```text
 result-page-1.png (70 KB)
 result-page-2.png (81 KB)
-result.docx (11 KB)
 ```
 [Download full output](/comparison/net/_output_files/advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip)
 {{< /tab >}}

@@ -175,12 +175,17 @@ using (Comparer comparer = new Comparer("source.docx"))
 `target.docx` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/comparison/accept-or-reject-detected-changes/target.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "accept-or-reject-detected-changes-twice.zip" >}}  
+{{< tab "resultWithAcceptedChanges.docx" >}}  
 ```text
-resultWithAcceptedChanges.docx (10 KB)
-resultWithRejectedChanges.docx (10 KB)
+Binary file (DOCX, 10 KB)
 ```
-[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip)
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithAcceptedChanges.docx)
+{{< /tab >}}
+{{< tab "resultWithRejectedChanges.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/comparison/net/_output_files/advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithRejectedChanges.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

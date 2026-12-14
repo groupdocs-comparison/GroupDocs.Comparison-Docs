@@ -62,12 +62,11 @@ using (Comparer comparer = new Comparer("source.txt"))
 `target.txt` is the target file used in this example. Click [here](/comparison/net/_sample_files/advanced-usage/saving/save-comparison-result-in-different-format/target.txt) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "save-comparison-result-in-different-format.zip" >}}  
+{{< tab "result.pdf" >}}  
 ```text
-result.html (1 KB)
-result.pdf (34 KB)
+Binary file (PDF, 34 KB)
 ```
-[Download full output](/comparison/net/_output_files/advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip)
+[Download full output](/comparison/net/_output_files/advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/result.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 

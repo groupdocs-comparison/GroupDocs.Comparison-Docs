@@ -85,7 +85,6 @@ using (Comparer comparer = new Comparer("source.docx", loadOptions))
 ```text
 result-page-1.png (16 KB)
 result-page-2.png (20 KB)
-result.docx (8 KB)
 ```
 [Download full output](/comparison/net/_output_files/advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip)
 {{< /tab >}}

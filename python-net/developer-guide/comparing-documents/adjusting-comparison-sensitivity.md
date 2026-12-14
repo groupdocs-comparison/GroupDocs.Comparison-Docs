@@ -89,13 +89,23 @@ if __name__ == "__main__":
 `target.docx` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/target.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "adjust-comparison-sensitivity-outputs.zip" >}}  
+{{< tab "result-0.docx" >}}  
 ```text
-result-0.docx (12 KB)
-result-100.docx (11 KB)
-result-75.docx (11 KB)
+Binary file (DOCX, 12 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/adjust-comparison-sensitivity-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-0.docx)
+{{< /tab >}}
+{{< tab "result-75.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-75.docx)
+{{< /tab >}}
+{{< tab "result-100.docx" >}}  
+```text
+Binary file (DOCX, 11 KB)
+```
+[Download full output](/comparison/python-net/_output_files/developer-guide/comparing-documents/adjusting-comparison-sensitivity/adjust_comparison_sensitivity/result-100.docx)
 {{< /tab >}}
 {{< /tabs >}}
 

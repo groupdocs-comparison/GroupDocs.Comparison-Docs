@@ -72,7 +72,7 @@ using (Comparer comparer = new Comparer("source.docx"))
 {{< /tab >}}
 {{< tab "result.docx" >}}  
 ```text
-Binary file (DOCX, 12 KB)
+Binary file (DOCX, 11 KB)
 ```
 [Download full output](/comparison/net/_output_files/advanced-usage/comparison/get-extended-information-on-the-summary-page/GetExtendedSummaryInformation/result.docx)
 {{< /tab >}}

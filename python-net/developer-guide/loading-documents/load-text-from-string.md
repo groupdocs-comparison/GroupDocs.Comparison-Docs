@@ -31,7 +31,7 @@ structuredData:
       - name: Add the target string
         text: Call add() with the target string and the same LoadOptions.
       - name: Compare and read the result string
-        text: Call compare() to write the result file, then get_result_string() to read the merged text.
+        text: Call compare() with no output path, then get_result_string() to read the merged text.
 ---
 
 [GroupDocs.Comparison for Python via .NET](https://products.groupdocs.com/comparison/python-net) can compare values from `str` variables directly — useful when the text never lives on disk (CLI input, REST request bodies, in-memory diffs).
@@ -52,7 +52,7 @@ def load_text_from_string():
 
     with Comparer("source text", load_options) as comparer:
         comparer.add("target text", load_options)
-        comparer.compare("./result.docx")
+        comparer.compare()
         print("Result string:")
         print(comparer.get_result_string())
 
@@ -60,11 +60,16 @@ if __name__ == "__main__":
     load_text_from_string()
 ```
 {{< /tab >}}
-{{< tab "load-text-from-string-outputs.zip" >}}  
+{{< tab "load-text-from-string.txt" >}}  
 ```text
-result.docx (107 bytes)
-result.html (402 bytes)
+Result string:
+[source](target) text
+
+	Summary page
+
+Count of deleted components: 1
+Count of inserted components: 1
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/loading-documents/load-text-from-string/load_text_from_string/load-text-from-string.txt)
 {{< /tab >}}
 {{< /tabs >}}

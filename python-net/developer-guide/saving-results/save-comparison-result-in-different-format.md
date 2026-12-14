@@ -61,12 +61,11 @@ if __name__ == "__main__":
 `target.txt` is the target file used in this example. Click [here](/comparison/python-net/_sample_files/developer-guide/saving-results/save-comparison-result-in-different-format/target.txt) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "save-comparison-result-in-different-format-outputs.zip" >}}  
+{{< tab "result.pdf" >}}  
 ```text
-result.html (1 KB)
-result.pdf (34 KB)
+Binary file (PDF, 34 KB)
 ```
-[Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/save-comparison-result-in-different-format-outputs.zip)
+[Download full output](/comparison/python-net/_output_files/developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format/result.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 

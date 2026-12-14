@@ -42,26 +42,45 @@
     "function": "AcceptOrRejectDetectedChangesStream"
   },
   "accept-or-reject-detected-changes-twice": {
-    "type": "zip",
-    "file": "accept-or-reject-detected-changes-twice.zip",
-    "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/accept-or-reject-detected-changes-twice.zip",
-    "contents": [
-      "resultWithAcceptedChanges.docx",
-      "resultWithRejectedChanges.docx"
+    "type": "files",
+    "files": [
+      {
+        "type": "file",
+        "file": "resultWithAcceptedChanges.docx",
+        "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithAcceptedChanges.docx",
+        "preview": "Binary file (DOCX, 10 KB)"
+      },
+      {
+        "type": "file",
+        "file": "resultWithRejectedChanges.docx",
+        "path": "advanced-usage/comparison/accept-or-reject-detected-changes/AcceptOrRejectDetectedChangesTwice/resultWithRejectedChanges.docx",
+        "preview": "Binary file (DOCX, 10 KB)"
+      }
     ],
-    "preview": "resultWithAcceptedChanges.docx (10 KB)\nresultWithRejectedChanges.docx (10 KB)",
     "function": "AcceptOrRejectDetectedChangesTwice"
   },
   "adjust-comparison-sensitivity": {
-    "type": "zip",
-    "file": "adjust-comparison-sensitivity.zip",
-    "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/adjust-comparison-sensitivity.zip",
-    "contents": [
-      "result-0.docx",
-      "result-100.docx",
-      "result-75.docx"
+    "type": "files",
+    "files": [
+      {
+        "type": "file",
+        "file": "result-0.docx",
+        "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-0.docx",
+        "preview": "Binary file (DOCX, 12 KB)"
+      },
+      {
+        "type": "file",
+        "file": "result-75.docx",
+        "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-75.docx",
+        "preview": "Binary file (DOCX, 11 KB)"
+      },
+      {
+        "type": "file",
+        "file": "result-100.docx",
+        "path": "advanced-usage/comparison/adjusting-comparison-sensitivity/AdjustComparisonSensitivity/result-100.docx",
+        "preview": "Binary file (DOCX, 11 KB)"
+      }
     ],
-    "preview": "result-0.docx (12 KB)\nresult-100.docx (11 KB)\nresult-75.docx (11 KB)",
     "function": "AdjustComparisonSensitivity"
   },
   "adjust-comparison-sensitivity-tables": {
@@ -198,14 +217,10 @@
     "function": "GetSourceAndTargetTextStream"
   },
   "merge-source-code-files": {
-    "type": "zip",
-    "file": "merge-source-code-files.zip",
-    "path": "advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/merge-source-code-files.zip",
-    "contents": [
-      "result.cs",
-      "result.html"
-    ],
-    "preview": "result.cs (651 bytes)\nresult.html (1 KB)",
+    "type": "file",
+    "file": "result.cs",
+    "path": "advanced-usage/comparison/how-to-merge-source-code-files/MergeSourceCodeFiles/result.cs",
+    "preview": "using System;\n\nnamespace HarborLane.Dock\n{\n    /// <summary>Prints the receiving labels at North Pier's docks for the warehouse system.</summary>\n    public class LabelPrinter\n    {\n        private readonly string _dock;\n\n        public LabelPrinter(string dock)\n[TRUNCATED]",
     "function": "MergeSourceCodeFiles"
   },
   "set-shape-color-independently": {
@@ -299,10 +314,9 @@
     "path": "advanced-usage/generate-document-pages-preview/GenerateResultPagesPreview/generate-result-pages-preview.zip",
     "contents": [
       "result-page-1.png",
-      "result-page-2.png",
-      "result.docx"
+      "result-page-2.png"
     ],
-    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)\nresult.docx (11 KB)",
+    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)",
     "function": "GenerateResultPagesPreview"
   },
   "generate-presentation-pages-preview": {
@@ -311,10 +325,9 @@
     "path": "advanced-usage/generate-document-pages-preview/GeneratePresentationPagesPreview/generate-presentation-pages-preview.zip",
     "contents": [
       "result-page-1.png",
-      "result-page-2.png",
-      "result.pptx"
+      "result-page-2.png"
     ],
-    "preview": "result-page-1.png (303 KB)\nresult-page-2.png (25 KB)\nresult.pptx (167 KB)",
+    "preview": "result-page-1.png (303 KB)\nresult-page-2.png (25 KB)",
     "function": "GeneratePresentationPagesPreview"
   },
   "generate-pages-preview-release-stream": {
@@ -323,10 +336,9 @@
     "path": "advanced-usage/generate-document-pages-preview/GeneratePagesPreviewReleaseStream/generate-pages-preview-release-stream.zip",
     "contents": [
       "result-page-1.png",
-      "result-page-2.png",
-      "result.docx"
+      "result-page-2.png"
     ],
-    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)\nresult.docx (11 KB)",
+    "preview": "result-page-1.png (70 KB)\nresult-page-2.png (81 KB)",
     "function": "GeneratePagesPreviewReleaseStream"
   },
   "load-custom-fonts": {
@@ -335,10 +347,9 @@
     "path": "advanced-usage/loading/load-custom-fonts/LoadCustomFonts/load-custom-fonts.zip",
     "contents": [
       "result-page-1.png",
-      "result-page-2.png",
-      "result.docx"
+      "result-page-2.png"
     ],
-    "preview": "result-page-1.png (16 KB)\nresult-page-2.png (20 KB)\nresult.docx (8 KB)",
+    "preview": "result-page-1.png (16 KB)\nresult-page-2.png (20 KB)",
     "function": "LoadCustomFonts"
   },
   "load-file-from-local-disk": {
@@ -384,14 +395,10 @@
     "function": "SpecifyFileTypeFromFileName"
   },
   "save-comparison-result-in-different-format": {
-    "type": "zip",
-    "file": "save-comparison-result-in-different-format.zip",
-    "path": "advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/save-comparison-result-in-different-format.zip",
-    "contents": [
-      "result.html",
-      "result.pdf"
-    ],
-    "preview": "result.html (1 KB)\nresult.pdf (34 KB)",
+    "type": "file",
+    "file": "result.pdf",
+    "path": "advanced-usage/saving/save-comparison-result-in-different-format/SaveComparisonResultInDifferentFormat/result.pdf",
+    "preview": "Binary file (PDF, 34 KB)",
     "function": "SaveComparisonResultInDifferentFormat"
   },
   "set-metadata-from-source": {
